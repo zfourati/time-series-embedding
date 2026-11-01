@@ -1,0 +1,82 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "TiViT+MantisV2": {
+        "error": "'TiViT+MantisV2'"
+      },
+      "Mantis-8M": {
+        "error": "'Mantis-8M'"
+      },
+      "MantisPlus": {
+        "error": "'MantisPlus'"
+      },
+      "Mantis-Utica": {
+        "error": "'Mantis-Utica'"
+      },
+      "MantisV2": {
+        "error": "'MantisV2'"
+      },
+      "Mantis-8M_pretrain_continued": {
+        "error": "'Mantis-8M_pretrain_continued'"
+      },
+      "MantisPlus_pretrain_continued": {
+        "error": "'MantisPlus_pretrain_continued'"
+      },
+      "Mantis-Utica_pretrain_continued": {
+        "error": "'Mantis-Utica_pretrain_continued'"
+      },
+      "MantisV2_pretrain_continued": {
+        "error": "'MantisV2_pretrain_continued'"
+      },
+      "Mantis-8M_pretrain_scratch": {
+        "error": "'Mantis-8M_pretrain_scratch'"
+      },
+      "MantisV2_pretrain_scratch": {
+        "error": "'MantisV2_pretrain_scratch'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {}
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "TiViT+MantisV2": {
+        "error": "'TiViT+MantisV2'"
+      },
+      "Mantis-8M": {
+        "error": "'Mantis-8M'"
+      },
+      "MantisPlus": {
+        "error": "'MantisPlus'"
+      },
+      "Mantis-Utica": {
+        "error": "'Mantis-Utica'"
+      },
+      "MantisV2": {
+        "error": "'MantisV2'"
+      },
+      "Mantis-8M_pretrain_continued": {
+        "error": "'Mantis-8M_pretrain_continued'"
+      },
+      "MantisPlus_pretrain_continued": {
+        "error": "'MantisPlus_pretrain_continued'"
+      },
+      "Mantis-Utica_pretrain_continued": {
+        "error": "'Mantis-Utica_pretrain_continued'"
+      },
+      "MantisV2_pretrain_continued": {
+        "error": "'MantisV2_pretrain_continued'"
+      },
+      "Mantis-8M_pretrain_scratch": {
+        "error": "'Mantis-8M_pretrain_scratch'"
+      },
+      "MantisV2_pretrain_scratch": {
+        "error": "'MantisV2_pretrain_scratch'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {}
+  }
+}

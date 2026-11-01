@@ -308,16 +308,25 @@ embedding_methods_dict ={'event_type': ['No-embed', 'pca', 'lle','wavelet', 'fft
                              'Mantis-8M_pretrain_continued', 'MantisPlus_pretrain_continued', 'Mantis-Utica_pretrain_continued', 'MantisV2_pretrain_continued',
                               'Mantis-8M_pretrain_scratch',  'MantisV2_pretrain_scratch']}
                               """
-                              
-embedding_methods_dict ={'event_type': ['graph', 'tda']}
-classifiers = ['logreg', 'dt', 'rf', 'knn','xgboost', 'svm','nb']
 
+embedding_methods =[ 'TiViT+MantisV2', 
+                      'Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Mantis-8M_pretrain_continued', 'MantisPlus_pretrain_continued', 'Mantis-Utica_pretrain_continued', 'MantisV2_pretrain_continued',
+                                                   'Mantis-8M_pretrain_scratch',  'MantisV2_pretrain_scratch']
+classifiers = ['logreg', 'dt', 'rf', 'knn','xgboost', 'svm','nb']
 all_results = {}   # {"<feature>_<window>": results_dict}
 all_rows = []      # flat rows for one combined CSV
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+
+
+if 'result_log.csv' in os.listdir():
+    result_log = pd.read_csv('result_log.csv')
+else:
+    result_log = pd.DataFrame(columns=['message'])
+
+result_log.loc[timestamp] = 'run with fixed window and mantis with epoch 100'
+result_log.to_csv('result_log.csv', index=False)
 for feature in feature_list[:1]:
     
-    embedding_methods = embedding_methods_dict[feature]
     train_idx, val_idx = train_test_split(
         cases.index,
         test_size=train_val_ratio,

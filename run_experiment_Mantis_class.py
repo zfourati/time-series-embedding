@@ -389,7 +389,7 @@ else:
     result_log = pd.DataFrame(columns=['message'])
 
 result_log.loc[timestamp] = 'run with fixed window and embed and classifiy using mantis with epoch 100'
-result_log.to_csv('result_log.csv')
+result_log.to_csv('result_log.csv', index=False)
 
 os.makedirs("ft_checkpoints", exist_ok=True)
 
