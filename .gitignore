@@ -162,3 +162,15 @@ cython_debug/
 final_pre365/
 
 peaceful_cities/
+data/
+Nightwatch_classification/data
+Nightwatch_classification/plots_umap
+Nightwatch_classification/results_training
+plot_result_mantis/
+plot_result_mantis_1811/
+plots/
+plots_obsolete/
+results/
+results_obsolete/data/
+checkpoints/
+*.pt
