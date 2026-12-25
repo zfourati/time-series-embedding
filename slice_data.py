@@ -113,30 +113,70 @@ for d_window in [ 14, 30]:
     
     
 #%%
-# Check for cases with 0 variance in ntl_std 
-"""
+from data_loader import load_data
+cases, ntl_data = load_data()
+
+from sklearn.model_selection import StratifiedGroupKFold
+sgkf = StratifiedGroupKFold(n_splits=5, shuffle=True, random_state=42)
+folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['country'])]
+case_split = pd.Series('train', index=cases.index)
+case_split.iloc[folds[0]] = 'test'
+case_split.iloc[folds[1]] = 'val'
+
+cases['split_event_type'] = cases.index.map(case_split)
+ntl_data = ntl_data.merge(
+        cases[['split_event_type']].reset_index(inplace=False),
+
+        on='case_id',
+        how='left')
+# Split data into train/val/test/unused
+path = 'data/sliced_data_filter_missing'
+path_new = 'data/sliced_data_filter_missing_split'
+os.makedirs(path_new, exist_ok=True)
+original_event_dict = cases['event_type'].to_dict()
+feature = 'event_type'
+
+feature_dict = {'event_type': {'disaster': 0, 'conflict': 1, 'peace': 2},
+ 'Continent': {'Asia': 0,
+  'South America': 1,
+  'North America': 2,
+  'Oceania': 3,
+  'Africa': 4,
+  'Europe': 5}}
+
 for d_window in [7, 14, 30]:
-    cases = pd.read_csv(os.path.join(path, f'cases_window_{d_window}d.csv'))
+    print(f'======== Load Nightwatch for window size {d_window} ========')
 
-    ntl = pd.read_csv(os.path.join(path, f'ntl_data_{d_window}d.csv'))
-
-    counter = 0
-
-    case_ids_no_var = []
-    for case_id, df in ntl.groupby('case_id'):
-        if cases[cases['case_id'] == case_id]['event_type'].iloc[0] == 'peace':
-            std = df['ntl_std'].std()
-            if std == 0:
-                counter += 1
-                case_ids_no_var.append(case_id)
-                #print(f"Case {case_id} has 0 variance in ntl_std.")
-                
-    print(f"For d_window={d_window}, {counter} cases have 0 variance in ntl_std.")
-    ntl_new = ntl[~ntl['case_id'].isin(case_ids_no_var)]
-    cases_new = cases[~cases['case_id'].isin(case_ids_no_var)]
+    # Load window data
+    cases_window = pd.read_csv(os.path.join(path, f'cases_window_{d_window}d.csv')).set_index('case_id')
+    ntl_window   = pd.read_csv(os.path.join(path, f'ntl_data_{d_window}d.csv'))
+    cases_window['original_event'] = cases_window['original_id'].map(original_event_dict)
     
-    print(f"After removing cases with 0 variance, {len(ntl_new)} / {len(ntl)} rows remain in ntl_data and {len(cases_new)} / {len(cases)} rows remain in cases_window.")
-    ntl_new.to_csv(os.path.join(path, f'ntl_data_{d_window}d.csv'), index=False)
-    cases_new.to_csv(os.path.join(path, f'cases_window_{d_window}d.csv'), index=False)
-    """
+    window_id_dict = cases_window['original_id'].to_dict()
+    ntl_window['original_id'] = ntl_window['case_id'].map(window_id_dict)
+    ntl_window['original_event'] = ntl_window['original_id'].map(original_event_dict)
+    ntl_window["time"] = pd.to_datetime(ntl_window["time"])
+    
+    cases_window[feature] = cases_window[feature].astype(str).str.strip().str.lower()
+    cases_window[feature + '_class'] = cases_window[feature].map(feature_dict[feature])
+    cases_window['split_event_type'] = cases_window['original_id'].map(case_split)
+    ## Drop some peace events from train set
+    tw = cases_window[cases_window['split_event_type'] == 'train']
+    pos   = tw[tw['event_type'].isin(['conflict', 'disaster']) ]
+    peace = tw[tw['event_type'] == 'peace']
+    hard  = peace[peace['original_event'] != 'peace']      # quiet periods in event cities
+    easy  = peace[peace['original_event'] == 'peace']      # peaceful cities
+    n_easy = max(len(pos) - len(hard), 0)
+    easy  = easy.sample(n=min(n_easy, len(easy)), random_state=42)
+    keep = pos.index.union(hard.index).union(easy.index)
+    drop = tw.index.difference(keep)
+    cases_window.loc[drop, 'split_event_type'] = 'unused'  # val/test windows stay untouched
+    ntl_window = ntl_window.merge(
+                cases_window[[f'split_{feature}']].reset_index(inplace=False),
+                on='case_id',
+                how='left')
+    ntl_window.to_csv(os.path.join(path_new, f'ntl_data_{d_window}d.csv'), index=False)
+    cases_window.to_csv(os.path.join(path_new, f'cases_window_{d_window}d.csv'), index=True)
+    
+    
 # %%

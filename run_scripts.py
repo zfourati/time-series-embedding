@@ -2,9 +2,8 @@ import subprocess
 import sys
 
 scripts = [
-    "run_experiment_FM.py",
-    "run_experiment_sliding_window.py",
-    "run_experiment_Mantis_class.py"
+   # "slice_data2.py",
+    "run_experiment_Mantis_Chronos_class.py"
 ]
 
 for script in scripts:
