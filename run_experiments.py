@@ -218,7 +218,7 @@ def run_embedding_experiment(X_train, X_val, X_test, y_train, y_val, y_test, emb
 
 
 def run_classifier_experiment(train_emb, val_emb, test_emb, y_train, y_val, y_test, 
-                            classifier_name, experiment_name,labels=None, confusion_matrix=False ):
+                            classifier_name, experiment_name,labels=None, plot_cm=False ):
     """
     Run an experiment for a specific classifier on embedded data.
     
@@ -251,42 +251,42 @@ def run_classifier_experiment(train_emb, val_emb, test_emb, y_train, y_val, y_te
     # Apply the selected classifier
     if classifier_name == 'logreg':
         best_params, test_score = optimize_LOGRG(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'dt':
         best_params, test_score = optimize_DT(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'rf':
         best_params, test_score = optimize_RF(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'knn':
         best_params, test_score = optimize_KNN(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'xgboost':
         best_params, test_score = optimize_XGBOOST(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'svm':
         best_params, test_score = optimize_SVM(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'mlp':
         best_params, test_score = optimize_MLP(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     elif classifier_name == 'nb':
         best_params, test_score = optimize_NB(
-            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, confusion_matrix=confusion_matrix
+            train_emb, val_emb, test_emb, y_train, y_val, y_test, experiment_name, labels=labels, plot_cm = plot_cm
         )
         
     else:

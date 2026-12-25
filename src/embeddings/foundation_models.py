@@ -17,24 +17,6 @@ CHECKPOINTS = {
     "mantis_plus": (Mantis8M, "paris-noah/MantisPlus", None),
     "utica":       (Mantis8M, "fegounna/Utica", "3cff4f954191b5bf9839b7a41117e2b24e7693ab"),
     "mantis_v2":   (MantisV2, "paris-noah/MantisV2", None),
-    'Mantis-8M_pretrain_continued_7' : (Mantis8M, "mantis_checkpoints/mantis_7d_continued.pt", None),
-    'MantisPlus_pretrain_continued_7' : (Mantis8M, "mantis_checkpoints/mantis_7d_continued.pt", None),
-    'Mantis-Utica_pretrain_continued_7' : (Mantis8M, "mantis_checkpoints/utica_7d_continued.pt", None),
-    'MantisV2_pretrain_continued_7' : (MantisV2, "mantis_checkpoints/mantis_v2_7d_continued.pt", None),
-    'Mantis-8M_pretrain_scratch_7' : (Mantis8M, "mantis_checkpoints/mantis_7d_scratch.pt", None),
-    'MantisV2_pretrain_scratch_7' : (MantisV2, "mantis_checkpoints/mantis_v2_7d_scratch.pt", None),
-    'Mantis-8M_pretrain_continued_14' : (Mantis8M, "mantis_checkpoints/mantis_14d_continued.pt", None),
-    'MantisPlus_pretrain_continued_14' : (Mantis8M, "mantis_checkpoints/mantis_14d_continued.pt", None),
-    'Mantis-Utica_pretrain_continued_14' : (Mantis8M, "mantis_checkpoints/utica_14d_continued.pt", None),
-    'MantisV2_pretrain_continued_14' : (MantisV2, "mantis_checkpoints/mantis_v2_14d_continued.pt", None),
-    'Mantis-8M_pretrain_scratch_14' : (Mantis8M, "mantis_checkpoints/mantis_14d_scratch.pt", None),
-    'MantisV2_pretrain_scratch_14' : (MantisV2, "mantis_checkpoints/mantis_v2_14d_scratch.pt", None),
-    'Mantis-8M_pretrain_continued_30' : (Mantis8M, "mantis_checkpoints/mantis_30d_continued.pt", None),
-    'MantisPlus_pretrain_continued_30' : (Mantis8M, "mantis_checkpoints/mantis_30d_continued.pt", None),
-    'Mantis-Utica_pretrain_continued_30' : (Mantis8M, "mantis_checkpoints/utica_30d_continued.pt", None),
-    'MantisV2_pretrain_continued_30' : (MantisV2, "mantis_checkpoints/mantis_v2_30d_continued.pt", None),
-    'Mantis-8M_pretrain_scratch_30' : (Mantis8M, "mantis_checkpoints/mantis_30d_scratch.pt", None),
-    'MantisV2_pretrain_scratch_30' : (MantisV2, "mantis_checkpoints/mantis_v2_30d_scratch.pt", None)
 }
 
 def to_mantis_input(X, target_len=512):

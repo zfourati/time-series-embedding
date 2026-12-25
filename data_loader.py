@@ -194,6 +194,32 @@ def load_data(
     cases["event_type"] = cases["event_type"].apply(
         lambda x: "disaster" if x in DISASTER_TYPES else x
     )
+    from sklearn.model_selection import StratifiedGroupKFold
+    sgkf = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)
+    folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['city'])]
+    case_split = pd.Series('train', index=cases.index)
+    case_split.iloc[folds[0]] = 'test'
+    case_split.iloc[folds[1]] = 'val'
+
+    cases['split_event_type'] = cases.index.map(case_split)
+    ntl_data = ntl_data.merge(
+            cases[['split_event_type']].reset_index(inplace=False),
+
+            on='case_id',
+            how='left')
+    
+    
+    folds = [te for _, te in sgkf.split(cases, cases['Continent'], cases['city'])]
+    case_split = pd.Series('train', index=cases.index)
+    case_split.iloc[folds[0]] = 'test'
+    case_split.iloc[folds[1]] = 'val'
+
+    cases['split_Continent'] = cases.index.map(case_split)
+    ntl_data = ntl_data.merge(
+                cases[['split_Continent']].reset_index(inplace=False),
+    
+                on='case_id',
+                how='left')
     return cases, ntl_data
 
 

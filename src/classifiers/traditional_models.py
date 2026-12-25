@@ -35,25 +35,28 @@ from torch.utils.data import DataLoader, TensorDataset
 
 import matplotlib.pyplot as plt
 
-def plot_confusion_matrix(y_val, y_pred, namee, labels=None, confusion_matrix=False):
-    cm = confusion_matrix(y_val, y_pred)
-    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=labels)
-    
-    feature = namee.split('/')[1]
-    d = namee.split('/')[-1].split('_')[1]
-    emb_method = " ".join(namee.split('/')[-1].split('_')[2:-1])
-    classifier = namee.split('/')[-1].split('_')[-1]
-    
-    plt.Figure(figsize=(10, 8))
-    disp.plot()
-    plt.title(f'Confusion matrix: feature = {feature}, window = {d}, embedding method = {emb_method}, classifier = {classifier}')
-    plt.tight_layout()
-    plt.savefig(f'{namee}_confusion_matrix.png', dpi=300, bbox_inches='tight')
-    plt.close()
-    
-    
+import os
+import traceback
 
-def optimize_LOGRG(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=None, confusion_matrix=False):
+def plot_confusion_matrix(y_true, y_pred, namee, labels, title=None):
+    labels = list(labels)
+    cm = confusion_matrix(y_true, y_pred, labels=list(range(len(labels))))
+    disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=labels)
+
+    if title is None:
+        title = f'Confusion matrix: {os.path.basename(os.path.normpath(namee))}'
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    disp.plot(ax=ax)
+    ax.set_title(title)
+    fig.tight_layout()
+
+    out_path = f'{namee}_confusion_matrix.png'
+    os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
+    fig.savefig(out_path, dpi=300, bbox_inches='tight')
+    plt.close(fig)
+
+def optimize_LOGRG(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels, plot_cm):
     max_iter=10000
 
     def objective_LOGRG(trial):
@@ -85,7 +88,8 @@ def optimize_LOGRG(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=
     test_score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
 
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
@@ -94,16 +98,18 @@ def optimize_LOGRG(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
 
 
-def optimize_DT(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None, confusion_matrix=False):
+def optimize_DT(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels, plot_cm):
     #just import libraries
     def objective_DT(trial):
         #n_estimators = trial.suggest_int('n_estimators', 10, 200)
@@ -133,7 +139,8 @@ def optimize_DT(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None
     test_score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -141,14 +148,16 @@ def optimize_DT(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
-def optimize_RF(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None, confusion_matrix=False):
+def optimize_RF(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels, plot_cm):
     #just import libraries
     def objective_RF(trial):
         n_estimators = trial.suggest_int('n_estimators', 10, 200)
@@ -177,7 +186,8 @@ def optimize_RF(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None
     test_score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -185,14 +195,16 @@ def optimize_RF(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
-def optimize_KNN(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None, confusion_matrix=False):
+def optimize_KNN(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels, plot_cm):
     #just import libraries
     def objective_KNN(trial):
         n_neighbors = trial.suggest_int('n_neighbors', 1, 20)
@@ -220,7 +232,8 @@ def optimize_KNN(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=Non
     test_score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -228,14 +241,17 @@ def optimize_KNN(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=Non
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
 
     return best_params, test_score
 
-def optimize_XGBOOST(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels=None, confusion_matrix=False):
+def optimize_XGBOOST(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels, plot_cm):
     #import libraries
     def objective_XGBOOST(trial):
         n_estimators = trial.suggest_int('n_estimators', 10, 200)
@@ -275,7 +291,8 @@ def optimize_XGBOOST(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels
     test_score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -283,16 +300,18 @@ def optimize_XGBOOST(x_train, x_val, x_test, y_train, y_val, y_test,namee,labels
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
 
 
-def optimize_SVM(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=None, confusion_matrix=False):
+def optimize_SVM(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels, plot_cm):
     def objective_SVM(trial):
         # Limit C to specific values
         C = trial.suggest_categorical('C', [0.1, 0.3, 0.6, 1])
@@ -321,7 +340,8 @@ def optimize_SVM(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=No
     end = time.time()
     print(end - start, " seconds")
     
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -329,16 +349,18 @@ def optimize_SVM(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=No
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
 
 
-def NB_CLFY(x_train, x_test, y_train, y_test, namee,labels=None, confusion_matrix=False):
+def NB_CLFY(x_train, x_test, y_train, y_test, namee,labels, plot_cm):
     #naive bayesian
     y_train = np.array(y_train)
     
@@ -350,7 +372,8 @@ def NB_CLFY(x_train, x_test, y_train, y_test, namee,labels=None, confusion_matri
     score = accuracy_score(y_test, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -358,7 +381,7 @@ def NB_CLFY(x_train, x_test, y_train, y_test, namee,labels=None, confusion_matri
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
+    if plot_cm:
         plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
         print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
 
@@ -366,7 +389,7 @@ def NB_CLFY(x_train, x_test, y_train, y_test, namee,labels=None, confusion_matri
 
 
 
-def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=None, confusion_matrix=False):
+def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels, plot_cm):
     # multi-layer perceptron
     #Just import libraries
     encoder = OneHotEncoder(sparse=False)
@@ -412,7 +435,8 @@ def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=No
     test_score = accuracy_score(y_test_en, y_pred)
     end=time.time()
     print(end-start, " seconds")
-    classification_rep = classification_report(y_test, y_pred, target_names=labels)
+    classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+                      target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -420,10 +444,12 @@ def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test, namee,labels=No
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 

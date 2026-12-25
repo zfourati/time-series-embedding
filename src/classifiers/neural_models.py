@@ -17,26 +17,30 @@ from sklearn.naive_bayes import GaussianNB
 
 import matplotlib.pyplot as plt
 
-def plot_confusion_matrix(y_val, y_pred, namee, labels=None):
-    cm = confusion_matrix(y_val, y_pred)
+import os
+import traceback
+
+def plot_confusion_matrix(y_true, y_pred, namee, labels, title=None):
+    labels = list(labels)
+    cm = confusion_matrix(y_true, y_pred, labels=list(range(len(labels))))
     disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=labels)
+
+    if title is None:
+        title = f'Confusion matrix: {os.path.basename(os.path.normpath(namee))}'
+
+    fig, ax = plt.subplots(figsize=(10, 8))
+    disp.plot(ax=ax)
+    ax.set_title(title)
+    fig.tight_layout()
+
+    out_path = f'{namee}_confusion_matrix.png'
+    os.makedirs(os.path.dirname(out_path) or '.', exist_ok=True)
+    fig.savefig(out_path, dpi=300, bbox_inches='tight')
+    plt.close(fig)
     
-    feature = namee.split('/')[1]
-    d = namee.split('/')[-1].split('_')[1]
-    emb_method = " ".join(namee.split('/')[-1].split('_')[2:-1])
-    classifier = namee.split('/')[-1].split('_')[-1]
-    
-    plt.Figure(figsize=(10, 8))
-    disp.plot()
-    plt.title(f'Confusion matrix: feature = {feature}, window = {d}, embedding method = {emb_method}, classifier = {classifier}')
-    plt.tight_layout()
-    plt.savefig(f'{namee}_confusion_matrix.png', dpi=300, bbox_inches='tight')
-    plt.close()
-    
-    
-def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels=None, confusion_matrix=False):
+def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels, plot_cm):
     # One-hot encode the target labels
-    encoder = OneHotEncoder(sparse=False)
+    encoder = OneHotEncoder(sparse_output=False)
     y_train_en = encoder.fit_transform(np.array(y_train).reshape(-1, 1))
     y_test_en = encoder.transform(np.array(y_test).reshape(-1, 1))
 
@@ -79,7 +83,12 @@ def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels=No
     y_test_labels = np.argmax(y_test_en, axis=1)
     test_score = accuracy_score(y_test_labels, y_pred_labels)
 
-    classification_rep = classification_report(y_test_labels, y_pred_labels, target_names=labels)
+    classification_rep = classification_report(
+        y_test_labels, y_pred_labels,
+        labels=list(range(len(labels))),
+        target_names=list(labels), zero_division=0)
+    #classification_rep = classification_report(y_test, y_pred, labels=list(range(len(labels))),
+     #                 target_names=list(labels), zero_division=0)
     current_time = datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
     filename = f"{namee}_classification_report.txt"
     with open(filename, 'w') as file:
@@ -87,14 +96,18 @@ def optimize_MLP(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels=No
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-        plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
-        print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+    if plot_cm:
+        try:
+            #plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
+            plot_confusion_matrix(y_test_labels, y_pred_labels, namee, labels=labels)
+            print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
 
     return best_params, test_score
 
 
-def optimize_NB(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels=None, confusion_matrix=False):
+def optimize_NB(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels, plot_cm):
 
     def objective_NB(trial):
         var_smoothing = trial.suggest_float('var_smoothing', 1e-12, 1e-2, log=True)
@@ -132,10 +145,13 @@ def optimize_NB(x_train, x_val, x_test, y_train, y_val, y_test,namee, labels=Non
 
     print(f"Classification report saved as {filename}")
     
-    if confusion_matrix:
-            plot_confusion_matrix(y_val, y_pred, namee, labels=labels)
+    if plot_cm:
+        try:
+            plot_confusion_matrix(y_test, y_pred, namee, labels=labels)
             print(f"Confusion matrix saved as {namee}_confusion_matrix.png")
-    
+        except Exception as e:
+            print(f"Error with plotting confusion matrix: {e}")
+
 
     return best_params, test_score
 
