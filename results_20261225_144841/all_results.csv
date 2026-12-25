@@ -1,0 +1,13 @@
+feature,window,embedding,classifier,accuracy,val_accuracy,time,params,error
+event_type,7,TiViT-CLIP-H14,mlp,0.7016129032258065,,173.58728313446045,"{'activation': 'tanh', 'solver': 'lbfgs', 'alpha': 0.00763024060921747, 'hidden_layer_sizes': [10, 51, 4]}",
+event_type,7,TiViT+MantisV2,mlp,0.717741935483871,,60.88500118255615,"{'activation': 'tanh', 'solver': 'sgd', 'alpha': 0.008737347211233275, 'hidden_layer_sizes': [75, 16, 56]}",
+Continent,7,TiViT-CLIP-H14,mlp,0.38016528925619836,,305.70340037345886,"{'activation': 'tanh', 'solver': 'lbfgs', 'alpha': 0.005672739328322606, 'hidden_layer_sizes': [60, 81]}",
+Continent,7,TiViT+MantisV2,mlp,0.4214876033057851,,67.93914866447449,"{'activation': 'relu', 'solver': 'sgd', 'alpha': 0.0002261818999675016, 'hidden_layer_sizes': [49, 3, 2]}",
+event_type,14,TiViT-CLIP-H14,mlp,0.7983870967741935,,44.98134517669678,"{'activation': 'tanh', 'solver': 'lbfgs', 'alpha': 6.204798949842151e-05, 'hidden_layer_sizes': [33, 39]}",
+event_type,14,TiViT+MantisV2,mlp,0.7903225806451613,,31.93665051460266,"{'activation': 'relu', 'solver': 'lbfgs', 'alpha': 0.09935974131022639, 'hidden_layer_sizes': [60, 16, 14]}",
+Continent,14,TiViT-CLIP-H14,mlp,0.371900826446281,,97.87317967414856,"{'activation': 'relu', 'solver': 'lbfgs', 'alpha': 2.296354757637594e-05, 'hidden_layer_sizes': [46]}",
+Continent,14,TiViT+MantisV2,mlp,0.4462809917355372,,60.91206431388855,"{'activation': 'logistic', 'solver': 'adam', 'alpha': 0.0008012352544650163, 'hidden_layer_sizes': [14]}",
+event_type,30,TiViT-CLIP-H14,mlp,0.8225806451612904,,97.70315742492676,"{'activation': 'relu', 'solver': 'lbfgs', 'alpha': 0.030189522604648734, 'hidden_layer_sizes': [69, 65, 55]}",
+event_type,30,TiViT+MantisV2,mlp,0.8306451612903226,,54.67864418029785,"{'activation': 'relu', 'solver': 'adam', 'alpha': 8.858818249880911e-05, 'hidden_layer_sizes': [62, 12]}",
+Continent,30,TiViT-CLIP-H14,mlp,0.39669421487603307,,167.3098669052124,"{'activation': 'logistic', 'solver': 'lbfgs', 'alpha': 0.0016660889157600943, 'hidden_layer_sizes': [47, 58]}",
+Continent,30,TiViT+MantisV2,mlp,0.4049586776859504,,54.54154968261719,"{'activation': 'identity', 'solver': 'sgd', 'alpha': 0.0013717463660531909, 'hidden_layer_sizes': [20]}",
