@@ -2,7 +2,7 @@ import subprocess
 import sys
 
 scripts = [
-    "slice_data_city.py",
+    #"slice_data_city.py",
     "run_experiment_Mantis_Chronos_class.py",
     #"anomaly_detection.py",
     #"anomaly_classification_logdrop.py",

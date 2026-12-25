@@ -1,0 +1,16 @@
+feature,window,embedding,classifier,accuracy_val,accuracy_test,time,params,error
+event_type,7,Mantis-8M-FT,Mantis-8M-FT,0.6415584415584416,0.6673936750272628,119.74102115631104,ft_checkpoints_Mantis_Chronos_city_filter/event_type_7_Mantis-8M,20261214_155433
+event_type,7,MantisPlus-FT,MantisPlus-FT,0.6077922077922078,0.7186477644492911,120.54001808166504,ft_checkpoints_Mantis_Chronos_city_filter/event_type_7_MantisPlus,20261214_155433
+event_type,7,Mantis-Utica-FT,Mantis-Utica-FT,0.6584415584415585,0.6946564885496184,120.33404898643494,ft_checkpoints_Mantis_Chronos_city_filter/event_type_7_Mantis-Utica,20261214_155433
+event_type,7,MantisV2-FT,MantisV2-FT,0.638961038961039,0.6892039258451472,100.22519659996033,ft_checkpoints_Mantis_Chronos_city_filter/event_type_7_MantisV2,20261214_155433
+event_type,7,Chronos-Bolt-base-FT,Chronos-Bolt-base-FT,0.5974025974025974,0.6543075245365322,100.72188520431519,ft_checkpoints_Mantis_Chronos_city_filter/event_type_7_Chronos-Bolt-base,20261214_155433
+event_type,14,Mantis-8M-FT,Mantis-8M-FT,0.7260606060606061,0.741405849153412,255.59371089935303,ft_checkpoints_Mantis_Chronos_city_filter/event_type_14_Mantis-8M,20261214_155433
+event_type,14,MantisPlus-FT,MantisPlus-FT,0.723030303030303,0.7609030271934325,255.07695412635803,ft_checkpoints_Mantis_Chronos_city_filter/event_type_14_MantisPlus,20261214_155433
+event_type,14,Mantis-Utica-FT,Mantis-Utica-FT,0.7272727272727273,0.7701385325808107,255.38517570495605,ft_checkpoints_Mantis_Chronos_city_filter/event_type_14_Mantis-Utica,20261214_155433
+event_type,14,MantisV2-FT,MantisV2-FT,0.7036363636363636,0.732683427398666,214.80086255073547,ft_checkpoints_Mantis_Chronos_city_filter/event_type_14_MantisV2,20261214_155433
+event_type,14,Chronos-Bolt-base-FT,Chronos-Bolt-base-FT,0.6933333333333334,0.7213955874807594,211.62815594673157,ft_checkpoints_Mantis_Chronos_city_filter/event_type_14_Chronos-Bolt-base,20261214_155433
+event_type,30,Mantis-8M-FT,Mantis-8M-FT,0.775366568914956,0.7586896724181045,529.5003156661987,ft_checkpoints_Mantis_Chronos_city_filter/event_type_30_Mantis-8M,20261214_155433
+event_type,30,MantisPlus-FT,MantisPlus-FT,0.7859237536656891,0.8007001750437609,527.9842772483826,ft_checkpoints_Mantis_Chronos_city_filter/event_type_30_MantisPlus,20261214_155433
+event_type,30,Mantis-Utica-FT,Mantis-Utica-FT,0.7897360703812317,0.7956989247311828,528.2108550071716,ft_checkpoints_Mantis_Chronos_city_filter/event_type_30_Mantis-Utica,20261214_155433
+event_type,30,MantisV2-FT,MantisV2-FT,0.7639296187683284,0.7219304826206552,442.62068271636963,ft_checkpoints_Mantis_Chronos_city_filter/event_type_30_MantisV2,20261214_155433
+event_type,30,Chronos-Bolt-base-FT,Chronos-Bolt-base-FT,0.8002932551319648,0.8089522380595149,428.6632947921753,ft_checkpoints_Mantis_Chronos_city_filter/event_type_30_Chronos-Bolt-base,20261214_155433

@@ -1,1 +1,0 @@
-{"feature": "Continent", "d_window": 7, "method": "Mantis-8M_pretrain_scratch", "fine_tuning_type": "full", "n_classes": 6, "target_len": 512, "classes": {"Asia": 0, "South America": 1, "North America": 2, "Oceania": 3, "Africa": 4, "Europe": 5}}

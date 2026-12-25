@@ -1,5 +1,31 @@
-,Unnamed: 0.2,Unnamed: 0.1,Unnamed: 0,message
-0,0,0,20261030_113459,run with fixed window and mantis with epoch 100
-1,1,20261030_113615,run with fixed window and mantis with epoch 100,run with fixed window and mantis with epoch 100
-2,20261030_124510,run with sliding window and mantis with epoch 100,run with sliding window and mantis with epoch 100,run with sliding window and mantis with epoch 100
-20261030_124542,run with fixed window and embed and classifiy using mantis with epoch 100,run with fixed window and embed and classifiy using mantis with epoch 100,run with fixed window and embed and classifiy using mantis with epoch 100,run with fixed window and embed and classifiy using mantis with epoch 100
+timestamp,message,success
+20261030_113459,run with fixed window and mantis with epoch 100,
+20261030_113615,run with fixed window and mantis with epoch 100,
+20261030_124510,run with sliding window and mantis with epoch 100,
+20261030_124542,run with fixed window and embed and classifiy using mantis with epoch 100,
+20261102_104412,run with fixed window and mantis with epoch 100,
+20261102_110549,run with fixed window and mantis with epoch 100,
+20261102_142412,run with sliding window and mantis with epoch 100,
+20261104_030636,run with fixed window and mantis with epoch 100,True
+20261105_113815,classification of sliding window data using mantis embedding and classification only on event type,False
+20261106_114104,classification of sliding window data using mantis embedding and classification only on event type (missing mantis class),False
+20261109_163442,classification of sliding window data using chronos-bolt-small embedding and classification only on event type,False
+20261113_131441,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train and test split using countries, ntl data standardize per original case_id and not window",False
+20261113_132041,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train and test split using countries, ntl data standardize per original case_id and not window",False
+20261113_132843,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train and test split using countries, ntl data standardize per original case_id and not window",False
+20261117_153220,classification of sliding window data using chronos-bolt-small embedding and classification only on event type,False
+20261117_170935,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train and test split using countries, ntl data standardize per original case_id and not window (equilibrate classes)",False
+20261118_170814,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train, val and test split using countries, ntl data standardize per original case_id and not window (equilibrate classes)",False
+20261123_005808,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train, val and test split using countries, ntl data filled (no std))",False
+20261125_161047,"classification of sliding window data using mantis and chronos embedding and classification only on event type, train, val and test split using countries, ntl data std per window)",False
+20261126_145627,"classification of sliding window data using chronos ONLY embedding and classification only on event type, train, val and test split using countries, ntl data std per window)",False
+20261221_151414,,False
+20261221_173105,0 ok / 750 errors,False
+20261222_124243,,True
+20261222_180838,0 ok / 6 errors,False
+20261222_181432,30 ok / 0 errors,True
+20261223_134329,126 ok / 0 errors,True
+20261223_234156,28 ok / 0 errors,True
+20261224_003037,608 ok / 40 errors,True
+20261224_124300,180 ok / 6 errors,True
+20261224_223558,92 ok / 22 errors,True

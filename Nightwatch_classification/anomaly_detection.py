@@ -18,24 +18,10 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 #%%
 
-from data_loader import load_data
-cases, ntl_data = load_data()
 
-from sklearn.model_selection import StratifiedGroupKFold
-sgkf = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)
-folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['city'])]
-case_split = pd.Series('train', index=cases.index)
-case_split.iloc[folds[0]] = 'test'
-case_split.iloc[folds[1]] = 'val'
 
-cases['split_event_type'] = cases.index.map(case_split)
-ntl_data = ntl_data.merge(
-        cases[['split_event_type']].reset_index(inplace=False),
-
-        on='case_id',
-        how='left')
-
-result_path = 'Nightwatch_results_city'
+version_name = '_city_filter'
+result_path = 'Nightwatch_results' + version_name
 os.makedirs(result_path, exist_ok=True)
  
 #%%
@@ -58,9 +44,27 @@ def anomaly_detection(result_folder, method,ntl_df, filename=None, period=7, con
 
     anomaly_results.to_csv(f'{result_folder}/anomaly_results_{filename}.csv', index=False)  
     print(f'Anomalies saved in : {result_folder}/anomaly_results_{filename}.csv')  
+    
+    return anomaly_results
 
 #%%
 """
+from data_loader import load_data
+cases, ntl_data = load_data()
+
+from sklearn.model_selection import StratifiedGroupKFold
+sgkf = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)
+folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['city'])]
+case_split = pd.Series('train', index=cases.index)
+case_split.iloc[folds[0]] = 'test'
+case_split.iloc[folds[1]] = 'val'
+
+cases['split_event_type'] = cases.index.map(case_split)
+ntl_data = ntl_data.merge(
+        cases[['split_event_type']].reset_index(inplace=False),
+
+        on='case_id',
+        how='left')
 # Anomaly detection with logdrop
 print(f'{5*'='} Anomaly detection using logdrop (alpha = 0.05) {5*'='}')
 anomaly_detection(result_path, 'logdrop',ntl_data, alpha=0.05)

@@ -277,7 +277,7 @@ def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax):
 
 
 #%%
-for nw_folder in ['Nightwatch_results_filter', 'Nightwatch_results_eq']:
+for nw_folder in ['Nightwatch_results_city']:#['Nightwatch_results_filter', 'Nightwatch_results_eq']:
     results = compare_results([7,14,30], ['logdrop', 'chronos'],nw_folder,cases)
     results.to_csv(os.path.join(nw_folder,'results_evaluation_metrics.csv'), index=False)
 

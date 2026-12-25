@@ -239,15 +239,17 @@ def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_d
     ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(ax.xaxis.get_major_locator()))
     ax.margins(x=0.01)
     sns.despine(ax=ax)
-
-def plot_example_per_class(d_window,nightwatch_folder, nw_m, method, cases, ntl_data ):
-    fig, ax = plt.subplots(2,2, figsize=(14, 8),
-                                 sharex=True, sharey=True, squeeze=False,
-                                 layout='constrained')
-    plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_data)
 #%%
-
+def plot_example_per_class(d_window,nightwatch_folder, nw_m, method, cases, ntl_data ):
+    fig, ax = plt.subplots(2,2, figsize=(14, 8), layout='constrained')
+    ax = ax.ravel()
+    
+    for i , event_type in enumerate(cases['event_type'].unique()):
+        cid = cases[(cases['event_type'] == event_type) & (cases['split_event_type'] =='test')].sample(1, random_state=42).index
+        plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax[i], cases, ntl_data)
+#%%
 """
+
 import os
 
 from data_loader import load_data
@@ -311,4 +313,6 @@ for nw_folder in ['Nightwatch_results_filter', 'Nightwatch_results_eq']:
                 plt.close(fig)
 
     
-    """
+
+# %%
+"""

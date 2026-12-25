@@ -22,9 +22,10 @@ from anomaly_classification import anomaly_classification
 #%%
 # WORK FOLDERS AND PARAMETERS
 run_anomaly_detection = True
-path_checkpoints = 'ft_checkpoints_Mantis_Chronos_city'
-sliced_data_path = 'data/sliced_data_city'
-nightwatch_folder = 'Nightwatch_results_city'
+version_name = '_city'
+path_checkpoints = 'ft_checkpoints_Mantis_Chronos' + version_name
+sliced_data_path = 'data/sliced_data' + version_name
+nightwatch_folder = 'Nightwatch_results' + version_name
 
 os.makedirs(path_checkpoints, exist_ok=True)
 os.makedirs(sliced_data_path, exist_ok=True)
@@ -32,7 +33,7 @@ os.makedirs(nightwatch_folder, exist_ok=True)
 
 nightwatch_methods = ['logdrop','chronos']
 #nightwatch_methods = ['chronos']
-nightwatch_alpha = [0.05, 0.2]
+nightwatch_alpha = [0.1, 0.2]
 windows = [7,14,30]
 embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base']
 
@@ -40,19 +41,7 @@ embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chro
 # LOAD DATA
 from data_loader import load_data
 cases, ntl_data = load_data()
-from sklearn.model_selection import StratifiedGroupKFold
-sgkf = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)
-folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['city'])]
-case_split = pd.Series('train', index=cases.index)
-case_split.iloc[folds[0]] = 'test'
-case_split.iloc[folds[1]] = 'val'
 
-cases['split_event_type'] = cases.index.map(case_split)
-ntl_data = ntl_data.merge(
-        cases[['split_event_type']].reset_index(inplace=False),
-
-        on='case_id',
-        how='left')
 #%%
 # RUN ANOMALY DETECTION
 if run_anomaly_detection:

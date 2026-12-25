@@ -55,8 +55,10 @@ colors = {'Continent': {
             'Oceania': 'mediumturquoise'}, 
             'event_type': {'conflict': 'tomato',  'disaster': 'mediumseagreen',  'peace': 'deeppink'}}
 
-path = 'data/sliced_data_city'
-path_checkpoints = 'ft_checkpoints_Mantis_Chronos_city'
+
+version_name = '_city_filter'
+path = 'data/sliced_data' + version_name
+path_checkpoints = 'ft_checkpoints_Mantis_Chronos' + version_name
 os.makedirs(path_checkpoints, exist_ok=True)
 
 #%%
