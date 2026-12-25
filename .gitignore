@@ -174,3 +174,4 @@ results/
 results_obsolete/data/
 checkpoints/
 *.pt
+*_obsolete/
