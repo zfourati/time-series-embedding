@@ -1,0 +1,42 @@
+,event_type,Continent,split_event_type,n_events,city,country
+0,conflict,Africa,test,15,10,3
+1,conflict,Africa,train,49,25,3
+2,conflict,Africa,val,12,7,2
+3,conflict,Asia,test,17,14,4
+4,conflict,Asia,train,34,26,4
+5,conflict,Asia,val,28,22,7
+6,conflict,Europe,test,13,13,1
+7,conflict,Europe,train,22,20,1
+8,conflict,Europe,val,12,11,1
+9,disaster,Africa,test,5,5,4
+10,disaster,Africa,train,9,8,5
+11,disaster,Africa,val,3,3,2
+12,disaster,Asia,test,20,19,10
+13,disaster,Asia,train,41,36,10
+14,disaster,Asia,val,15,14,6
+15,disaster,Europe,test,3,3,3
+16,disaster,Europe,train,2,2,1
+17,disaster,North America,test,12,9,5
+18,disaster,North America,train,15,14,5
+19,disaster,North America,val,8,7,4
+20,disaster,Oceania,train,3,2,2
+21,disaster,South America,test,3,3,2
+22,disaster,South America,train,4,4,4
+23,disaster,South America,val,3,3,2
+24,peace,Africa,test,13,13,12
+25,peace,Africa,train,20,20,16
+26,peace,Africa,val,10,10,8
+27,peace,Asia,test,9,9,9
+28,peace,Asia,train,26,26,18
+29,peace,Asia,val,19,19,14
+30,peace,Europe,test,7,7,5
+31,peace,Europe,train,12,12,8
+32,peace,Europe,val,10,10,9
+33,peace,North America,test,4,4,4
+34,peace,North America,train,8,8,5
+35,peace,North America,val,5,5,3
+36,peace,Oceania,test,2,2,2
+37,peace,Oceania,train,3,3,1
+38,peace,South America,test,1,1,1
+39,peace,South America,train,5,5,3
+40,peace,South America,val,2,2,2
