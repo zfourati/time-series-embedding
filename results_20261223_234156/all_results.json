@@ -1,0 +1,342 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "Chronos-Bolt-base": {
+        "time": 1.2811508178710938,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4756324291229248,
+        "shape": [
+          194,
+          256
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-Bolt-base": {
+        "logreg": {
+          "accuracy": 0.6938775510204082,
+          "params": {
+            "C": 1.3571960094149316,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.8186620050989112
+          },
+          "time": 145.07408905029297,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5408163265306123,
+          "params": {
+            "max_depth": 2,
+            "criterion": "gini"
+          },
+          "time": 7.7246363162994385,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6836734693877551,
+          "params": {
+            "n_estimators": 65,
+            "max_depth": 15
+          },
+          "time": 23.303141593933105,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.6224489795918368,
+          "params": {
+            "n_neighbors": 14,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.8742587566375732,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.673469387755102,
+          "params": {
+            "n_estimators": 105,
+            "learning_rate": 0.09085089519278788,
+            "max_depth": 25,
+            "min_child_weight": 2.310952283041388,
+            "subsample": 0.3429142943190694,
+            "colsample_bytree": 0.7438972340070007
+          },
+          "time": 108.73180627822876,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.6938775510204082,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.226309061050415,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7142857142857143,
+          "params": {
+            "var_smoothing": 0.000501171127439645
+          },
+          "time": 0.6152691841125488,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "logreg": {
+          "accuracy": 0.7755102040816326,
+          "params": {
+            "C": 0.028380516724869555,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4243796482861668
+          },
+          "time": 71.42256617546082,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5,
+          "params": {
+            "max_depth": 21,
+            "criterion": "log_loss"
+          },
+          "time": 3.862790822982788,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7244897959183674,
+          "params": {
+            "n_estimators": 162,
+            "max_depth": 24
+          },
+          "time": 23.14557409286499,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7040816326530612,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.0301342010498047,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7448979591836735,
+          "params": {
+            "n_estimators": 167,
+            "learning_rate": 0.2791180839958877,
+            "max_depth": 21,
+            "min_child_weight": 1.690399113002478,
+            "subsample": 0.9615746942620378,
+            "colsample_bytree": 0.10522692931359115
+          },
+          "time": 30.080524921417236,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8163265306122449,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 0.9977474212646484,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7653061224489796,
+          "params": {
+            "var_smoothing": 6.366540054940553e-10
+          },
+          "time": 0.6161019802093506,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "Chronos-Bolt-base": {
+        "time": 0.7407763004302979,
+        "shape": [
+          209,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4402632713317871,
+        "shape": [
+          209,
+          256
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-Bolt-base": {
+        "logreg": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 10.05535488502022,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6439163336469541
+          },
+          "time": 411.7729036808014,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.38823529411764707,
+          "params": {
+            "max_depth": 4,
+            "criterion": "gini"
+          },
+          "time": 8.559559106826782,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.43529411764705883,
+          "params": {
+            "n_estimators": 72,
+            "max_depth": 11
+          },
+          "time": 37.05437779426575,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.38823529411764707,
+          "params": {
+            "n_neighbors": 17,
+            "weights": "uniform",
+            "algorithm": "auto"
+          },
+          "time": 1.571929693222046,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4235294117647059,
+          "params": {
+            "n_estimators": 130,
+            "learning_rate": 0.33007728273544096,
+            "max_depth": 7,
+            "min_child_weight": 7.827155731584289,
+            "subsample": 0.43905454448834064,
+            "colsample_bytree": 0.2762251968426792
+          },
+          "time": 58.76571559906006,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.38823529411764707,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "scale"
+          },
+          "time": 1.6063385009765625,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.29411764705882354,
+          "params": {
+            "var_smoothing": 0.007242132173494498
+          },
+          "time": 0.7255876064300537,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "logreg": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 0.07057452524539516,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.595175582734292
+          },
+          "time": 182.23829698562622,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3764705882352941,
+          "params": {
+            "max_depth": 29,
+            "criterion": "log_loss"
+          },
+          "time": 4.812281847000122,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.43529411764705883,
+          "params": {
+            "n_estimators": 26,
+            "max_depth": 28
+          },
+          "time": 12.585235357284546,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4,
+          "params": {
+            "n_neighbors": 9,
+            "weights": "uniform",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.0338971614837646,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "n_estimators": 196,
+            "learning_rate": 0.6049693615156965,
+            "max_depth": 6,
+            "min_child_weight": 6.591808044437312,
+            "subsample": 0.4745337212848074,
+            "colsample_bytree": 0.589826822148615
+          },
+          "time": 29.61041021347046,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 0.6,
+            "kernel": "rbf",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 1.496913194656372,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.35294117647058826,
+          "params": {
+            "var_smoothing": 1.8493475385200926e-11
+          },
+          "time": 0.6785545349121094,
+          "error": null
+        }
+      }
+    }
+  }
+}

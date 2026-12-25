@@ -1,0 +1,1508 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.3445954322814941,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.361452579498291,
+        "shape": [
+          194,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.8606507778167725,
+        "shape": [
+          194,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.7346938775510204,
+          "params": {
+            "C": 7.92025040081979,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.9757957569489413
+          },
+          "time": 338.9655644893646,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5816326530612245,
+          "params": {
+            "max_depth": 18,
+            "criterion": "log_loss"
+          },
+          "time": 8.479344844818115,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6836734693877551,
+          "params": {
+            "n_estimators": 182,
+            "max_depth": 18
+          },
+          "time": 29.51517415046692,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.6224489795918368,
+          "params": {
+            "n_neighbors": 20,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 1.6891658306121826,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7346938775510204,
+          "params": {
+            "n_estimators": 46,
+            "learning_rate": 0.8256794455659846,
+            "max_depth": 22,
+            "min_child_weight": 9.22420607901097,
+            "subsample": 0.8507862083950839,
+            "colsample_bytree": 0.12220223574706149
+          },
+          "time": 19.835070371627808,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.5918367346938775,
+          "params": {
+            "C": 0.3,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.271291971206665,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.6836734693877551,
+          "params": {
+            "var_smoothing": 7.247374942940063e-07
+          },
+          "time": 0.6260650157928467,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.7142857142857143,
+          "params": {
+            "C": 1.888485010879756,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.030218597092516633
+          },
+          "time": 264.1582794189453,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5612244897959183,
+          "params": {
+            "max_depth": 4,
+            "criterion": "entropy"
+          },
+          "time": 12.435160398483276,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.673469387755102,
+          "params": {
+            "n_estimators": 95,
+            "max_depth": 22
+          },
+          "time": 30.052979946136475,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7040816326530612,
+          "params": {
+            "n_neighbors": 14,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 3.4599363803863525,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7244897959183674,
+          "params": {
+            "n_estimators": 144,
+            "learning_rate": 0.05653420483032283,
+            "max_depth": 22,
+            "min_child_weight": 2.482699669413483,
+            "subsample": 0.38361084481163665,
+            "colsample_bytree": 0.6919833412359465
+          },
+          "time": 219.08713483810425,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7040816326530612,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.6369118690490723,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7142857142857143,
+          "params": {
+            "var_smoothing": 0.00858747437352149
+          },
+          "time": 0.6674990653991699,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.7755102040816326,
+          "params": {
+            "C": 0.07732879595830637,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.5276437203869759
+          },
+          "time": 550.6153235435486,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6326530612244898,
+          "params": {
+            "max_depth": 2,
+            "criterion": "entropy"
+          },
+          "time": 9.102906465530396,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7040816326530612,
+          "params": {
+            "n_estimators": 157,
+            "max_depth": 21
+          },
+          "time": 35.124834299087524,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.673469387755102,
+          "params": {
+            "n_neighbors": 20,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 2.240201711654663,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7653061224489796,
+          "params": {
+            "n_estimators": 171,
+            "learning_rate": 0.23233176133926678,
+            "max_depth": 19,
+            "min_child_weight": 2.4495232577508634,
+            "subsample": 0.21361820090277336,
+            "colsample_bytree": 0.8114392427242629
+          },
+          "time": 80.96856832504272,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7142857142857143,
+          "params": {
+            "C": 0.6,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "auto"
+          },
+          "time": 1.768003225326538,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7346938775510204,
+          "params": {
+            "var_smoothing": 5.224736759328999e-11
+          },
+          "time": 0.6622395515441895,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0311222076416016,
+        "shape": [
+          209,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.403010368347168,
+        "shape": [
+          209,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.723113775253296,
+        "shape": [
+          209,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.4,
+          "params": {
+            "C": 12.117540971815266,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.21174146558077855
+          },
+          "time": 497.8977539539337,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.38823529411764707,
+          "params": {
+            "max_depth": 3,
+            "criterion": "gini"
+          },
+          "time": 8.92372465133667,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4588235294117647,
+          "params": {
+            "n_estimators": 118,
+            "max_depth": 31
+          },
+          "time": 20.69176459312439,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.35294117647058826,
+          "params": {
+            "n_neighbors": 8,
+            "weights": "uniform",
+            "algorithm": "kd_tree"
+          },
+          "time": 1.8962726593017578,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4235294117647059,
+          "params": {
+            "n_estimators": 196,
+            "learning_rate": 0.3544450970945311,
+            "max_depth": 28,
+            "min_child_weight": 6.702907412922133,
+            "subsample": 0.784475566684565,
+            "colsample_bytree": 0.23245586325346526
+          },
+          "time": 95.1905779838562,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 0.1,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.650456428527832,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3058823529411765,
+          "params": {
+            "var_smoothing": 0.00013315902661054872
+          },
+          "time": 0.7454729080200195,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.4235294117647059,
+          "params": {
+            "C": 10.707018527341283,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.11182824615614656
+          },
+          "time": 1175.651445388794,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.38823529411764707,
+          "params": {
+            "max_depth": 12,
+            "criterion": "entropy"
+          },
+          "time": 17.644731998443604,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.43529411764705883,
+          "params": {
+            "n_estimators": 27,
+            "max_depth": 13
+          },
+          "time": 22.13779926300049,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4117647058823529,
+          "params": {
+            "n_neighbors": 6,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 2.3784430027008057,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4470588235294118,
+          "params": {
+            "n_estimators": 176,
+            "learning_rate": 0.1097932248614347,
+            "max_depth": 17,
+            "min_child_weight": 9.001453568481077,
+            "subsample": 0.7363978435316276,
+            "colsample_bytree": 0.2452370855804528
+          },
+          "time": 189.52578210830688,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 0.1,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 2.3634109497070312,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.32941176470588235,
+          "params": {
+            "var_smoothing": 1.955648612812465e-10
+          },
+          "time": 0.7560527324676514,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "C": 0.00010517498710308673,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.42811640862764944
+          },
+          "time": 97.87156462669373,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.4235294117647059,
+          "params": {
+            "max_depth": 3,
+            "criterion": "gini"
+          },
+          "time": 11.264748573303223,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.36470588235294116,
+          "params": {
+            "n_estimators": 129,
+            "max_depth": 2
+          },
+          "time": 38.546385049819946,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.3764705882352941,
+          "params": {
+            "n_neighbors": 11,
+            "weights": "uniform",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.2672839164733887,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.43529411764705883,
+          "params": {
+            "n_estimators": 121,
+            "learning_rate": 0.6045863846157792,
+            "max_depth": 6,
+            "min_child_weight": 2.3172299861376793,
+            "subsample": 0.7987709855069002,
+            "colsample_bytree": 0.6833085921674492
+          },
+          "time": 86.20688605308533,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.3764705882352941,
+          "params": {
+            "C": 0.6,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 2.5349555015563965,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3058823529411765,
+          "params": {
+            "var_smoothing": 0.004013772519383673
+          },
+          "time": 0.7543923854827881,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.019303560256958,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.41686749458313,
+        "shape": [
+          194,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 2.53166127204895,
+        "shape": [
+          194,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.7830188679245284,
+          "params": {
+            "C": 31.293127105962522,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.7618612669336039
+          },
+          "time": 297.70391154289246,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6886792452830188,
+          "params": {
+            "max_depth": 29,
+            "criterion": "gini"
+          },
+          "time": 8.856014490127563,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8490566037735849,
+          "params": {
+            "n_estimators": 199,
+            "max_depth": 12
+          },
+          "time": 29.74558115005493,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "n_neighbors": 13,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 1.6671278476715088,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "n_estimators": 153,
+            "learning_rate": 0.2591088507724002,
+            "max_depth": 28,
+            "min_child_weight": 1.5472390924279738,
+            "subsample": 0.6302392515507699,
+            "colsample_bytree": 0.11532506741794132
+          },
+          "time": 95.33770871162415,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.2366061210632324,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8113207547169812,
+          "params": {
+            "var_smoothing": 1.4793818697346026e-12
+          },
+          "time": 0.6540942192077637,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.7924528301886793,
+          "params": {
+            "C": 0.10026704873670315,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.011625306641289523
+          },
+          "time": 158.87230706214905,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6415094339622641,
+          "params": {
+            "max_depth": 24,
+            "criterion": "log_loss"
+          },
+          "time": 12.671002864837646,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "n_estimators": 83,
+            "max_depth": 8
+          },
+          "time": 25.952688694000244,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "n_neighbors": 10,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.3882787227630615,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8301886792452831,
+          "params": {
+            "n_estimators": 64,
+            "learning_rate": 0.5229137275277126,
+            "max_depth": 29,
+            "min_child_weight": 1.48603033020346,
+            "subsample": 0.7504130150106121,
+            "colsample_bytree": 0.8797864045040977
+          },
+          "time": 70.25170683860779,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8207547169811321,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 1.762272834777832,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7830188679245284,
+          "params": {
+            "var_smoothing": 2.2003432162114156e-06
+          },
+          "time": 0.6744143962860107,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.7830188679245284,
+          "params": {
+            "C": 2.7780262469027104,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.06708260018433417
+          },
+          "time": 580.6520898342133,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6320754716981132,
+          "params": {
+            "max_depth": 30,
+            "criterion": "gini"
+          },
+          "time": 10.205776453018188,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8113207547169812,
+          "params": {
+            "n_estimators": 125,
+            "max_depth": 32
+          },
+          "time": 32.91764855384827,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7924528301886793,
+          "params": {
+            "n_neighbors": 6,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.9008383750915527,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8018867924528302,
+          "params": {
+            "n_estimators": 156,
+            "learning_rate": 0.3984493579231074,
+            "max_depth": 13,
+            "min_child_weight": 6.288968540490274,
+            "subsample": 0.8854672441172514,
+            "colsample_bytree": 0.8059402804560907
+          },
+          "time": 61.61502170562744,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8113207547169812,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.8556609153747559,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7924528301886793,
+          "params": {
+            "var_smoothing": 2.345556985689651e-10
+          },
+          "time": 0.6726021766662598,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0309374332427979,
+        "shape": [
+          214,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.430917024612427,
+        "shape": [
+          214,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.4261205196380615,
+        "shape": [
+          214,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.47126436781609193,
+          "params": {
+            "C": 123.38975714518082,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.12781225250928568
+          },
+          "time": 751.1063368320465,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3563218390804598,
+          "params": {
+            "max_depth": 15,
+            "criterion": "gini"
+          },
+          "time": 10.9382963180542,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.42528735632183906,
+          "params": {
+            "n_estimators": 128,
+            "max_depth": 16
+          },
+          "time": 26.638225555419922,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4367816091954023,
+          "params": {
+            "n_neighbors": 5,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 1.8435688018798828,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4367816091954023,
+          "params": {
+            "n_estimators": 172,
+            "learning_rate": 0.46085648437399374,
+            "max_depth": 12,
+            "min_child_weight": 1.7520005792972921,
+            "subsample": 0.9734850131866735,
+            "colsample_bytree": 0.46552286053945974
+          },
+          "time": 152.27016806602478,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.3793103448275862,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 1.6406092643737793,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.367816091954023,
+          "params": {
+            "var_smoothing": 6.443981419870695e-07
+          },
+          "time": 0.7465555667877197,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.4827586206896552,
+          "params": {
+            "C": 148.6211034884586,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.3620995782345303
+          },
+          "time": 2070.7509586811066,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.4827586206896552,
+          "params": {
+            "max_depth": 19,
+            "criterion": "gini"
+          },
+          "time": 18.040725469589233,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.3793103448275862,
+          "params": {
+            "n_estimators": 61,
+            "max_depth": 18
+          },
+          "time": 33.67894959449768,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.47126436781609193,
+          "params": {
+            "n_neighbors": 4,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.794538974761963,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.5287356321839081,
+          "params": {
+            "n_estimators": 127,
+            "learning_rate": 0.34829633536997345,
+            "max_depth": 16,
+            "min_child_weight": 1.17689956681544,
+            "subsample": 0.6149827395846286,
+            "colsample_bytree": 0.8358566791121989
+          },
+          "time": 140.496976852417,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.42528735632183906,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 2.1189582347869873,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2988505747126437,
+          "params": {
+            "var_smoothing": 0.0048817269730451664
+          },
+          "time": 0.7881569862365723,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.4482758620689655,
+          "params": {
+            "C": 0.7846226594509931,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6169627597651058
+          },
+          "time": 1213.1284568309784,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.4942528735632184,
+          "params": {
+            "max_depth": 27,
+            "criterion": "gini"
+          },
+          "time": 17.325401782989502,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4827586206896552,
+          "params": {
+            "n_estimators": 190,
+            "max_depth": 32
+          },
+          "time": 42.844544410705566,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.42528735632183906,
+          "params": {
+            "n_neighbors": 4,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 2.392659902572632,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4482758620689655,
+          "params": {
+            "n_estimators": 82,
+            "learning_rate": 0.29578084582072495,
+            "max_depth": 6,
+            "min_child_weight": 2.5788847229249594,
+            "subsample": 0.7162620673682517,
+            "colsample_bytree": 0.1556638481372089
+          },
+          "time": 158.98127555847168,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.41379310344827586,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "auto"
+          },
+          "time": 2.2536780834198,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3793103448275862,
+          "params": {
+            "var_smoothing": 0.00875910586287153
+          },
+          "time": 0.7632508277893066,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_30": {
+    "dataset": "event_type_30",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0290508270263672,
+        "shape": [
+          198,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.471521615982056,
+        "shape": [
+          198,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.4164302349090576,
+        "shape": [
+          198,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.8076923076923077,
+          "params": {
+            "C": 1.9461108475022764,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.3479271986411822
+          },
+          "time": 138.06597065925598,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.7211538461538461,
+          "params": {
+            "max_depth": 16,
+            "criterion": "gini"
+          },
+          "time": 7.920807361602783,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7980769230769231,
+          "params": {
+            "n_estimators": 122,
+            "max_depth": 32
+          },
+          "time": 27.66848349571228,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7788461538461539,
+          "params": {
+            "n_neighbors": 11,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.7175137996673584,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7884615384615384,
+          "params": {
+            "n_estimators": 151,
+            "learning_rate": 0.030495994619633187,
+            "max_depth": 30,
+            "min_child_weight": 7.68096386532453,
+            "subsample": 0.6775719715623121,
+            "colsample_bytree": 0.17468191841357794
+          },
+          "time": 70.19280695915222,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8269230769230769,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 1.2405345439910889,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8461538461538461,
+          "params": {
+            "var_smoothing": 0.001058053799530579
+          },
+          "time": 0.6469395160675049,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.8365384615384616,
+          "params": {
+            "C": 0.787465769706524,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.5374439130620354
+          },
+          "time": 471.78864002227783,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6442307692307693,
+          "params": {
+            "max_depth": 30,
+            "criterion": "log_loss"
+          },
+          "time": 12.61723017692566,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8173076923076923,
+          "params": {
+            "n_estimators": 88,
+            "max_depth": 18
+          },
+          "time": 28.250477075576782,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7788461538461539,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 2.7127392292022705,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8076923076923077,
+          "params": {
+            "n_estimators": 128,
+            "learning_rate": 0.015957327774110297,
+            "max_depth": 24,
+            "min_child_weight": 2.19338415855883,
+            "subsample": 0.9830802207594044,
+            "colsample_bytree": 0.19222201971845
+          },
+          "time": 203.69167113304138,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8942307692307693,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "auto"
+          },
+          "time": 1.5723702907562256,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8846153846153846,
+          "params": {
+            "var_smoothing": 0.0004931312260792863
+          },
+          "time": 0.6692483425140381,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.8269230769230769,
+          "params": {
+            "C": 986.2516727019016,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.7661358091284636
+          },
+          "time": 818.3977990150452,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.7019230769230769,
+          "params": {
+            "max_depth": 24,
+            "criterion": "gini"
+          },
+          "time": 10.443221807479858,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7884615384615384,
+          "params": {
+            "n_estimators": 106,
+            "max_depth": 25
+          },
+          "time": 31.963852405548096,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.8076923076923077,
+          "params": {
+            "n_neighbors": 19,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.868605613708496,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8269230769230769,
+          "params": {
+            "n_estimators": 178,
+            "learning_rate": 0.4661137491766276,
+            "max_depth": 19,
+            "min_child_weight": 1.7108812429386977,
+            "subsample": 0.9161504641624661,
+            "colsample_bytree": 0.2112589184715653
+          },
+          "time": 64.3879041671753,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8365384615384616,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.759526014328003,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8461538461538461,
+          "params": {
+            "var_smoothing": 1.2682721364891177e-09
+          },
+          "time": 0.6643893718719482,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0303013324737549,
+        "shape": [
+          212,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.52637505531311,
+        "shape": [
+          212,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.4545176029205322,
+        "shape": [
+          212,
+          1024
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.42391304347826086,
+          "params": {
+            "C": 24.118063467066513,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.23045500417034892
+          },
+          "time": 552.5676176548004,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.34782608695652173,
+          "params": {
+            "max_depth": 5,
+            "criterion": "gini"
+          },
+          "time": 9.575925588607788,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.43478260869565216,
+          "params": {
+            "n_estimators": 136,
+            "max_depth": 20
+          },
+          "time": 29.994970560073853,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.41304347826086957,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.7543692588806152,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.391304347826087,
+          "params": {
+            "n_estimators": 39,
+            "learning_rate": 0.33806689626748987,
+            "max_depth": 12,
+            "min_child_weight": 9.488280462787023,
+            "subsample": 0.8545291130241343,
+            "colsample_bytree": 0.5948422611796498
+          },
+          "time": 45.20874547958374,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.3695652173913043,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.4746599197387695,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.40217391304347827,
+          "params": {
+            "var_smoothing": 4.0274726567964307e-10
+          },
+          "time": 0.6998505592346191,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.41304347826086957,
+          "params": {
+            "C": 6.111202032511944,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6237928087624687
+          },
+          "time": 1671.5741004943848,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.358695652173913,
+          "params": {
+            "max_depth": 14,
+            "criterion": "log_loss"
+          },
+          "time": 17.988486766815186,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.391304347826087,
+          "params": {
+            "n_estimators": 152,
+            "max_depth": 18
+          },
+          "time": 44.7899432182312,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.43478260869565216,
+          "params": {
+            "n_neighbors": 19,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 2.12161922454834,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.391304347826087,
+          "params": {
+            "n_estimators": 116,
+            "learning_rate": 0.08712045000391687,
+            "max_depth": 22,
+            "min_child_weight": 4.25324292229967,
+            "subsample": 0.42543600534033044,
+            "colsample_bytree": 0.28736360592178095
+          },
+          "time": 153.83454751968384,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.43478260869565216,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 2.001917600631714,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3804347826086957,
+          "params": {
+            "var_smoothing": 0.009347747442070179
+          },
+          "time": 0.7867131233215332,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.4782608695652174,
+          "params": {
+            "C": 0.5912296054735614,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.445552775551756
+          },
+          "time": 1535.6256408691406,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.31521739130434784,
+          "params": {
+            "max_depth": 4,
+            "criterion": "gini"
+          },
+          "time": 13.00005030632019,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.391304347826087,
+          "params": {
+            "n_estimators": 100,
+            "max_depth": 12
+          },
+          "time": 37.42191934585571,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4782608695652174,
+          "params": {
+            "n_neighbors": 2,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.9241840839385986,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4673913043478261,
+          "params": {
+            "n_estimators": 100,
+            "learning_rate": 0.3211379026694013,
+            "max_depth": 4,
+            "min_child_weight": 9.371327848220227,
+            "subsample": 0.858510655759816,
+            "colsample_bytree": 0.8525720514246737
+          },
+          "time": 115.85154032707214,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4891304347826087,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 2.047907590866089,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.391304347826087,
+          "params": {
+            "var_smoothing": 8.290840556317065e-06
+          },
+          "time": 0.7628183364868164,
+          "error": null
+        }
+      }
+    }
+  }
+}

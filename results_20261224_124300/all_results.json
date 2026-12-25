@@ -1,0 +1,2216 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.4401469230651855,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.924367666244507,
+        "shape": [
+          194,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.6889078617095947,
+        "shape": [
+          194,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.8457033634185791,
+        "shape": [
+          194,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 14.120045900344849,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.871438980102539,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "C": 8.683820114182046,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.9804673952805476
+          },
+          "time": 285.6141605377197,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5887096774193549,
+          "params": {
+            "max_depth": 23,
+            "criterion": "entropy"
+          },
+          "time": 9.403478622436523,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6370967741935484,
+          "params": {
+            "n_estimators": 52,
+            "max_depth": 8
+          },
+          "time": 29.107831478118896,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.6129032258064516,
+          "params": {
+            "n_neighbors": 20,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 1.8407270908355713,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7258064516129032,
+          "params": {
+            "n_estimators": 168,
+            "learning_rate": 0.26811206174607727,
+            "max_depth": 29,
+            "min_child_weight": 5.401232928420003,
+            "subsample": 0.8590889766853947,
+            "colsample_bytree": 0.1115228384952128
+          },
+          "time": 69.94698143005371,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.6209677419354839,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.3480315208435059,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.6854838709677419,
+          "params": {
+            "var_smoothing": 3.594738003720641e-10
+          },
+          "time": 0.6591956615447998,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.7096774193548387,
+          "params": {
+            "C": 0.7007775168432316,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.013626548166014822
+          },
+          "time": 312.26344752311707,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5403225806451613,
+          "params": {
+            "max_depth": 27,
+            "criterion": "entropy"
+          },
+          "time": 12.82325530052185,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6451612903225806,
+          "params": {
+            "n_estimators": 88,
+            "max_depth": 10
+          },
+          "time": 27.322838068008423,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.6612903225806451,
+          "params": {
+            "n_neighbors": 12,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 2.311830759048462,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.717741935483871,
+          "params": {
+            "n_estimators": 92,
+            "learning_rate": 0.2722373084917067,
+            "max_depth": 4,
+            "min_child_weight": 4.633202747834481,
+            "subsample": 0.8186481562814266,
+            "colsample_bytree": 0.3472078610791595
+          },
+          "time": 126.16792273521423,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.6854838709677419,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.7384705543518066,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "var_smoothing": 0.007924763790991876
+          },
+          "time": 0.6760416030883789,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.75,
+          "params": {
+            "C": 0.031379485535336295,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.27453752642331225
+          },
+          "time": 266.58424186706543,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6290322580645161,
+          "params": {
+            "max_depth": 26,
+            "criterion": "log_loss"
+          },
+          "time": 9.527028560638428,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6693548387096774,
+          "params": {
+            "n_estimators": 51,
+            "max_depth": 13
+          },
+          "time": 32.07583427429199,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.6612903225806451,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "uniform",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.2768099308013916,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7983870967741935,
+          "params": {
+            "n_estimators": 147,
+            "learning_rate": 0.17204055826832806,
+            "max_depth": 10,
+            "min_child_weight": 5.279530812106576,
+            "subsample": 0.7735732136390545,
+            "colsample_bytree": 0.2136110067637102
+          },
+          "time": 107.95704936981201,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7338709677419355,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 5,
+            "gamma": "scale"
+          },
+          "time": 1.9425737857818604,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7338709677419355,
+          "params": {
+            "var_smoothing": 0.00023052521813249542
+          },
+          "time": 0.6744239330291748,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.717741935483871,
+          "params": {
+            "C": 16.86216202328389,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.7086773484526154
+          },
+          "time": 77.28666615486145,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6048387096774194,
+          "params": {
+            "max_depth": 21,
+            "criterion": "log_loss"
+          },
+          "time": 5.917337417602539,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7258064516129032,
+          "params": {
+            "n_estimators": 148,
+            "max_depth": 10
+          },
+          "time": 28.63623356819153,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7258064516129032,
+          "params": {
+            "n_neighbors": 13,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 1.6647617816925049,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "n_estimators": 195,
+            "learning_rate": 0.012314925505255685,
+            "max_depth": 3,
+            "min_child_weight": 7.500059256031844,
+            "subsample": 0.8025345704517349,
+            "colsample_bytree": 0.8473125732786938
+          },
+          "time": 75.51506614685059,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.6935483870967742,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 1.348459243774414,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "var_smoothing": 0.0015869915244830974
+          },
+          "time": 0.6542587280273438,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.8467741935483871,
+          "val_accuracy": 0.7952755905511811,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_7_Mantis-8M",
+          "time": 14.120045900344849,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.6370967741935484,
+          "val_accuracy": 0.6850393700787402,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_7_Chronos-Bolt-base",
+          "time": 13.871438980102539,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  },
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0788381099700928,
+        "shape": [
+          209,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.908777713775635,
+        "shape": [
+          209,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.507310390472412,
+        "shape": [
+          209,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5438270568847656,
+        "shape": [
+          209,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 13.970067024230957,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.440905809402466,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 15.152377765976176,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4133564033905185
+          },
+          "time": 433.57542610168457,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.32231404958677684,
+          "params": {
+            "max_depth": 3,
+            "criterion": "entropy"
+          },
+          "time": 10.766555309295654,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "n_estimators": 37,
+            "max_depth": 7
+          },
+          "time": 18.49006414413452,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "n_neighbors": 8,
+            "weights": "uniform",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.9962615966796875,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4380165289256198,
+          "params": {
+            "n_estimators": 166,
+            "learning_rate": 0.4032083892119338,
+            "max_depth": 28,
+            "min_child_weight": 9.468785820308419,
+            "subsample": 0.9367648475119243,
+            "colsample_bytree": 0.7744802190958634
+          },
+          "time": 111.6182177066803,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 0.3,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.7218372821807861,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3305785123966942,
+          "params": {
+            "var_smoothing": 9.43144496084712e-12
+          },
+          "time": 0.7423481941223145,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 8.5147587778239,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6439537535859793
+          },
+          "time": 1695.1579043865204,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "max_depth": 22,
+            "criterion": "log_loss"
+          },
+          "time": 18.35427951812744,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "n_estimators": 27,
+            "max_depth": 12
+          },
+          "time": 19.84072208404541,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "n_neighbors": 10,
+            "weights": "uniform",
+            "algorithm": "brute"
+          },
+          "time": 2.915898084640503,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4380165289256198,
+          "params": {
+            "n_estimators": 113,
+            "learning_rate": 0.4176716142234962,
+            "max_depth": 15,
+            "min_child_weight": 3.464491281832444,
+            "subsample": 0.5700242979269418,
+            "colsample_bytree": 0.25535500069853456
+          },
+          "time": 115.79822182655334,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 0.1,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 2.3330202102661133,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.32231404958677684,
+          "params": {
+            "var_smoothing": 2.4680035702311996e-08
+          },
+          "time": 0.8068037033081055,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 0.046360367319576094,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6451701275979871
+          },
+          "time": 136.75464034080505,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "max_depth": 3,
+            "criterion": "gini"
+          },
+          "time": 11.929845333099365,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "n_estimators": 43,
+            "max_depth": 5
+          },
+          "time": 31.822493076324463,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "n_neighbors": 11,
+            "weights": "uniform",
+            "algorithm": "brute"
+          },
+          "time": 2.3942644596099854,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.34710743801652894,
+          "params": {
+            "n_estimators": 71,
+            "learning_rate": 0.9749314919887258,
+            "max_depth": 15,
+            "min_child_weight": 3.810795444350991,
+            "subsample": 0.9791405698218371,
+            "colsample_bytree": 0.6570478179566737
+          },
+          "time": 88.33943462371826,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 0.6,
+            "kernel": "rbf",
+            "degree": 5,
+            "gamma": "scale"
+          },
+          "time": 2.583043336868286,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2975206611570248,
+          "params": {
+            "var_smoothing": 0.007336749186040583
+          },
+          "time": 0.7283623218536377,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 6.641539465159944e-05,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.42242018003163906
+          },
+          "time": 39.60047960281372,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "max_depth": 3,
+            "criterion": "gini"
+          },
+          "time": 6.3916401863098145,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "n_estimators": 20,
+            "max_depth": 20
+          },
+          "time": 18.838348865509033,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "n_neighbors": 13,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.61332106590271,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "n_estimators": 21,
+            "learning_rate": 0.15173987197085514,
+            "max_depth": 26,
+            "min_child_weight": 7.7416962716646225,
+            "subsample": 0.46760582100956916,
+            "colsample_bytree": 0.40065569708530224
+          },
+          "time": 20.66833996772766,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 1.5032851696014404,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2396694214876033,
+          "params": {
+            "var_smoothing": 0.008452193512324475
+          },
+          "time": 0.6798062324523926,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.38016528925619836,
+          "val_accuracy": 0.371900826446281,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_7_Mantis-8M",
+          "time": 13.970067024230957,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.2809917355371901,
+          "val_accuracy": 0.35537190082644626,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_7_Chronos-Bolt-base",
+          "time": 13.440905809402466,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0903866291046143,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.8955864906311035,
+        "shape": [
+          194,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.5023176670074463,
+        "shape": [
+          194,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5277657508850098,
+        "shape": [
+          194,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 14.02190613746643,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.365345239639282,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "C": 21.93864278220795,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4905408633676414
+          },
+          "time": 343.5684938430786,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6774193548387096,
+          "params": {
+            "max_depth": 17,
+            "criterion": "gini"
+          },
+          "time": 8.973345518112183,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7419354838709677,
+          "params": {
+            "n_estimators": 98,
+            "max_depth": 27
+          },
+          "time": 28.432361841201782,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7338709677419355,
+          "params": {
+            "n_neighbors": 11,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.8406641483306885,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "n_estimators": 170,
+            "learning_rate": 0.08849484945766085,
+            "max_depth": 23,
+            "min_child_weight": 3.4265880383263583,
+            "subsample": 0.439634671391795,
+            "colsample_bytree": 0.6568847719864123
+          },
+          "time": 80.99693274497986,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "auto"
+          },
+          "time": 1.2820820808410645,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "var_smoothing": 0.003018976124114179
+          },
+          "time": 0.638498067855835,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "C": 517.8875033214928,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.1652492358891239
+          },
+          "time": 528.5908071994781,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6290322580645161,
+          "params": {
+            "max_depth": 30,
+            "criterion": "log_loss"
+          },
+          "time": 12.88821005821228,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "n_estimators": 128,
+            "max_depth": 12
+          },
+          "time": 23.24919867515564,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "n_neighbors": 10,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 2.2269351482391357,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "n_estimators": 129,
+            "learning_rate": 0.028629093671598153,
+            "max_depth": 9,
+            "min_child_weight": 2.7501745191672655,
+            "subsample": 0.572973412582039,
+            "colsample_bytree": 0.9429182074674647
+          },
+          "time": 156.68615436553955,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8145161290322581,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.6632544994354248,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "var_smoothing": 2.7274713975889663e-12
+          },
+          "time": 0.699317455291748,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "C": 2.995696635282115,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.06877508322355924
+          },
+          "time": 647.7174844741821,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6290322580645161,
+          "params": {
+            "max_depth": 7,
+            "criterion": "gini"
+          },
+          "time": 9.652405023574829,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "n_estimators": 198,
+            "max_depth": 11
+          },
+          "time": 38.81834363937378,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.75,
+          "params": {
+            "n_neighbors": 6,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.1574063301086426,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "n_estimators": 181,
+            "learning_rate": 0.2237549748070167,
+            "max_depth": 10,
+            "min_child_weight": 5.960095458416869,
+            "subsample": 0.8943409275715952,
+            "colsample_bytree": 0.8926773176433953
+          },
+          "time": 110.85068774223328,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 1.9897608757019043,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "var_smoothing": 4.694599274674784e-08
+          },
+          "time": 0.669856071472168,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "C": 45.78210093274496,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4137319318232826
+          },
+          "time": 24.238560438156128,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.717741935483871,
+          "params": {
+            "max_depth": 25,
+            "criterion": "log_loss"
+          },
+          "time": 5.071497678756714,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "n_estimators": 54,
+            "max_depth": 32
+          },
+          "time": 22.762299060821533,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.8145161290322581,
+          "params": {
+            "n_neighbors": 13,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 1.6707143783569336,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8145161290322581,
+          "params": {
+            "n_estimators": 101,
+            "learning_rate": 0.42278953629106536,
+            "max_depth": 2,
+            "min_child_weight": 6.7448369622770015,
+            "subsample": 0.8626395253013025,
+            "colsample_bytree": 0.16326834293757386
+          },
+          "time": 21.438016176223755,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 5,
+            "gamma": "scale"
+          },
+          "time": 1.2790088653564453,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8225806451612904,
+          "params": {
+            "var_smoothing": 2.9085535248044444e-11
+          },
+          "time": 0.649320125579834,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.8629032258064516,
+          "val_accuracy": 0.8976377952755905,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_14_Mantis-8M",
+          "time": 14.02190613746643,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.7661290322580645,
+          "val_accuracy": 0.7244094488188977,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_14_Chronos-Bolt-base",
+          "time": 13.365345239639282,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.0518333911895752,
+        "shape": [
+          214,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.9674365520477295,
+        "shape": [
+          214,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.5276315212249756,
+        "shape": [
+          214,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5241401195526123,
+        "shape": [
+          214,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 14.184567928314209,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.595645904541016,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "C": 818.838053663233,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.02263346337779379
+          },
+          "time": 751.911648273468,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3305785123966942,
+          "params": {
+            "max_depth": 6,
+            "criterion": "gini"
+          },
+          "time": 9.979313135147095,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "n_estimators": 40,
+            "max_depth": 25
+          },
+          "time": 32.071699380874634,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "n_neighbors": 6,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 1.8548054695129395,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "n_estimators": 74,
+            "learning_rate": 0.3889591110463362,
+            "max_depth": 14,
+            "min_child_weight": 1.8687880608053007,
+            "subsample": 0.5376029312354846,
+            "colsample_bytree": 0.2649227371782921
+          },
+          "time": 74.45558619499207,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.7538039684295654,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.3140495867768595,
+          "params": {
+            "var_smoothing": 0.000486401833160469
+          },
+          "time": 0.7397809028625488,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.45454545454545453,
+          "params": {
+            "C": 57.63732773775713,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.2007005613339149
+          },
+          "time": 1533.5821101665497,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "max_depth": 26,
+            "criterion": "gini"
+          },
+          "time": 18.649553537368774,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "n_estimators": 113,
+            "max_depth": 9
+          },
+          "time": 40.96795415878296,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "n_neighbors": 4,
+            "weights": "distance",
+            "algorithm": "kd_tree"
+          },
+          "time": 2.8305256366729736,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "n_estimators": 188,
+            "learning_rate": 0.5069051864409705,
+            "max_depth": 19,
+            "min_child_weight": 7.890276520428927,
+            "subsample": 0.805718514142701,
+            "colsample_bytree": 0.1631357524211576
+          },
+          "time": 148.15029788017273,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4049586776859504,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 2.370741605758667,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2892561983471074,
+          "params": {
+            "var_smoothing": 3.158316065624429e-08
+          },
+          "time": 0.8362886905670166,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 0.015188659290203778,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.03359877896386699
+          },
+          "time": 798.2785506248474,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.4380165289256198,
+          "params": {
+            "max_depth": 25,
+            "criterion": "gini"
+          },
+          "time": 16.5148663520813,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "n_estimators": 59,
+            "max_depth": 21
+          },
+          "time": 41.72104787826538,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4049586776859504,
+          "params": {
+            "n_neighbors": 4,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 2.1139163970947266,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4628099173553719,
+          "params": {
+            "n_estimators": 162,
+            "learning_rate": 0.2018642404832519,
+            "max_depth": 16,
+            "min_child_weight": 2.284817443777768,
+            "subsample": 0.9064441526124389,
+            "colsample_bytree": 0.8623686386753325
+          },
+          "time": 246.7911341190338,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4214876033057851,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "auto"
+          },
+          "time": 2.674760103225708,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.34710743801652894,
+          "params": {
+            "var_smoothing": 3.1249145446432527e-09
+          },
+          "time": 0.7321655750274658,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "C": 336.53191831880963,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4953485120682858
+          },
+          "time": 66.76327419281006,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "max_depth": 2,
+            "criterion": "gini"
+          },
+          "time": 6.0755414962768555,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "n_estimators": 174,
+            "max_depth": 28
+          },
+          "time": 23.521934509277344,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "n_neighbors": 8,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.3563613891601562,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "n_estimators": 160,
+            "learning_rate": 0.058703433129536395,
+            "max_depth": 17,
+            "min_child_weight": 1.4792935528282687,
+            "subsample": 0.9698701530444166,
+            "colsample_bytree": 0.26375016172254373
+          },
+          "time": 161.91928553581238,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.5010263919830322,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2892561983471074,
+          "params": {
+            "var_smoothing": 0.003788885585246753
+          },
+          "time": 0.7057032585144043,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.371900826446281,
+          "val_accuracy": 0.39669421487603307,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_14_Mantis-8M",
+          "time": 14.184567928314209,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.4214876033057851,
+          "val_accuracy": 0.35537190082644626,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_14_Chronos-Bolt-base",
+          "time": 13.595645904541016,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  },
+  "event_type_30": {
+    "dataset": "event_type_30",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.1163840293884277,
+        "shape": [
+          198,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.909304618835449,
+        "shape": [
+          198,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.5075347423553467,
+        "shape": [
+          198,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5441482067108154,
+        "shape": [
+          198,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 13.750826120376587,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.567261695861816,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "C": 3.2719451406358226,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6201206248422266
+          },
+          "time": 192.87748622894287,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6290322580645161,
+          "params": {
+            "max_depth": 4,
+            "criterion": "log_loss"
+          },
+          "time": 7.508336782455444,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "n_estimators": 111,
+            "max_depth": 16
+          },
+          "time": 25.313326597213745,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "n_neighbors": 9,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.064244031906128,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7419354838709677,
+          "params": {
+            "n_estimators": 41,
+            "learning_rate": 0.5075782475923517,
+            "max_depth": 23,
+            "min_child_weight": 4.752211099839219,
+            "subsample": 0.8913940971357227,
+            "colsample_bytree": 0.5353367191270155
+          },
+          "time": 31.53031015396118,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "auto"
+          },
+          "time": 1.3228747844696045,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8387096774193549,
+          "params": {
+            "var_smoothing": 0.0019452889238978659
+          },
+          "time": 0.6540462970733643,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.8709677419354839,
+          "params": {
+            "C": 266.35618171458907,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.256552480584716
+          },
+          "time": 536.6019628047943,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6370967741935484,
+          "params": {
+            "max_depth": 7,
+            "criterion": "entropy"
+          },
+          "time": 12.656574964523315,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "n_estimators": 39,
+            "max_depth": 32
+          },
+          "time": 25.967594146728516,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "n_neighbors": 3,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 2.309645175933838,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "n_estimators": 11,
+            "learning_rate": 0.5999586808708632,
+            "max_depth": 5,
+            "min_child_weight": 1.7267338622805704,
+            "subsample": 0.8970701156967944,
+            "colsample_bytree": 0.9859800007627565
+          },
+          "time": 40.32083868980408,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8870967741935484,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "scale"
+          },
+          "time": 1.7017390727996826,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8629032258064516,
+          "params": {
+            "var_smoothing": 1.113157535174013e-12
+          },
+          "time": 0.7119467258453369,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "C": 0.004137529098120199,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.04866117783094637
+          },
+          "time": 435.29173040390015,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "max_depth": 4,
+            "criterion": "gini"
+          },
+          "time": 9.400586128234863,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "n_estimators": 53,
+            "max_depth": 29
+          },
+          "time": 23.605740308761597,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7983870967741935,
+          "params": {
+            "n_neighbors": 16,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 2.2919511795043945,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "n_estimators": 162,
+            "learning_rate": 0.036073613404657506,
+            "max_depth": 6,
+            "min_child_weight": 3.5319773722658634,
+            "subsample": 0.5499257454621572,
+            "colsample_bytree": 0.5006562465619262
+          },
+          "time": 122.75265574455261,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8145161290322581,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.8507771492004395,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8387096774193549,
+          "params": {
+            "var_smoothing": 0.0022628309193452006
+          },
+          "time": 0.6754934787750244,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.8951612903225806,
+          "params": {
+            "C": 263.5016288421085,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.9678084707384979
+          },
+          "time": 71.06956171989441,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "max_depth": 3,
+            "criterion": "log_loss"
+          },
+          "time": 4.403449773788452,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "n_estimators": 140,
+            "max_depth": 17
+          },
+          "time": 21.02893829345703,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.8467741935483871,
+          "params": {
+            "n_neighbors": 12,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.4094195365905762,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.8387096774193549,
+          "params": {
+            "n_estimators": 158,
+            "learning_rate": 0.5558698916681503,
+            "max_depth": 30,
+            "min_child_weight": 3.3819389803645303,
+            "subsample": 0.42905189110354847,
+            "colsample_bytree": 0.8582260387077892
+          },
+          "time": 37.28023552894592,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8629032258064516,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 2,
+            "gamma": "scale"
+          },
+          "time": 1.2400343418121338,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.8064516129032258,
+          "params": {
+            "var_smoothing": 4.0511035721557494e-11
+          },
+          "time": 0.6399524211883545,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.8709677419354839,
+          "val_accuracy": 0.8976377952755905,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_30_Mantis-8M",
+          "time": 13.750826120376587,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.7741935483870968,
+          "val_accuracy": 0.8267716535433071,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/event_type_30_Chronos-Bolt-base",
+          "time": 13.567261695861816,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "TiViT-CLIP-B16": {
+        "time": 1.1036734580993652,
+        "shape": [
+          212,
+          768
+        ]
+      },
+      "TiViT-CLIP-H14": {
+        "time": 4.945451498031616,
+        "shape": [
+          212,
+          1280
+        ]
+      },
+      "TiViT+MantisV2": {
+        "time": 1.4985768795013428,
+        "shape": [
+          212,
+          1024
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5077841281890869,
+        "shape": [
+          212,
+          512
+        ]
+      },
+      "Mantis-8M-FT": {
+        "time": 14.106107711791992,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.279227495193481,
+        "shape": null
+      },
+      "Chronos-T5-small-FT": {
+        "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "TiViT-CLIP-B16": {
+        "logreg": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "C": 23.221194570512285,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.6811654210317265
+          },
+          "time": 679.2971076965332,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3305785123966942,
+          "params": {
+            "max_depth": 5,
+            "criterion": "gini"
+          },
+          "time": 9.828247785568237,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "n_estimators": 168,
+            "max_depth": 20
+          },
+          "time": 36.894487619400024,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.7235400676727295,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "n_estimators": 161,
+            "learning_rate": 0.12980065873339608,
+            "max_depth": 30,
+            "min_child_weight": 8.363166399325873,
+            "subsample": 0.6130670905110657,
+            "colsample_bytree": 0.9730606684248947
+          },
+          "time": 113.03589940071106,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 5,
+            "gamma": "auto"
+          },
+          "time": 1.5254771709442139,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "var_smoothing": 1.2496603782709518e-06
+          },
+          "time": 0.739793062210083,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "logreg": {
+          "accuracy": 0.4297520661157025,
+          "params": {
+            "C": 77.48275360513729,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.3314554184762922
+          },
+          "time": 1635.2175869941711,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "max_depth": 30,
+            "criterion": "entropy"
+          },
+          "time": 22.18533182144165,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "n_estimators": 124,
+            "max_depth": 32
+          },
+          "time": 38.22713565826416,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "distance",
+            "algorithm": "brute"
+          },
+          "time": 2.465256929397583,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "n_estimators": 182,
+            "learning_rate": 0.433794735364436,
+            "max_depth": 29,
+            "min_child_weight": 8.906344869607832,
+            "subsample": 0.755673022711392,
+            "colsample_bytree": 0.8559743730137539
+          },
+          "time": 182.87204933166504,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4214876033057851,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "auto"
+          },
+          "time": 2.1955552101135254,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "var_smoothing": 0.009244819953020973
+          },
+          "time": 0.7707502841949463,
+          "error": null
+        }
+      },
+      "TiViT+MantisV2": {
+        "logreg": {
+          "accuracy": 0.4214876033057851,
+          "params": {
+            "C": 1.7235815345904157,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.7298378124822872
+          },
+          "time": 1518.0543928146362,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3305785123966942,
+          "params": {
+            "max_depth": 3,
+            "criterion": "gini"
+          },
+          "time": 14.16471815109253,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "n_estimators": 188,
+            "max_depth": 24
+          },
+          "time": 45.72330689430237,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4628099173553719,
+          "params": {
+            "n_neighbors": 1,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.360854387283325,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4628099173553719,
+          "params": {
+            "n_estimators": 61,
+            "learning_rate": 0.22703189230302104,
+            "max_depth": 32,
+            "min_child_weight": 2.3890151908238932,
+            "subsample": 0.39864982156261053,
+            "colsample_bytree": 0.6258599192279644
+          },
+          "time": 97.14470553398132,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4297520661157025,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 2.2081239223480225,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "var_smoothing": 2.6046709990865763e-12
+          },
+          "time": 0.7560591697692871,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "logreg": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "C": 532.5942290627827,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.9697185931557875
+          },
+          "time": 284.50895643234253,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "max_depth": 13,
+            "criterion": "log_loss"
+          },
+          "time": 9.27720022201538,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4049586776859504,
+          "params": {
+            "n_estimators": 29,
+            "max_depth": 24
+          },
+          "time": 21.804813623428345,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "n_neighbors": 6,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 1.6012499332427979,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4297520661157025,
+          "params": {
+            "n_estimators": 190,
+            "learning_rate": 0.19212042967776125,
+            "max_depth": 14,
+            "min_child_weight": 3.8463244223614983,
+            "subsample": 0.7271314209037592,
+            "colsample_bytree": 0.6211460250531283
+          },
+          "time": 134.0964503288269,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "C": 1,
+            "kernel": "rbf",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.519709587097168,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2727272727272727,
+          "params": {
+            "var_smoothing": 2.7773057857868583e-07
+          },
+          "time": 0.6874098777770996,
+          "error": null
+        }
+      },
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.4132231404958678,
+          "val_accuracy": 0.4628099173553719,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_30_Mantis-8M",
+          "time": 14.106107711791992,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.4793388429752066,
+          "val_accuracy": 0.4132231404958678,
+          "params": "ft_checkpoints_Mantis_Chronos_20261224_124300/Continent_30_Chronos-Bolt-base",
+          "time": 13.279227495193481,
+          "error": null
+        }
+      },
+      "Chronos-T5-small-FT": {
+        "Chronos-T5-small-FT": {
+          "error": "ChronosBoltConfig.__init__() got an unexpected keyword argument 'tokenizer_class'"
+        }
+      }
+    }
+  }
+}

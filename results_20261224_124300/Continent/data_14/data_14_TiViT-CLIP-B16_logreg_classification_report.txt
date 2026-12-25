@@ -1,0 +1,12 @@
+               precision    recall  f1-score   support
+
+         Asia       0.47      0.58      0.52        45
+South America       0.00      0.00      0.00         6
+North America       0.29      0.14      0.19        14
+      Oceania       0.00      0.00      0.00         3
+       Africa       0.44      0.42      0.43        36
+       Europe       0.29      0.41      0.34        17
+
+     accuracy                           0.41       121
+    macro avg       0.25      0.26      0.25       121
+ weighted avg       0.38      0.41      0.39       121

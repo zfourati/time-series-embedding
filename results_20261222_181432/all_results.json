@@ -1,0 +1,512 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 14.416658878326416,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 14.014044046401978,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 14.790826082229614,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 12.38003158569336,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.6671781539917,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.8673469387755102,
+          "val_accuracy": 0.7821782178217822,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_7_Mantis-8M",
+          "time": 14.416658878326416,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.8571428571428571,
+          "val_accuracy": 0.7029702970297029,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_7_MantisPlus",
+          "time": 14.014044046401978,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.8469387755102041,
+          "val_accuracy": 0.7821782178217822,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_7_Mantis-Utica",
+          "time": 14.790826082229614,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.8469387755102041,
+          "val_accuracy": 0.801980198019802,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_7_MantisV2",
+          "time": 12.38003158569336,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.6326530612244898,
+          "val_accuracy": 0.693069306930693,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_7_Chronos-Bolt-base",
+          "time": 13.6671781539917,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 13.989443302154541,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 14.084932088851929,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 14.03286075592041,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 17.15101385116577,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 11.402538299560547,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.4,
+          "val_accuracy": 0.3939393939393939,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_7_Mantis-8M",
+          "time": 13.989443302154541,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.38823529411764707,
+          "val_accuracy": 0.35353535353535354,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_7_MantisPlus",
+          "time": 14.084932088851929,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.35294117647058826,
+          "val_accuracy": 0.3939393939393939,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_7_Mantis-Utica",
+          "time": 14.03286075592041,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.43529411764705883,
+          "val_accuracy": 0.42424242424242425,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_7_MantisV2",
+          "time": 17.15101385116577,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.3176470588235294,
+          "val_accuracy": 0.40404040404040403,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_7_Chronos-Bolt-base",
+          "time": 11.402538299560547,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 14.04056978225708,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 14.04878306388855,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 14.035439014434814,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 20.95056653022766,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.376517534255981,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.8867924528301887,
+          "val_accuracy": 0.8979591836734694,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_14_Mantis-8M",
+          "time": 14.04056978225708,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.8679245283018868,
+          "val_accuracy": 0.8979591836734694,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_14_MantisPlus",
+          "time": 14.04878306388855,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.9056603773584906,
+          "val_accuracy": 0.9387755102040817,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_14_Mantis-Utica",
+          "time": 14.035439014434814,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.8867924528301887,
+          "val_accuracy": 0.8571428571428571,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_14_MantisV2",
+          "time": 20.95056653022766,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.8018867924528302,
+          "val_accuracy": 0.7040816326530612,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_14_Chronos-Bolt-base",
+          "time": 13.376517534255981,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 14.170235633850098,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 14.206785678863525,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 14.27450680732727,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 20.105902433395386,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.472218036651611,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.4482758620689655,
+          "val_accuracy": 0.4020618556701031,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_14_Mantis-8M",
+          "time": 14.170235633850098,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.42528735632183906,
+          "val_accuracy": 0.4020618556701031,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_14_MantisPlus",
+          "time": 14.206785678863525,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.4482758620689655,
+          "val_accuracy": 0.4536082474226804,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_14_Mantis-Utica",
+          "time": 14.27450680732727,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.42528735632183906,
+          "val_accuracy": 0.4948453608247423,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_14_MantisV2",
+          "time": 20.105902433395386,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.47126436781609193,
+          "val_accuracy": 0.4020618556701031,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_14_Chronos-Bolt-base",
+          "time": 13.472218036651611,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_30": {
+    "dataset": "event_type_30",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 13.435259819030762,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 13.404490232467651,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 13.367606401443481,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 20.018292665481567,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.615383863449097,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.875,
+          "val_accuracy": 0.900990099009901,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_30_Mantis-8M",
+          "time": 13.435259819030762,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.9230769230769231,
+          "val_accuracy": 0.9207920792079208,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_30_MantisPlus",
+          "time": 13.404490232467651,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.9038461538461539,
+          "val_accuracy": 0.9108910891089109,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_30_Mantis-Utica",
+          "time": 13.367606401443481,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.8846153846153846,
+          "val_accuracy": 0.8415841584158416,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_30_MantisV2",
+          "time": 20.018292665481567,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.7980769230769231,
+          "val_accuracy": 0.8316831683168316,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/event_type_30_Chronos-Bolt-base",
+          "time": 13.615383863449097,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "Mantis-8M-FT": {
+        "time": 14.161193132400513,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "MantisPlus-FT": {
+        "time": 14.193097114562988,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "Mantis-Utica-FT": {
+        "time": 14.114647150039673,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "MantisV2-FT": {
+        "time": 12.656100034713745,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "Chronos-Bolt-base-FT": {
+        "time": 13.606429100036621,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Mantis-8M-FT": {
+        "Mantis-8M-FT": {
+          "accuracy": 0.4891304347826087,
+          "val_accuracy": 0.494949494949495,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_30_Mantis-8M",
+          "time": 14.161193132400513,
+          "error": null
+        }
+      },
+      "MantisPlus-FT": {
+        "MantisPlus-FT": {
+          "accuracy": 0.4782608695652174,
+          "val_accuracy": 0.48484848484848486,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_30_MantisPlus",
+          "time": 14.193097114562988,
+          "error": null
+        }
+      },
+      "Mantis-Utica-FT": {
+        "Mantis-Utica-FT": {
+          "accuracy": 0.532608695652174,
+          "val_accuracy": 0.46464646464646464,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_30_Mantis-Utica",
+          "time": 14.114647150039673,
+          "error": null
+        }
+      },
+      "MantisV2-FT": {
+        "MantisV2-FT": {
+          "accuracy": 0.4891304347826087,
+          "val_accuracy": 0.48484848484848486,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_30_MantisV2",
+          "time": 12.656100034713745,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base-FT": {
+        "Chronos-Bolt-base-FT": {
+          "accuracy": 0.5217391304347826,
+          "val_accuracy": 0.47474747474747475,
+          "params": "ft_checkpoints_Mantis_Chronos_20261222_181432/Continent_30_Chronos-Bolt-base",
+          "time": 13.606429100036621,
+          "error": null
+        }
+      }
+    }
+  }
+}

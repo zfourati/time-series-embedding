@@ -1,0 +1,2340 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          194,
+          15
+        ]
+      },
+      "pca": {
+        "time": 0.0008463859558105469,
+        "shape": [
+          194,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.03241419792175293,
+        "shape": [
+          194,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.0002377033233642578,
+        "shape": [
+          194,
+          8
+        ]
+      },
+      "fft": {
+        "time": 0.004291534423828125,
+        "shape": [
+          194,
+          15
+        ]
+      },
+      "autoencoder": {
+        "time": 17.581451416015625,
+        "shape": [
+          194,
+          4
+        ]
+      },
+      "graph": {
+        "time": 1.0703275203704834,
+        "shape": [
+          194,
+          23
+        ]
+      },
+      "tda": {
+        "error": "object of type 'NoneType' has no len()"
+      },
+      "umap": {
+        "time": 3.2811992168426514,
+        "shape": [
+          194,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.5933380126953125,
+        "shape": [
+          194,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.3198082447052002,
+        "shape": [
+          194,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 132.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 24.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 46.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 132.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 3.4279837608337402,
+        "shape": [
+          194,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.7551977634429932,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.43885064125061035,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.433089017868042,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5155267715454102,
+        "shape": [
+          194,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.5403225806451613,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 1.5088187707684706e-05,
+            "hidden_layer_sizes": [
+              99,
+              79
+            ]
+          },
+          "time": 23.55951452255249,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.4274193548387097,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 0.002816761911770054,
+            "hidden_layer_sizes": [
+              22,
+              80
+            ]
+          },
+          "time": 11.986573934555054,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.5564516129032258,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.08249410300025903,
+            "hidden_layer_sizes": [
+              100,
+              79
+            ]
+          },
+          "time": 17.588840007781982,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.4435483870967742,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 2.137177640314144e-05,
+            "hidden_layer_sizes": [
+              41,
+              17
+            ]
+          },
+          "time": 23.695024251937866,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.49193548387096775,
+          "params": {
+            "activation": "tanh",
+            "solver": "sgd",
+            "alpha": 0.010604534611069995,
+            "hidden_layer_sizes": [
+              46
+            ]
+          },
+          "time": 23.763265371322632,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.5241935483870968,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 2.282804236615513e-05,
+            "hidden_layer_sizes": [
+              13,
+              94
+            ]
+          },
+          "time": 16.914977312088013,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.7096774193548387,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 0.06805794937992846,
+            "hidden_layer_sizes": [
+              88,
+              25,
+              9
+            ]
+          },
+          "time": 28.649545431137085,
+          "error": null
+        }
+      },
+      "tda": {
+        "all": {
+          "error": "object of type 'NoneType' has no len()"
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.46774193548387094,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.001924312410096733,
+            "hidden_layer_sizes": [
+              76,
+              10,
+              35
+            ]
+          },
+          "time": 26.814173221588135,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.5887096774193549,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.0002192050666040977,
+            "hidden_layer_sizes": [
+              68,
+              48,
+              29
+            ]
+          },
+          "time": 31.137630224227905,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.5403225806451613,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.006605824781489451,
+            "hidden_layer_sizes": [
+              98
+            ]
+          },
+          "time": 74.00115633010864,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 132.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 24.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 46.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 132.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.6129032258064516,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 1.008951213889512e-05,
+            "hidden_layer_sizes": [
+              24,
+              83,
+              60
+            ]
+          },
+          "time": 28.246593713760376,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.5645161290322581,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 7.42990003922054e-05,
+            "hidden_layer_sizes": [
+              94,
+              58,
+              35
+            ]
+          },
+          "time": 52.464805603027344,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.001980762213598183,
+            "hidden_layer_sizes": [
+              6,
+              72
+            ]
+          },
+          "time": 23.47817087173462,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.004110117667387905,
+            "hidden_layer_sizes": [
+              26,
+              59,
+              27
+            ]
+          },
+          "time": 24.73196268081665,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.034080422174065414,
+            "hidden_layer_sizes": [
+              5
+            ]
+          },
+          "time": 70.49369549751282,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          209,
+          15
+        ]
+      },
+      "pca": {
+        "time": 0.000774383544921875,
+        "shape": [
+          209,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.03203463554382324,
+        "shape": [
+          209,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.00018906593322753906,
+        "shape": [
+          209,
+          8
+        ]
+      },
+      "fft": {
+        "time": 0.002605915069580078,
+        "shape": [
+          209,
+          15
+        ]
+      },
+      "autoencoder": {
+        "time": 12.05486011505127,
+        "shape": [
+          209,
+          4
+        ]
+      },
+      "graph": {
+        "time": 1.0838665962219238,
+        "shape": [
+          209,
+          23
+        ]
+      },
+      "tda": {
+        "error": "object of type 'NoneType' has no len()"
+      },
+      "umap": {
+        "time": 0.2235879898071289,
+        "shape": [
+          209,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.17033672332763672,
+        "shape": [
+          209,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.22208356857299805,
+        "shape": [
+          209,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 130.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 22.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 46.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 130.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 5.187377452850342,
+        "shape": [
+          209,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.6776232719421387,
+        "shape": [
+          209,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4229729175567627,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.3943512439727783,
+        "shape": [
+          209,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5121033191680908,
+        "shape": [
+          209,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.08728036465865545,
+            "hidden_layer_sizes": [
+              75
+            ]
+          },
+          "time": 26.64510178565979,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.01567199122355995,
+            "hidden_layer_sizes": [
+              96
+            ]
+          },
+          "time": 16.739141702651978,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.0020024291559014914,
+            "hidden_layer_sizes": [
+              50
+            ]
+          },
+          "time": 11.721090078353882,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.000126719094948069,
+            "hidden_layer_sizes": [
+              42,
+              17
+            ]
+          },
+          "time": 19.853778839111328,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 3.561486768933644e-05,
+            "hidden_layer_sizes": [
+              40
+            ]
+          },
+          "time": 14.170167446136475,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.09119492602363205,
+            "hidden_layer_sizes": [
+              88,
+              3
+            ]
+          },
+          "time": 22.04286026954651,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.0008442213897850668,
+            "hidden_layer_sizes": [
+              77
+            ]
+          },
+          "time": 13.074277400970459,
+          "error": null
+        }
+      },
+      "tda": {
+        "all": {
+          "error": "object of type 'NoneType' has no len()"
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 2.3655544218458543e-05,
+            "hidden_layer_sizes": [
+              25,
+              77,
+              95
+            ]
+          },
+          "time": 18.845834493637085,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.32231404958677684,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.00016902450136686403,
+            "hidden_layer_sizes": [
+              19,
+              21
+            ]
+          },
+          "time": 24.304714679718018,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.34710743801652894,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.00019991504075616204,
+            "hidden_layer_sizes": [
+              81
+            ]
+          },
+          "time": 63.97751808166504,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 130.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 22.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 46.00 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 130.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.34710743801652894,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.022176390055813903,
+            "hidden_layer_sizes": [
+              98,
+              56,
+              33
+            ]
+          },
+          "time": 37.58456468582153,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.3305785123966942,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.006298614614607909,
+            "hidden_layer_sizes": [
+              59,
+              92,
+              84
+            ]
+          },
+          "time": 47.5546395778656,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "logistic",
+            "solver": "sgd",
+            "alpha": 0.00014055592997049623,
+            "hidden_layer_sizes": [
+              82
+            ]
+          },
+          "time": 28.554288387298584,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "tanh",
+            "solver": "sgd",
+            "alpha": 0.00010833789662121436,
+            "hidden_layer_sizes": [
+              65,
+              51,
+              47
+            ]
+          },
+          "time": 27.995384216308594,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.0020973482996711934,
+            "hidden_layer_sizes": [
+              41,
+              45
+            ]
+          },
+          "time": 33.69451856613159,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          194,
+          29
+        ]
+      },
+      "pca": {
+        "time": 0.0010104179382324219,
+        "shape": [
+          194,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.14151358604431152,
+        "shape": [
+          194,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.00022935867309570312,
+        "shape": [
+          194,
+          15
+        ]
+      },
+      "fft": {
+        "time": 0.0028104782104492188,
+        "shape": [
+          194,
+          29
+        ]
+      },
+      "autoencoder": {
+        "time": 12.041226387023926,
+        "shape": [
+          194,
+          4
+        ]
+      },
+      "graph": {
+        "time": 2.028243064880371,
+        "shape": [
+          194,
+          23
+        ]
+      },
+      "tda": {
+        "error": "object of type 'NoneType' has no len()"
+      },
+      "umap": {
+        "time": 0.2213289737701416,
+        "shape": [
+          194,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.13835930824279785,
+        "shape": [
+          194,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.24776005744934082,
+        "shape": [
+          194,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 5.703941583633423,
+        "shape": [
+          194,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.695798397064209,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4316368103027344,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.4130222797393799,
+        "shape": [
+          194,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5045685768127441,
+        "shape": [
+          194,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.6612903225806451,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.020508799815775296,
+            "hidden_layer_sizes": [
+              76,
+              39,
+              50
+            ]
+          },
+          "time": 32.27074408531189,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.6774193548387096,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.000386599878835906,
+            "hidden_layer_sizes": [
+              79,
+              13,
+              71
+            ]
+          },
+          "time": 22.65826177597046,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.6048387096774194,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.07223315125513421,
+            "hidden_layer_sizes": [
+              48
+            ]
+          },
+          "time": 18.071428775787354,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.6854838709677419,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.00033870124354636895,
+            "hidden_layer_sizes": [
+              55,
+              39,
+              11
+            ]
+          },
+          "time": 21.221147298812866,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.4596774193548387,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.0028638808627130218,
+            "hidden_layer_sizes": [
+              31,
+              98
+            ]
+          },
+          "time": 25.474464416503906,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.5241935483870968,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 2.7468933912171472e-05,
+            "hidden_layer_sizes": [
+              70,
+              2
+            ]
+          },
+          "time": 9.162643194198608,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.0007092770081444704,
+            "hidden_layer_sizes": [
+              30,
+              71
+            ]
+          },
+          "time": 29.68126106262207,
+          "error": null
+        }
+      },
+      "tda": {
+        "all": {
+          "error": "object of type 'NoneType' has no len()"
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.43548387096774194,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.0017463555758093186,
+            "hidden_layer_sizes": [
+              38,
+              100
+            ]
+          },
+          "time": 9.677987337112427,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.00016280701081712207,
+            "hidden_layer_sizes": [
+              25,
+              65
+            ]
+          },
+          "time": 21.06316375732422,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.6935483870967742,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.0008119094810493659,
+            "hidden_layer_sizes": [
+              25,
+              65,
+              38
+            ]
+          },
+          "time": 31.102463483810425,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 1.0424443039939972e-05,
+            "hidden_layer_sizes": [
+              17
+            ]
+          },
+          "time": 43.83457589149475,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.7016129032258065,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.0025100180137369037,
+            "hidden_layer_sizes": [
+              51,
+              61,
+              68
+            ]
+          },
+          "time": 40.55281734466553,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.0952916619067416,
+            "hidden_layer_sizes": [
+              21,
+              51
+            ]
+          },
+          "time": 17.385496854782104,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.7903225806451613,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 6.956078055274961e-05,
+            "hidden_layer_sizes": [
+              90,
+              66,
+              99
+            ]
+          },
+          "time": 26.652916431427002,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.8387096774193549,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 1.6239697505136983e-05,
+            "hidden_layer_sizes": [
+              97,
+              52,
+              3
+            ]
+          },
+          "time": 63.226492404937744,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          214,
+          29
+        ]
+      },
+      "pca": {
+        "time": 0.001007080078125,
+        "shape": [
+          214,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.09852313995361328,
+        "shape": [
+          214,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.00023221969604492188,
+        "shape": [
+          214,
+          15
+        ]
+      },
+      "fft": {
+        "time": 0.0028705596923828125,
+        "shape": [
+          214,
+          29
+        ]
+      },
+      "autoencoder": {
+        "time": 12.455341339111328,
+        "shape": [
+          214,
+          4
+        ]
+      },
+      "graph": {
+        "time": 2.100951671600342,
+        "shape": [
+          214,
+          23
+        ]
+      },
+      "tda": {
+        "error": "object of type 'NoneType' has no len()"
+      },
+      "umap": {
+        "time": 0.22923803329467773,
+        "shape": [
+          214,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.15546154975891113,
+        "shape": [
+          214,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.24590706825256348,
+        "shape": [
+          214,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 6.130297422409058,
+        "shape": [
+          214,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.7001645565032959,
+        "shape": [
+          214,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4239492416381836,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.4046592712402344,
+        "shape": [
+          214,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5289604663848877,
+        "shape": [
+          214,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "activation": "relu",
+            "solver": "sgd",
+            "alpha": 0.000261487523678747,
+            "hidden_layer_sizes": [
+              92
+            ]
+          },
+          "time": 28.259849786758423,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.0002494878427808457,
+            "hidden_layer_sizes": [
+              56,
+              41
+            ]
+          },
+          "time": 30.34985089302063,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.08891486867959184,
+            "hidden_layer_sizes": [
+              77,
+              77
+            ]
+          },
+          "time": 20.839155673980713,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.32231404958677684,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.037428922877171436,
+            "hidden_layer_sizes": [
+              28,
+              20,
+              24
+            ]
+          },
+          "time": 27.128982305526733,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "activation": "relu",
+            "solver": "sgd",
+            "alpha": 1.3278794978335933e-05,
+            "hidden_layer_sizes": [
+              78,
+              51,
+              32
+            ]
+          },
+          "time": 30.299362897872925,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.015788420227899624,
+            "hidden_layer_sizes": [
+              26,
+              74
+            ]
+          },
+          "time": 14.826408624649048,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "activation": "tanh",
+            "solver": "sgd",
+            "alpha": 0.014907561711413015,
+            "hidden_layer_sizes": [
+              97,
+              81
+            ]
+          },
+          "time": 15.239573240280151,
+          "error": null
+        }
+      },
+      "tda": {
+        "all": {
+          "error": "object of type 'NoneType' has no len()"
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 2.2557685067670057e-05,
+            "hidden_layer_sizes": [
+              47
+            ]
+          },
+          "time": 6.434826374053955,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.00021335634863627178,
+            "hidden_layer_sizes": [
+              60
+            ]
+          },
+          "time": 45.62208557128906,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.30578512396694213,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 2.3676806150536267e-05,
+            "hidden_layer_sizes": [
+              10,
+              43
+            ]
+          },
+          "time": 38.46932339668274,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.00011426742116073374,
+            "hidden_layer_sizes": [
+              42,
+              28,
+              70
+            ]
+          },
+          "time": 34.26375603675842,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "logistic",
+            "solver": "adam",
+            "alpha": 0.00018636023433396865,
+            "hidden_layer_sizes": [
+              20
+            ]
+          },
+          "time": 46.878008127212524,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.06339783724163534,
+            "hidden_layer_sizes": [
+              32,
+              37
+            ]
+          },
+          "time": 31.277700185775757,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.00023370047519671034,
+            "hidden_layer_sizes": [
+              92,
+              60
+            ]
+          },
+          "time": 49.23072171211243,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.0002046438225259195,
+            "hidden_layer_sizes": [
+              30,
+              57,
+              33
+            ]
+          },
+          "time": 89.0362536907196,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_30": {
+    "dataset": "event_type_30",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          198,
+          61
+        ]
+      },
+      "pca": {
+        "time": 0.03319549560546875,
+        "shape": [
+          198,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.04602313041687012,
+        "shape": [
+          198,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.0002980232238769531,
+        "shape": [
+          198,
+          31
+        ]
+      },
+      "fft": {
+        "time": 0.003211498260498047,
+        "shape": [
+          198,
+          61
+        ]
+      },
+      "autoencoder": {
+        "time": 14.709760427474976,
+        "shape": [
+          198,
+          4
+        ]
+      },
+      "graph": {
+        "time": 5.483324766159058,
+        "shape": [
+          198,
+          23
+        ]
+      },
+      "tda": {
+        "time": 5.959588050842285,
+        "shape": [
+          198,
+          49
+        ]
+      },
+      "umap": {
+        "time": 0.23051190376281738,
+        "shape": [
+          198,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.1466073989868164,
+        "shape": [
+          198,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.2555079460144043,
+        "shape": [
+          198,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 4.683020830154419,
+        "shape": [
+          198,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.6993248462677002,
+        "shape": [
+          198,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.4072120189666748,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.38698530197143555,
+        "shape": [
+          198,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5176317691802979,
+        "shape": [
+          198,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.7338709677419355,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.07990038709575156,
+            "hidden_layer_sizes": [
+              52,
+              28
+            ]
+          },
+          "time": 11.476550102233887,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "activation": "relu",
+            "solver": "sgd",
+            "alpha": 1.2438716466704304e-05,
+            "hidden_layer_sizes": [
+              62,
+              27
+            ]
+          },
+          "time": 20.412439584732056,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "activation": "relu",
+            "solver": "adam",
+            "alpha": 0.03823058251205322,
+            "hidden_layer_sizes": [
+              90,
+              79
+            ]
+          },
+          "time": 27.791176080703735,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.6774193548387096,
+          "params": {
+            "activation": "logistic",
+            "solver": "adam",
+            "alpha": 0.024659156067767512,
+            "hidden_layer_sizes": [
+              23,
+              77
+            ]
+          },
+          "time": 20.15352201461792,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.5806451612903226,
+          "params": {
+            "activation": "relu",
+            "solver": "sgd",
+            "alpha": 0.023362262472687623,
+            "hidden_layer_sizes": [
+              6,
+              68,
+              29
+            ]
+          },
+          "time": 24.382415533065796,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.5645161290322581,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 5.3877138194856437e-05,
+            "hidden_layer_sizes": [
+              28,
+              24,
+              65
+            ]
+          },
+          "time": 16.60170078277588,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.717741935483871,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.0001379086877490528,
+            "hidden_layer_sizes": [
+              59,
+              100,
+              6
+            ]
+          },
+          "time": 39.867260694503784,
+          "error": null
+        }
+      },
+      "tda": {
+        "mlp": {
+          "accuracy": 0.5403225806451613,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.0004827685978111666,
+            "hidden_layer_sizes": [
+              55,
+              77
+            ]
+          },
+          "time": 56.37201929092407,
+          "error": null
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.6370967741935484,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.0027152527456861864,
+            "hidden_layer_sizes": [
+              16,
+              50
+            ]
+          },
+          "time": 25.28547763824463,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.6935483870967742,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 0.0003474009943561346,
+            "hidden_layer_sizes": [
+              67,
+              9
+            ]
+          },
+          "time": 23.322685480117798,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.6290322580645161,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.009668462002422532,
+            "hidden_layer_sizes": [
+              10,
+              33,
+              24
+            ]
+          },
+          "time": 23.847213745117188,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 20.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.56 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 128.75 MiB is free. Including non-PyTorch memory, this process has 23.34 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.6854838709677419,
+          "params": {
+            "activation": "logistic",
+            "solver": "adam",
+            "alpha": 9.647551685310612e-05,
+            "hidden_layer_sizes": [
+              56
+            ]
+          },
+          "time": 23.44854760169983,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "activation": "logistic",
+            "solver": "adam",
+            "alpha": 3.6539340980702404e-05,
+            "hidden_layer_sizes": [
+              92,
+              69
+            ]
+          },
+          "time": 63.719202518463135,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.782258064516129,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.013301413469282439,
+            "hidden_layer_sizes": [
+              37
+            ]
+          },
+          "time": 15.240400314331055,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "activation": "tanh",
+            "solver": "sgd",
+            "alpha": 5.914002643944034e-05,
+            "hidden_layer_sizes": [
+              34
+            ]
+          },
+          "time": 16.86413264274597,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.8870967741935484,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 1.3147020913956684e-05,
+            "hidden_layer_sizes": [
+              46
+            ]
+          },
+          "time": 71.73333621025085,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "No-embed": {
+        "time": 0,
+        "shape": [
+          212,
+          61
+        ]
+      },
+      "pca": {
+        "time": 0.040869712829589844,
+        "shape": [
+          212,
+          10
+        ]
+      },
+      "lle": {
+        "time": 0.09551572799682617,
+        "shape": [
+          212,
+          10
+        ]
+      },
+      "wavelet": {
+        "time": 0.0002818107604980469,
+        "shape": [
+          212,
+          31
+        ]
+      },
+      "fft": {
+        "time": 0.003315448760986328,
+        "shape": [
+          212,
+          61
+        ]
+      },
+      "autoencoder": {
+        "time": 13.044978141784668,
+        "shape": [
+          212,
+          4
+        ]
+      },
+      "graph": {
+        "time": 5.764149188995361,
+        "shape": [
+          212,
+          23
+        ]
+      },
+      "tda": {
+        "time": 6.104314088821411,
+        "shape": [
+          212,
+          49
+        ]
+      },
+      "umap": {
+        "time": 0.24070405960083008,
+        "shape": [
+          212,
+          2
+        ]
+      },
+      "nnclr_cnn": {
+        "time": 0.1572437286376953,
+        "shape": [
+          212,
+          128
+        ]
+      },
+      "nnclr_lstm": {
+        "time": 0.24375247955322266,
+        "shape": [
+          212,
+          128
+        ]
+      },
+      "TiViT-CLIP-B16": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 126.75 MiB is free. Including non-PyTorch memory, this process has 23.35 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT-CLIP-H14": {
+        "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 18.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TiViT+MantisV2": {
+        "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 126.75 MiB is free. Including non-PyTorch memory, this process has 23.35 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+      },
+      "TS2Vec": {
+        "time": 4.339844703674316,
+        "shape": [
+          212,
+          320
+        ]
+      },
+      "Chronos-Bolt-base": {
+        "time": 0.7020249366760254,
+        "shape": [
+          212,
+          768
+        ]
+      },
+      "Mantis-8M": {
+        "time": 0.42088842391967773,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "MantisV2": {
+        "time": 0.4083869457244873,
+        "shape": [
+          212,
+          256
+        ]
+      },
+      "Chronos-T5-small": {
+        "time": 0.5330812931060791,
+        "shape": [
+          212,
+          512
+        ]
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "No-embed": {
+        "mlp": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.060986625485387365,
+            "hidden_layer_sizes": [
+              53
+            ]
+          },
+          "time": 27.722134113311768,
+          "error": null
+        }
+      },
+      "pca": {
+        "mlp": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.0287306957348511,
+            "hidden_layer_sizes": [
+              90,
+              88
+            ]
+          },
+          "time": 56.5965313911438,
+          "error": null
+        }
+      },
+      "lle": {
+        "mlp": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.0011478707675721016,
+            "hidden_layer_sizes": [
+              63
+            ]
+          },
+          "time": 15.74529218673706,
+          "error": null
+        }
+      },
+      "wavelet": {
+        "mlp": {
+          "accuracy": 0.45454545454545453,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.0008931495381753001,
+            "hidden_layer_sizes": [
+              96
+            ]
+          },
+          "time": 13.04327917098999,
+          "error": null
+        }
+      },
+      "fft": {
+        "mlp": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "activation": "relu",
+            "solver": "sgd",
+            "alpha": 0.0011289295056380682,
+            "hidden_layer_sizes": [
+              22,
+              76
+            ]
+          },
+          "time": 23.362444400787354,
+          "error": null
+        }
+      },
+      "autoencoder": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.006472365464382662,
+            "hidden_layer_sizes": [
+              25,
+              38
+            ]
+          },
+          "time": 11.869889736175537,
+          "error": null
+        }
+      },
+      "graph": {
+        "mlp": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.001033795172728026,
+            "hidden_layer_sizes": [
+              82
+            ]
+          },
+          "time": 74.53592467308044,
+          "error": null
+        }
+      },
+      "tda": {
+        "mlp": {
+          "accuracy": 0.35537190082644626,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.007701415901063791,
+            "hidden_layer_sizes": [
+              59
+            ]
+          },
+          "time": 32.005290508270264,
+          "error": null
+        }
+      },
+      "umap": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "tanh",
+            "solver": "sgd",
+            "alpha": 0.02887070186255862,
+            "hidden_layer_sizes": [
+              80,
+              12
+            ]
+          },
+          "time": 11.6950044631958,
+          "error": null
+        }
+      },
+      "nnclr_cnn": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "identity",
+            "solver": "adam",
+            "alpha": 0.0005476129048806868,
+            "hidden_layer_sizes": [
+              94,
+              100
+            ]
+          },
+          "time": 13.882839441299438,
+          "error": null
+        }
+      },
+      "nnclr_lstm": {
+        "mlp": {
+          "accuracy": 0.4297520661157025,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 0.017668401624339445,
+            "hidden_layer_sizes": [
+              9,
+              99
+            ]
+          },
+          "time": 26.01945471763611,
+          "error": null
+        }
+      },
+      "TiViT-CLIP-B16": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 126.75 MiB is free. Including non-PyTorch memory, this process has 23.35 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT-CLIP-H14": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 26.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 18.75 MiB is free. Including non-PyTorch memory, this process has 23.45 GiB memory in use. Of the allocated memory 1.33 GiB is allocated by PyTorch, and 45.19 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TiViT+MantisV2": {
+        "all": {
+          "error": "CUDA out of memory. Tried to allocate 148.00 MiB. GPU 0 has a total capacity of 23.52 GiB of which 126.75 MiB is free. Including non-PyTorch memory, this process has 23.35 GiB memory in use. Of the allocated memory 1014.49 MiB is allocated by PyTorch, and 283.51 MiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://docs.pytorch.org/docs/stable/notes/cuda.html#optimizing-memory-usage-with-pytorch-cuda-alloc-conf)"
+        }
+      },
+      "TS2Vec": {
+        "mlp": {
+          "accuracy": 0.39669421487603307,
+          "params": {
+            "activation": "identity",
+            "solver": "lbfgs",
+            "alpha": 1.661755801051842e-05,
+            "hidden_layer_sizes": [
+              10,
+              20
+            ]
+          },
+          "time": 46.16844630241394,
+          "error": null
+        }
+      },
+      "Chronos-Bolt-base": {
+        "mlp": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "activation": "tanh",
+            "solver": "adam",
+            "alpha": 7.080299170688427e-05,
+            "hidden_layer_sizes": [
+              87,
+              53,
+              99
+            ]
+          },
+          "time": 114.08089780807495,
+          "error": null
+        }
+      },
+      "Mantis-8M": {
+        "mlp": {
+          "accuracy": 0.4132231404958678,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 1.229673631791799e-05,
+            "hidden_layer_sizes": [
+              60
+            ]
+          },
+          "time": 36.85417413711548,
+          "error": null
+        }
+      },
+      "MantisV2": {
+        "mlp": {
+          "accuracy": 0.4049586776859504,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 0.0002775538228869429,
+            "hidden_layer_sizes": [
+              82
+            ]
+          },
+          "time": 23.20008420944214,
+          "error": null
+        }
+      },
+      "Chronos-T5-small": {
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.005677939067224777,
+            "hidden_layer_sizes": [
+              19
+            ]
+          },
+          "time": 147.87896013259888,
+          "error": null
+        }
+      }
+    }
+  }
+}

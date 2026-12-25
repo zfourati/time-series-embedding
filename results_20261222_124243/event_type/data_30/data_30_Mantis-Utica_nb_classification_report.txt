@@ -1,0 +1,9 @@
+              precision    recall  f1-score   support
+
+    disaster       0.85      0.82      0.84        34
+    conflict       0.82      0.87      0.85        38
+       peace       0.81      0.78      0.79        32
+
+    accuracy                           0.83       104
+   macro avg       0.83      0.82      0.83       104
+weighted avg       0.83      0.83      0.83       104
