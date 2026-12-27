@@ -8,6 +8,9 @@ import cartopy.crs as ccrs
 import cartopy.feature as cfeature
 import geopandas as gpd
 from data_loader import load_data
+# pip install adjustText
+import matplotlib.patheffects as pe
+from adjustText import adjust_text
 #%%
 cases, ntl_data = load_data()
 
@@ -214,9 +217,7 @@ continents = [
     'Africa', 'Asia', 'Europe',
     'North America', 'South America', 'Oceania'
 ]
-continents = [
-    'Oceania'
-]
+
 
 for  continent in  continents:
     fig, ax = plt.subplots(
