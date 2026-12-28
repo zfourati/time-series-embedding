@@ -63,7 +63,7 @@ def calculate_sliced_data(ntl_data, cases, d_window):
             df_win = df[(df['time'] >= window_start) & (df['time'] <= window_end)].copy()
             if df_win.empty or df_win.isna().all().all():  # or df_win['ntl'].count() < d_window: # Keep windows with missing data
                 continue 
-            if len(df_win) < (2 * d_window ):
+            if len(df_win) < (2 * d_window ) and cases.loc[case_id, 'split_event_type'] == 'train':
                 continue
             if any((window_start <= event_date <= window_end) for event_date in event_dates):
                 event_type_win = cases.loc[case_id, 'event_type']
