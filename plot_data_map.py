@@ -63,9 +63,6 @@ markers = {
 
 #%%
 
-import matplotlib.pyplot as plt
-import cartopy.crs as ccrs
-import numpy as np
 
 def add_scale_bar(ax, length_km=500, location=(0.08, 0.06)):
     """
