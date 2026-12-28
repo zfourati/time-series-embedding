@@ -1,0 +1,102 @@
+country,city,event_type,train,val,test
+Algeria,Ain Turk,peace,0.0,0.0,1.0
+Algeria,Tlemcen,peace,1.0,0.0,0.0
+Botswana,Kanye,peace,0.0,0.0,1.0
+Botswana,Mahalapye,peace,0.0,0.0,1.0
+Cabo Verde,Mindelo,disaster,1.0,0.0,0.0
+DR Congo,Goma,conflict,1.0,0.0,0.0
+DR Congo,Rubavu,conflict,0.0,0.0,1.0
+Egypt,Al Wadi,peace,0.0,0.0,1.0
+Egypt,Al-Mahmudiya,peace,1.0,0.0,0.0
+Egypt,Alexandria,peace,1.0,0.0,0.0
+Egypt,Hawsh Isa,peace,0.0,1.0,0.0
+Egypt,Mutubis,peace,1.0,0.0,0.0
+Egypt,Rosetta,peace,0.0,1.0,0.0
+Eritrea,Asmara,peace,0.0,0.0,1.0
+Ethiopia,Adigrat,conflict,4.0,0.0,0.0
+Ethiopia,Adwa,conflict,0.0,3.0,0.0
+Ethiopia,Axum,conflict,4.0,0.0,0.0
+Ethiopia,Maychew,conflict,0.0,0.0,3.0
+Ethiopia,Mek'elē,conflict,6.0,0.0,0.0
+Ethiopia,Mekoni,conflict,1.0,0.0,0.0
+Ethiopia,Quiha,conflict,0.0,0.0,1.0
+Ethiopia,Sheraro,conflict,0.0,0.0,1.0
+Ethiopia,Shire,conflict,4.0,0.0,0.0
+Ethiopia,Wukro,conflict,4.0,0.0,0.0
+Gambia,Basse Santa Su,peace,1.0,0.0,0.0
+Lesotho,Maseru,peace,1.0,0.0,0.0
+Libya,Sabha,peace,1.0,0.0,0.0
+Libya,Zliten,peace,0.0,1.0,0.0
+Madagascar,Ambovombe,peace,0.0,1.0,0.0
+Madagascar,Mahajanga,peace,1.0,0.0,0.0
+Madagascar,Morondava,peace,1.0,0.0,0.0
+Madagascar,Toamasina,disaster,0.0,0.0,1.0
+Madagascar,Toliara,peace,1.0,0.0,0.0
+Malawi,Lilongwe,disaster,2.0,0.0,0.0
+Malawi,Mangochi,peace,0.0,0.0,1.0
+Malawi,Zomba,peace,1.0,0.0,0.0
+Mali,Niono-Socoura,peace,1.0,0.0,0.0
+Mali,Ségou,peace,0.0,0.0,1.0
+Mauritius,Port Louis,peace,0.0,1.0,0.0
+Mayotte,Mamoudzou,disaster,0.0,1.0,0.0
+Morocco,Aourir,peace,1.0,0.0,0.0
+Morocco,Azilal,disaster,0.0,0.0,1.0
+Morocco,Lqliaa,peace,0.0,0.0,1.0
+Mozambique,Beira,disaster,1.0,0.0,0.0
+Mozambique,Chiure-Sede,disaster,0.0,0.0,1.0
+Mozambique,Chókwè,disaster,1.0,0.0,0.0
+Mozambique,Dondo,disaster,1.0,0.0,0.0
+Mozambique,Massinga,disaster,1.0,0.0,0.0
+Mozambique,Miézi,disaster,0.0,1.0,0.0
+Mozambique,Moatize,peace,1.0,0.0,0.0
+Mozambique,Nicoadala,disaster,0.0,0.0,1.0
+Mozambique,Pemba,disaster,0.0,1.0,0.0
+Namibia,Rundu,peace,1.0,0.0,0.0
+Niger,Birni N'Konni,peace,0.0,0.0,1.0
+Niger,Filingué,disaster,1.0,0.0,0.0
+Réunion,Le Port,disaster,0.0,0.0,1.0
+Réunion,Saint-Denis,peace,0.0,1.0,0.0
+Senegal,Bambey,peace,0.0,0.0,1.0
+Senegal,Louga,peace,1.0,0.0,0.0
+Somalia,Garoowe,disaster,1.0,0.0,0.0
+Somalia,Jamame,peace,1.0,0.0,0.0
+South Africa,Worcester,peace,0.0,0.0,1.0
+Sudan,Abu Zabad,conflict,0.0,2.0,0.0
+Sudan,Ad Da'ein,conflict,1.0,0.0,0.0
+Sudan,Al Hasahisa,conflict,3.0,0.0,0.0
+Sudan,Al Managil,conflict,0.0,0.0,2.0
+Sudan,Al Qutaynah,conflict,0.0,2.0,0.0
+Sudan,Al Rahad,conflict,3.0,0.0,0.0
+Sudan,Al-Fashir,conflict,0.0,2.0,0.0
+Sudan,Al-Qadarif,conflict,1.0,0.0,0.0
+Sudan,Al-Ubayyid,conflict,2.0,0.0,0.0
+Sudan,Atbara,conflict,1.0,0.0,0.0
+Sudan,Axial City,conflict,1.0,0.0,0.0
+Sudan,Dilling,conflict,2.0,0.0,0.0
+Sudan,El Geneina,conflict,1.0,0.0,0.0
+Sudan,En Nahud,conflict,0.0,0.0,1.0
+Sudan,Ghaliya,conflict,0.0,1.0,0.0
+Sudan,Giad Industrial Complex,conflict,1.0,0.0,0.0
+Sudan,Hillat Ash Shekh Mustafa al Fadni,conflict,0.0,0.0,2.0
+Sudan,Jebel Aulia,conflict,0.0,0.0,2.0
+Sudan,Kaduqli,conflict,1.0,0.0,0.0
+Sudan,Kassala,conflict,1.0,0.0,0.0
+Sudan,Khartoum,conflict,0.0,1.0,0.0
+Sudan,Khorbranga,conflict,1.0,0.0,0.0
+Sudan,Kosti,conflict,0.0,0.0,1.0
+Sudan,New Halfa,conflict,1.0,0.0,0.0
+Sudan,Nyala,conflict,0.0,0.0,1.0
+Sudan,Rabak,conflict,1.0,0.0,0.0
+Sudan,Rashaida Al Hafayer,conflict,0.0,1.0,0.0
+Sudan,Shendi,conflict,1.0,0.0,0.0
+Sudan,Umm Ruwaba,conflict,2.0,0.0,0.0
+Sudan,Zalingei,conflict,1.0,0.0,0.0
+Tunisia,Al-Kaf,peace,0.0,0.0,1.0
+Tunisia,Kasserine,peace,1.0,0.0,0.0
+Tunisia,Oued Ellil,peace,0.0,1.0,0.0
+Zambia,Chingola,peace,0.0,1.0,0.0
+Zambia,Livingstone,peace,0.0,0.0,1.0
+Zambia,Lusaka,peace,1.0,0.0,0.0
+Zambia,Mongu,peace,0.0,1.0,0.0
+Zimbabwe,Chegutu,peace,0.0,1.0,0.0
+Zimbabwe,Gweru,peace,1.0,0.0,0.0

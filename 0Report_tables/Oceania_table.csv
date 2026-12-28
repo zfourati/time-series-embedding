@@ -1,0 +1,8 @@
+country,city,event_type,train,val,test
+Australia,Butler,peace,1.0,0,0.0
+Australia,Geelong,peace,1.0,0,0.0
+Australia,Rockingham,peace,1.0,0,0.0
+Fiji,Lautoka,disaster,2.0,0,0.0
+Fiji,Suva,peace,0.0,0,1.0
+New Zealand,Christchurch,peace,0.0,0,1.0
+Vanuatu,Port Vila,disaster,1.0,0,0.0

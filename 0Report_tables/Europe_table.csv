@@ -1,0 +1,79 @@
+country,city,event_type,train,val,test
+Albania,Fier,peace,0.0,1.0,0.0
+Bosnia and Herzegovina,Sarajevo,peace,1.0,0.0,0.0
+Bulgaria,Stara Zagora,peace,0.0,1.0,0.0
+Croatia,Split,peace,0.0,1.0,0.0
+Cyprus,Strovolos [Nicosia],peace,1.0,0.0,0.0
+France,Lorient,peace,0.0,1.0,0.0
+France,Nantes,peace,1.0,0.0,0.0
+France,Rennes,peace,1.0,0.0,0.0
+Germany,Oldenburg,disaster,1.0,0.0,0.0
+Germany,Ritterhude,disaster,1.0,0.0,0.0
+Greece,Chania,peace,0.0,1.0,0.0
+Greece,Thessaloniki,peace,0.0,0.0,1.0
+Greece,Volos,peace,0.0,0.0,1.0
+Italy,Novara,peace,0.0,1.0,0.0
+Italy,Sassari,disaster,0.0,0.0,1.0
+Moldova,Chișinău,peace,1.0,0.0,0.0
+Moldova,Tiraspol,peace,1.0,0.0,0.0
+Netherlands,Maastricht,disaster,0.0,0.0,1.0
+North Macedonia,Bitola,peace,0.0,1.0,0.0
+North Macedonia,Gostivar,peace,1.0,0.0,0.0
+Portugal,Funchal,peace,0.0,0.0,1.0
+Portugal,Porto,peace,0.0,0.0,1.0
+Romania,Drobeta-Turnu Severin,peace,1.0,0.0,0.0
+Romania,Satu Mare,peace,1.0,0.0,0.0
+Serbia,Belgrade,peace,0.0,1.0,0.0
+Serbia,Kraljevo,peace,0.0,1.0,0.0
+Serbia,Kruševac,peace,1.0,0.0,0.0
+Serbia,Niš,peace,0.0,0.0,1.0
+Serbia,Novi Pazar,peace,1.0,0.0,0.0
+Slovakia,Banská Bystrica,peace,0.0,0.0,1.0
+Spain,Ferrol,peace,0.0,0.0,1.0
+Spain,Las Palmas de Gran Canaria,peace,0.0,1.0,0.0
+Spain,Reus,disaster,0.0,0.0,1.0
+Spain,Vigo,peace,1.0,0.0,0.0
+Ukraine,Bakhmut,conflict,0.0,1.0,0.0
+Ukraine,Berdychiv,conflict,0.0,0.0,1.0
+Ukraine,Bila Tserkva,conflict,1.0,0.0,0.0
+Ukraine,Brovary,conflict,0.0,0.0,1.0
+Ukraine,Chernihiv,conflict,1.0,0.0,0.0
+Ukraine,Chernivtsi,conflict,1.0,0.0,0.0
+Ukraine,Dnipro,conflict,1.0,0.0,0.0
+Ukraine,Donetsk,conflict,0.0,1.0,0.0
+Ukraine,Drohobych,conflict,0.0,0.0,1.0
+Ukraine,Druzhkivka,conflict,0.0,1.0,0.0
+Ukraine,Ivano-Frankivsk,conflict,2.0,0.0,0.0
+Ukraine,Kamianske,conflict,0.0,0.0,1.0
+Ukraine,Kharkiv,conflict,0.0,0.0,1.0
+Ukraine,Kherson,conflict,1.0,0.0,0.0
+Ukraine,Khmelnytskyi,conflict,0.0,1.0,0.0
+Ukraine,Konotop,conflict,1.0,0.0,0.0
+Ukraine,Kovel,conflict,2.0,0.0,0.0
+Ukraine,Kramatorsk,conflict,0.0,0.0,1.0
+Ukraine,Kropyvnytskyi,conflict,0.0,1.0,0.0
+Ukraine,Kryvyi Rih,conflict,1.0,0.0,0.0
+Ukraine,Kryzhanivka,conflict,0.0,0.0,1.0
+Ukraine,Kyiv,conflict,0.0,1.0,0.0
+Ukraine,Lozova,conflict,0.0,1.0,0.0
+Ukraine,Lutsk,conflict,1.0,0.0,0.0
+Ukraine,Mariupol,conflict,1.0,0.0,0.0
+Ukraine,Mukachevo,conflict,0.0,0.0,1.0
+Ukraine,Mykolaiv,conflict,0.0,1.0,0.0
+Ukraine,Nikopol,conflict,1.0,0.0,0.0
+Ukraine,Novomoskovsk,conflict,1.0,0.0,0.0
+Ukraine,Novovolynsk,conflict,1.0,0.0,0.0
+Ukraine,Odesa,conflict,0.0,0.0,1.0
+Ukraine,Oleksandriia,conflict,1.0,0.0,0.0
+Ukraine,Pavlohrad,conflict,0.0,1.0,0.0
+Ukraine,Pervomaisk,conflict,1.0,0.0,0.0
+Ukraine,Pokrovsk,conflict,1.0,0.0,0.0
+Ukraine,Poltava,conflict,0.0,0.0,1.0
+Ukraine,Rivne,conflict,0.0,2.0,0.0
+Ukraine,Shostka,conflict,0.0,0.0,1.0
+Ukraine,Sievierodonetsk,conflict,0.0,0.0,1.0
+Ukraine,Sloviansk,conflict,1.0,0.0,0.0
+Ukraine,Sumy,conflict,1.0,0.0,0.0
+Ukraine,Ternopil,conflict,1.0,0.0,0.0
+Ukraine,Vinnytsia,conflict,0.0,1.0,0.0
+Ukraine,Zhytomyr,conflict,0.0,0.0,1.0

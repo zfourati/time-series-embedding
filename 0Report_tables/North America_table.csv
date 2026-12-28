@@ -1,0 +1,48 @@
+country,city,event_type,train,val,test
+Bahamas,Nassau,disaster,0.0,1.0,0.0
+Bahamas,Nassau,peace,0.0,1.0,0.0
+Barbados,Bridgetown,peace,1.0,0.0,0.0
+Belize,Belize City,peace,1.0,0.0,0.0
+Canada,Trois-Rivières,disaster,0.0,0.0,1.0
+Cuba,Artemisa,disaster,0.0,1.0,0.0
+Cuba,Banes,disaster,1.0,0.0,0.0
+Cuba,Baracoa,disaster,1.0,0.0,0.0
+Cuba,Ciego de Ávila,disaster,1.0,0.0,0.0
+Cuba,Managua,peace,1.0,0.0,0.0
+Cuba,Palma Soriano,disaster,0.0,0.0,2.0
+Cuba,Pinar del Rio,disaster,1.0,0.0,0.0
+Cuba,Sancti Spiritus,peace,1.0,0.0,0.0
+Cuba,Santa Clara,disaster,1.0,0.0,0.0
+Cuba,Santa Clara,peace,1.0,0.0,0.0
+Cuba,Santiago de Cuba,disaster,0.0,0.0,1.0
+Cuba,Varadero,disaster,0.0,1.0,0.0
+Dominican Republic,Azua,peace,0.0,1.0,0.0
+Dominican Republic,San Cristóbal,peace,0.0,1.0,0.0
+Dominican Republic,Santiago de los Caballeros,peace,0.0,1.0,0.0
+Guatemala,Sololá - Tz'olöj Ya',peace,0.0,0.0,1.0
+Haiti,Gros Morne,peace,0.0,0.0,1.0
+Jamaica,May Pen,disaster,1.0,0.0,0.0
+Jamaica,Montego Bay,disaster,1.0,0.0,0.0
+Jamaica,Portmore,peace,1.0,0.0,0.0
+México,Acapulco,disaster,0.0,0.0,1.0
+México,Cabo San Lucas,disaster,1.0,0.0,0.0
+México,Ciudad Constitución,peace,0.0,1.0,0.0
+México,Rosarito,peace,0.0,0.0,1.0
+México,San José del Cabo,disaster,0.0,0.0,2.0
+Nicaragua,Bilwi,disaster,0.0,1.0,0.0
+Nicaragua,Granada,disaster,0.0,1.0,0.0
+Puerto Rico,Bayamón [San Juan],disaster,2.0,0.0,0.0
+Puerto Rico,Caguas,disaster,1.0,0.0,0.0
+Puerto Rico,Ponce,disaster,0.0,0.0,2.0
+Puerto Rico,Ponce,peace,0.0,0.0,1.0
+United States,Cape Coral,disaster,0.0,0.0,1.0
+United States,Homestead,disaster,0.0,1.0,0.0
+United States,Honolulu,peace,1.0,0.0,0.0
+United States,Lafayette,disaster,0.0,0.0,1.0
+United States,Napa,disaster,0.0,0.0,1.0
+United States,Naples,disaster,1.0,0.0,0.0
+United States,New Orleans,disaster,0.0,2.0,0.0
+United States,Palm Coast,disaster,1.0,0.0,0.0
+United States,Panama City,disaster,1.0,0.0,0.0
+United States,Spring Hill,disaster,1.0,0.0,0.0
+United States,Ventura,peace,1.0,0.0,0.0

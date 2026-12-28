@@ -1,0 +1,19 @@
+country,city,event_type,train,val,test
+Argentina,Concordia,disaster,0.0,0.0,1.0
+Argentina,Cutral Có,disaster,1.0,0.0,0.0
+Bolivia,Cochabamba,peace,1.0,0.0,0.0
+Brazil,Belo Jardim,disaster,0.0,1.0,0.0
+Brazil,Itabira,disaster,0.0,1.0,0.0
+Brazil,Santa Maria,disaster,1.0,0.0,0.0
+Chile,Arica,disaster,0.0,0.0,1.0
+Chile,Arica,peace,0.0,0.0,1.0
+Chile,Calama,disaster,0.0,1.0,0.0
+Chile,Concón,peace,0.0,1.0,0.0
+Chile,Coquimbo,peace,1.0,0.0,0.0
+Chile,Iquique,disaster,1.0,0.0,0.0
+Chile,San Antonio,peace,1.0,0.0,0.0
+Chile,Valparaíso,disaster,0.0,0.0,1.0
+Paraguay,Hernandarias,peace,1.0,0.0,0.0
+Paraguay,Pedro Juan Caballero,peace,1.0,0.0,0.0
+Uruguay,Paysandú,peace,0.0,1.0,0.0
+Venezuela,Catia La Mar [La Guaira],disaster,1.0,0.0,0.0

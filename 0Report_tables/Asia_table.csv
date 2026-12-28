@@ -1,0 +1,186 @@
+country,city,event_type,train,val,test
+Afghanistan,Andkhoy,conflict,0.0,1.0,0.0
+Afghanistan,Bagram,conflict,1.0,0.0,0.0
+Afghanistan,Bandabad,peace,1.0,0.0,0.0
+Afghanistan,Farah,conflict,1.0,0.0,0.0
+Afghanistan,Kabul,conflict,0.0,1.0,0.0
+Afghanistan,Kandahar,conflict,1.0,0.0,0.0
+Afghanistan,Kunduz,conflict,2.0,0.0,0.0
+Afghanistan,Lashkar Gah,conflict,2.0,0.0,0.0
+Afghanistan,Maymana,conflict,0.0,1.0,0.0
+Afghanistan,Nao Deh,conflict,2.0,0.0,0.0
+Afghanistan,Pol-E-Charkhi,conflict,0.0,0.0,2.0
+Afghanistan,Puli Khumri,conflict,1.0,0.0,0.0
+Afghanistan,Shindand,peace,1.0,0.0,0.0
+Bangladesh,Chapainawabganj,peace,1.0,0.0,0.0
+Bangladesh,Kutubdia,disaster,0.0,0.0,1.0
+China,Changliu,disaster,0.0,0.0,1.0
+China,Emin/Dörbiljin,peace,1.0,0.0,0.0
+China,Jinxiang,disaster,1.0,0.0,0.0
+China,Tong'an,disaster,0.0,1.0,0.0
+China,Wenchengzhen,disaster,0.0,1.0,0.0
+India,Amreli,disaster,0.0,0.0,1.0
+India,Balachandrapur,disaster,1.0,0.0,0.0
+India,Balangir,disaster,1.0,0.0,0.0
+India,Bhanjanagar,disaster,1.0,0.0,0.0
+India,Bhavnagar,disaster,0.0,0.0,1.0
+India,Bhubaneshwar,disaster,1.0,0.0,0.0
+India,Chennai,disaster,0.0,0.0,1.0
+India,Chhatrapur,disaster,1.0,0.0,0.0
+India,Diu,disaster,0.0,0.0,1.0
+India,Jamnagar,disaster,0.0,0.0,1.0
+India,Jaynagar Majilpur,disaster,0.0,1.0,0.0
+India,Kannad,disaster,1.0,0.0,0.0
+India,Kundla,disaster,0.0,1.0,0.0
+India,Mithapur,disaster,0.0,0.0,1.0
+India,Paralakhemundi,disaster,0.0,0.0,1.0
+India,Puri,disaster,0.0,1.0,0.0
+India,Purulia,disaster,1.0,0.0,0.0
+India,Rourkela,disaster,2.0,0.0,0.0
+India,Surat,disaster,1.0,0.0,0.0
+India,Una,disaster,0.0,0.0,1.0
+India,Visakhapatnam,disaster,1.0,0.0,0.0
+Indonesia,Atambua,disaster,0.0,1.0,0.0
+Indonesia,Palu,disaster,2.0,0.0,0.0
+Iran,Ajab Shir,peace,0.0,1.0,0.0
+Iran,Naghadeh,peace,0.0,0.0,1.0
+Iran,Piranshahr,peace,1.0,0.0,0.0
+Iran,Salmas,peace,1.0,0.0,0.0
+Iran,Showt,peace,0.0,1.0,0.0
+Iran,Tabriz,peace,1.0,0.0,0.0
+Iran,Tehran,conflict,0.0,1.0,0.0
+Iraq,Al Baaj,conflict,0.0,0.0,1.0
+Iraq,Al Baaj,peace,0.0,0.0,1.0
+Iraq,Al Khalidiyah,conflict,1.0,0.0,0.0
+Iraq,Al-Qa'im,conflict,1.0,0.0,0.0
+Iraq,Baiji,conflict,0.0,0.0,1.0
+Iraq,Fallujah,conflict,0.0,1.0,0.0
+Iraq,Gayara,conflict,1.0,0.0,0.0
+Iraq,Halabja,disaster,1.0,0.0,0.0
+Iraq,Hīt,conflict,0.0,0.0,2.0
+Iraq,Mosul,conflict,0.0,2.0,0.0
+Iraq,Qaryat Imam ash Asharqi,conflict,0.0,0.0,1.0
+Iraq,Qaryat Jarf al Milh,conflict,0.0,1.0,0.0
+Iraq,Ramadi,conflict,1.0,0.0,0.0
+Iraq,Shaikh Muhammad,conflict,0.0,1.0,0.0
+Iraq,Shaikh Muhammad,peace,0.0,1.0,0.0
+Iraq,Sharqat,conflict,0.0,1.0,0.0
+Iraq,Sinjar,conflict,0.0,0.0,1.0
+Iraq,Tal Afar,conflict,0.0,1.0,0.0
+Iraq,Tal Afar,peace,0.0,1.0,0.0
+Iraq,The underground border,conflict,1.0,0.0,0.0
+Iraq,Tikrit,conflict,0.0,1.0,0.0
+Iraq,Xebat,conflict,1.0,0.0,0.0
+Iraq,بلد,conflict,0.0,0.0,1.0
+Israel,Hadera,peace,0.0,1.0,0.0
+Israel,Yavne,peace,1.0,0.0,0.0
+Japan,Kochi,disaster,0.0,0.0,1.0
+Jordan,Al Karak,peace,1.0,0.0,0.0
+Jordan,Al Salt,peace,1.0,0.0,0.0
+Jordan,Aqaba,peace,1.0,0.0,0.0
+Jordan,Madaba,peace,1.0,0.0,0.0
+Kazakhstan,Aktau,peace,0.0,1.0,0.0
+Kazakhstan,Kokshetau,peace,1.0,0.0,0.0
+Kazakhstan,Oral,peace,0.0,0.0,1.0
+Kuwait,Al Jahra,peace,0.0,1.0,0.0
+Kuwait,Saad Al-Abdulla,peace,0.0,1.0,0.0
+Kyrgyzstan,Özgön,peace,0.0,0.0,1.0
+Lebanon,Baalbek,conflict,1.0,0.0,0.0
+Lebanon,Baalbek,peace,1.0,0.0,0.0
+Lebanon,Beirut,conflict,0.0,0.0,1.0
+Lebanon,Nabatieh,conflict,1.0,0.0,0.0
+Lebanon,Tyre,conflict,0.0,1.0,0.0
+Lebanon,Zahle,peace,1.0,0.0,0.0
+Myanmar,Kalay,peace,0.0,1.0,0.0
+Myanmar,Kyaukse,disaster,1.0,0.0,0.0
+Myanmar,Lewe,disaster,0.0,1.0,0.0
+Myanmar,Mandalay,disaster,1.0,0.0,0.0
+Myanmar,Meiktila,disaster,0.0,1.0,0.0
+Myanmar,Monywa,disaster,0.0,0.0,1.0
+Myanmar,Myingyan,disaster,0.0,0.0,1.0
+Myanmar,Nyaunglebin,disaster,1.0,0.0,0.0
+Myanmar,Pyin Oo Lwin,disaster,1.0,0.0,0.0
+Myanmar,Pyinmana [Nay Pyi Taw],disaster,0.0,0.0,1.0
+Myanmar,Pyu,disaster,0.0,1.0,0.0
+Myanmar,Sagaing,disaster,1.0,0.0,0.0
+Myanmar,Shwebo,disaster,1.0,0.0,0.0
+Myanmar,Sittwe,disaster,2.0,0.0,0.0
+Myanmar,Taungoo,disaster,1.0,0.0,0.0
+Myanmar (post-coup),Bhamo,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Dawei,conflict,0.0,0.0,1.0
+Myanmar (post-coup),Hsipaw,conflict,2.0,0.0,0.0
+Myanmar (post-coup),Kalay,conflict,0.0,3.0,0.0
+Myanmar (post-coup),Kutkai,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Kyaukme,conflict,0.0,2.0,0.0
+Myanmar (post-coup),Kyaukpyu,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Lashio,conflict,0.0,0.0,1.0
+Myanmar (post-coup),Laukkaing,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Loikaw,conflict,5.0,0.0,0.0
+Myanmar (post-coup),Madaya,conflict,0.0,2.0,0.0
+Myanmar (post-coup),Minbya,conflict,0.0,0.0,1.0
+Myanmar (post-coup),Mogok,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Mrauk U,conflict,0.0,0.0,1.0
+Myanmar (post-coup),Muse,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Myingyan,conflict,0.0,0.0,1.0
+Myanmar (post-coup),Namhkam,conflict,0.0,1.0,0.0
+Myanmar (post-coup),Nawnghkio,conflict,0.0,2.0,0.0
+Myanmar (post-coup),Pyin Oo Lwin,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Shwebo,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Sittwe,conflict,1.0,0.0,0.0
+Myanmar (post-coup),Taungup,conflict,0.0,0.0,2.0
+Myanmar (post-coup),Yangon,conflict,0.0,1.0,0.0
+Nepal,Banjariya,peace,0.0,1.0,0.0
+Nepal,Jogīkuti,disaster,0.0,0.0,1.0
+Nepal,Laksmipur,peace,1.0,0.0,0.0
+North Korea,Manpo,peace,0.0,0.0,1.0
+North Korea,Sakju,peace,0.0,1.0,0.0
+North Korea,Sinuiju,peace,0.0,1.0,0.0
+North Korea,Tongrim,peace,1.0,0.0,0.0
+Oman,Al-Buraimi,peace,0.0,1.0,0.0
+Oman,Salalah,disaster,0.0,0.0,1.0
+Pakistan,Qalat,peace,1.0,0.0,0.0
+Pakistan,Sibi,peace,1.0,0.0,0.0
+Pakistan,Swabi,disaster,1.0,0.0,0.0
+Palestine,Khan Yunis,peace,0.0,1.0,0.0
+Palestine (Israel),Deir el-Balah,conflict,0.0,1.0,0.0
+Palestine (Israel),Gaza,conflict,0.0,1.0,0.0
+Palestine (Israel),Khan Yunis,conflict,0.0,1.0,0.0
+Philippines,Calbayog,disaster,0.0,1.0,0.0
+Philippines,Catarman,disaster,1.0,0.0,0.0
+Philippines,Cebu City,disaster,1.0,0.0,0.0
+Philippines,Kalibo,disaster,1.0,0.0,0.0
+Philippines,Marawi,conflict,0.0,1.0,0.0
+Philippines,Naga,disaster,1.0,0.0,0.0
+Philippines,Ormoc,disaster,0.0,2.0,0.0
+Philippines,Sorsogon City,disaster,1.0,0.0,0.0
+Philippines,Surigao City,disaster,0.0,1.0,0.0
+Philippines,Tacloban,disaster,0.0,1.0,0.0
+Philippines,Tagum,disaster,0.0,0.0,1.0
+Philippines,Tuguegarao,disaster,1.0,0.0,0.0
+Philippines,Virac,disaster,3.0,0.0,0.0
+Qatar,Al Wakrah,peace,0.0,1.0,0.0
+Russia,АЗС,disaster,0.0,1.0,0.0
+Saudi Arabia,الياقوت,peace,1.0,0.0,0.0
+South Korea,Chuncheon,peace,0.0,1.0,0.0
+South Korea,Hwado,peace,1.0,0.0,0.0
+Syria,Al-Zabadani,peace,0.0,0.0,1.0
+Syria,Idlib,peace,0.0,1.0,0.0
+Taiwan,Taitung,disaster,1.0,0.0,0.0
+Taiwan,Yilan City,disaster,0.0,0.0,1.0
+Tajikistan,Ghafurov,peace,0.0,0.0,1.0
+Tajikistan,Qubodiyon,peace,1.0,0.0,0.0
+Turkey,Akhisar,disaster,1.0,0.0,0.0
+Turkey,Edirne,disaster,1.0,0.0,0.0
+Turkey,Elazığ,disaster,1.0,0.0,0.0
+Turkey,Hatay,disaster,0.0,0.0,2.0
+Turkey,Kırıkhan,disaster,1.0,0.0,0.0
+Turkey,Çorlu,peace,1.0,0.0,0.0
+Turkmenistan,Balkanabat,peace,0.0,1.0,0.0
+Turkmenistan,Gyzylarbat,peace,0.0,0.0,1.0
+Turkmenistan,Yasmansalyk,peace,0.0,1.0,0.0
+United Arab Emirates,Al Saja'a Industrial,peace,1.0,0.0,0.0
+Uzbekistan,Chimbay,peace,0.0,0.0,1.0
+Uzbekistan,Hazorasp,peace,1.0,0.0,0.0
+Vietnam,Tam Kỳ,disaster,1.0,0.0,0.0
+Vietnam,Đồng Hới,disaster,1.0,0.0,0.0
+Yemen,Hodeidah,peace,1.0,0.0,0.0

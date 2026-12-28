@@ -1,4 +1,5 @@
 #%%
+import numpy as np
 import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.patches as mpatches
@@ -11,6 +12,8 @@ from data_loader import load_data
 # pip install adjustText
 import matplotlib.patheffects as pe
 from adjustText import adjust_text
+import cartopy.io.shapereader as shpreader
+
 #%%
 cases, ntl_data = load_data()
 
@@ -226,6 +229,7 @@ for  continent in  continents:
     sub_continent = city_summary[
         city_summary['Continent'] == continent
     ]
+    cities = sub_continent.groupby(['city','event_type','lon','lat'])['n_events'].sum().reset_index()
 
     #ax.set_title(continent, fontsize=13, fontweight='bold')
         # Zoom to the continent's data
@@ -251,8 +255,6 @@ for  continent in  continents:
     ax.add_feature(countries, edgecolor='0.7', linewidth=0.4)
 
     # Get country geometries
-    import cartopy.io.shapereader as shpreader
-
     shp = shpreader.natural_earth(
         resolution='50m',
         category='cultural',
@@ -377,6 +379,20 @@ for  continent in  continents:
                 linewidth=0.4,
                 zorder=3
             )
+    
+    # add city names      
+    texts = [
+        ax.text(
+            row['lon'], row['lat'], f'{row['city']} [{row['n_events']}]',   # plain lon/lat works on PlateCarree
+            fontsize=6,
+            fontweight='bold',
+            color='black',
+            zorder=4,
+            clip_on=True,
+            path_effects=[pe.withStroke(linewidth=2, foreground='white')]  # white halo
+        )
+        for _, row in cities.iterrows()
+    ]
             
     
 
@@ -417,7 +433,14 @@ for  continent in  continents:
     )
 
     plt.tight_layout(rect=[0, 0.10, 1, 0.95])
-    fig.savefig(f'0Report_plots/{continent}_map.png', dpi=300, bbox_inches='tight')
+    adjust_text(
+        texts,
+        x=cities['lon'].to_numpy(),
+        y=cities['lat'].to_numpy(),
+        ax=ax,
+        arrowprops=dict(arrowstyle='-', color='0.4', linewidth=0.4)  # leader lines
+    )
+    #fig.savefig(f'0Report_plots/{continent}_map.png', dpi=300, bbox_inches='tight')
     plt.show()
 
 # %%
