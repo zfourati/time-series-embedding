@@ -1,13 +1,5 @@
 """Plots for the table returned by compare_results().
 
-Usage:
-    from plot_results import *
-    results = compare_results(windows, nw_methods, nightwatch_folder, cases_df)
-    plot_overview(results)
-    plot_heatmaps(results, 'f1_event')
-    plot_heatmaps(results, 'f1')
-    plot_funnel(results, top_n=3)
-    plot_confusion(nightwatch_folder, nw_method, window, classifier, test_ids)
 """
 #%%
 import matplotlib.pyplot as plt
@@ -20,6 +12,15 @@ from matplotlib.patches import Patch
 from matplotlib.lines import Line2D
 import matplotlib.dates as mdates
 import warnings
+import torch
+from mantis_classifier import Mantis
+import json
+import os
+from sklearn.metrics import (
+    accuracy_score, precision_recall_fscore_support, classification_report,
+    ConfusionMatrixDisplay, confusion_matrix,
+)
+device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 CLASS_NAMES = ['disaster', 'conflict', 'peace']   # codes 0, 1, 2
@@ -316,3 +317,98 @@ for nw_folder in ['Nightwatch_results_filter', 'Nightwatch_results_eq']:
 
 # %%
 """
+
+def plot_earliest_detection(d_window, embed_method , data_path, path_checkpoints):
+    feature_dict = {'disaster': 0, 'conflict': 1, 'peace': 2}
+
+    class_names = list(feature_dict.keys())
+    class_ids = list(feature_dict.values())
+    cases_window = pd.read_csv(os.path.join(data_path, f'cases_window_{d_window}d.csv')).set_index('case_id')
+    ntl_window   = pd.read_csv(os.path.join(data_path, f'ntl_data_{d_window}d.csv'))
+    ntl_window['time'] = pd.to_datetime(ntl_window['time'])
+    X_train_norm = ntl_window[ntl_window['split_event_type'] == 'train'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
+    y_train = cases_window.loc[X_train_norm.index, 'event_type_class'].values
+     
+    X_test_norm = ntl_window[ntl_window['split_event_type'] == 'test'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
+    y_test = cases_window.loc[X_test_norm.index, 'event_type_class'].values
+    L = X_test_norm.shape[1]
+
+    print(f'======== Load model: {embed_method} ============')
+        
+    tag = f"{path_checkpoints}/event_type_{d_window}_{embed_method}"
+    meta = json.load(open(f"{tag}_meta.json"))
+    if 'Mantis' in embed_method:
+        #Load model
+        mantis = Mantis(embed_method, d_window, tag , device= device, target_len=512, classes = {'disaster': 0, 'conflict': 1, 'peace': 2})
+        mantis.load_trainer(X_train_norm, y_train)
+        ## Classify using model
+        y_pred = mantis.trainer.predict(mantis.to_mantis_input(X_test_norm))
+        pred = pd.Series(y_pred, index=X_test_norm.index)
+        cases_window[f'{embed_method}'] = cases_window.index.map(pred)
+        #y_test = cases_window[cases_window['split_event_type'] == 'test']['event_type_class']
+        test_accuracy = accuracy_score(y_test, y_pred)
+        print(f'Test accuray for {embed_method} : {test_accuracy}')
+        #accuracy_df.loc[d_window,embed_method] = test_accuracy
+        
+        classification_rep_test = classification_report(
+        y_test, y_pred, labels=class_ids,
+        target_names=class_names, zero_division=0)
+        with open(f"Classification_report_and_plots/{embed_method}_{d_window}_classification_report_test.txt", 'w') as file:
+            file.write(classification_rep_test)
+            
+        cm = confusion_matrix(y_test, y_pred, labels=class_ids)
+        fig, ax = plt.subplots(figsize=(10, 8))
+        disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=class_names)
+        disp.plot(ax=ax)
+        ax.set_title(f'Confusion matrix sliding windows , window = {d_window}, '
+         f'embedding and classification method = {embed_method}')
+        fig.tight_layout()
+        fig.savefig(f'Classification_report_and_plots/{embed_method}_{d_window}_confusion_matrix.png', dpi=300, bbox_inches='tight')
+        plt.close(fig)
+        
+        
+        torch.cuda.empty_cache()
+        mantis = None
+            
+    #return cases_window[cases_window['split_event_type'] == 'test'], L
+    PEACE = 2  
+
+    # same test cases for every model (a missing prediction would otherwise count as wrong))
+    test = cases_window[cases_window['split_event_type'] == 'test']
+    events = test[test['event_position'].notna()].copy()
+    peace = test[test['event_type_class'] == PEACE]
+    # ASSUMPTION: event_position = 0-based index of the event day inside the window
+    
+    events['days_after'] = (L - 1 - events['event_position']).astype(int)
+
+    fig, ax = plt.subplots(1, 1, figsize=(7, 4.5))
+    
+    #for i, (m, dx) in enumerate(zip(embedding_methods, offsets)):
+    color = ['darkgreen','blue']
+    hits = [events[embed_method] != PEACE, events[embed_method] == events['event_type_class']]
+    hits_line = ['-','--']
+    hits_label = ['Events detected', 'Events detected with correct type']
+    for i, hit in  enumerate(hits):
+        g = hit.groupby(events['days_after']).agg(['sum', 'size'])
+        p = g['sum'] / g['size']
+        #    lo, hi = wilson(g['sum'], g['size'])
+        ax.plot(g.index , p,
+                    color=color[i], label=hits_label[i])
+    #ax.axhline(test_accuracy,0,events['event_position'].max(), color='black', ls='--', label='Overall accuracy')    
+
+    ax.set_title(f'Early detection performance of {embed_method} (±{d_window}-day window)')
+    ax.set_ylabel('Recall')
+
+    ax.set_xlabel('Days observed after the event day')
+    ax.set_xticks(sorted(events['days_after'].unique()))
+    plt.setp(ax.get_xticklabels(), rotation=45, ha="right", rotation_mode="anchor")
+    ax.set_ylim(p.min()-0.05, 1)
+    ax.grid(alpha=0.3)
+
+    handles, labels = ax.get_legend_handles_labels()
+    fig.legend(handles, labels, loc='lower center', ncol=len(labels), frameon=False)
+    fig.tight_layout(rect=(0, 0.08, 1, 1))
+    #fig.savefig(f'early_detection_{d_window}d.pdf', bbox_inches='tight')  # vector, for LaTeX
+    fig.savefig(f'0Report_plots/early_detection_{d_window}_{embed_method}.png', bbox_inches='tight', dpi=300)
+    plt.show()
+    

@@ -128,7 +128,7 @@ def anomaly_classification(d_window, cases_df, ntl_data_df, train_data_path, nig
             df_win = ntl_data_df[(ntl_data_df['case_id'] == case_id) & (ntl_data_df['time'] >= start_date) & (ntl_data_df['time'] <= end_date)].rename(columns={'case_id': 'original_id'}).copy()
             df_win['case_id'] = new_case_id
 
-            if df_win.empty or df_win.isna().all().all() or df_win['ntl'].count() < d_window:
+            if df_win.empty or df_win.isna().all().all(): #or df_win['ntl'].count() < d_window:
                 #print(f"Skipping case {case_id} for anomaly at {anomaly_date} due to insufficient data in the window.")
                 cases_anomaly.loc[i, 'sufficient_data'] = False
                 continue

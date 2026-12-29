@@ -85,7 +85,7 @@ results_df = pd.json_normalize(results, sep="_")
 results_df["prm_device"] = results_df["prm_device"].astype(str)
 print(results_df.sort_values('recall', ascending=False))
 
-results_df.to_csv('Nightwatch_results/nightwatch_sensitivity_analysis.csv', index=False)
+results_df.to_csv('Nightwatch_results/nightwatch_sensitivity_analysis30.csv', index=False)
 
 df_logdrop = results_df[results_df['prm_score'] == 'logdrop'].copy()
 df_chronos = results_df[results_df['prm_score'] == 'chronos-pit'].copy()
@@ -112,23 +112,25 @@ ax[1,0].set_ylabel('Score')
 #ax[1].set_ylabel('Score')
 
 fig.suptitle('Nightwatch: Precision and Recall vs Alpha ', fontsize=16)
-fig.savefig('Nightwatch_results/nightwatch_sensitivity_analysis.png')
+fig.savefig('Nightwatch_results/nightwatch_sensitivity_analysis30.png')
 
-
+#%%
 fig, ax = plt.subplots(figsize=(5, 4))
 
 for df, color, name in [(df_logdrop, 'tab:blue', 'Logdrop'),
                         (df_chronos, 'tab:red', 'Chronos-pit')]:
-    d = df.dropna(subset=['precision', 'recall']).sort_values('prm_alpha')
-    ax.plot(d['precision'], d['recall'], color=color, marker='o', label=name)
+    d = df[df['prm_alpha']!=0.3].dropna(subset=['precision', 'recall']).sort_values('prm_alpha')
+    ax.plot( d['recall'],d['precision'], color=color, marker='o', label=name)
     for _, r in d.iterrows():          # optional: label each point with its alpha
-        ax.annotate(f"{r['prm_alpha']:g}", (r['precision'], r['recall']),
+        ax.annotate(f"{r['prm_alpha']:g}", ( r['recall'], r['precision']),
                     textcoords='offset points', xytext=(4, 4), fontsize=7, color=color)
 
-ax.set_xlabel('Precision (alarm-level)')
-ax.set_ylabel('Recall (event-level)')
+ax.set_ylabel('Precision (alarm-level)')
+ax.set_xlabel('Recall (event-level)')
 
-ax.set_title('NightWatch: recall vs precision (alpha sweep)')
+ax.set_title('NightWatch: precision vs recall (alpha sweep)')
 ax.legend()
 plt.tight_layout()
-fig.savefig('Nightwatch_results/nightwatch_sensitivity_analysis_precision_recall.png')
+fig.savefig('Nightwatch_results/nightwatch_sensitivity_analysis_precision_recall30.png')
+
+# %%

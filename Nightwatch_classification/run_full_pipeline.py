@@ -21,7 +21,7 @@ from anomaly_classification import anomaly_classification
 
 #%%
 # WORK FOLDERS AND PARAMETERS
-run_anomaly_detection = True
+run_anomaly_detection = False
 version_name = '_city'
 path_checkpoints = 'ft_checkpoints_Mantis_Chronos' + version_name
 sliced_data_path = 'data/sliced_data' + version_name
