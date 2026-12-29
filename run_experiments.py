@@ -21,7 +21,7 @@ from src.embeddings import (
     pca_embedding, lle_embedding, umap_embedding, 
     wavelet_embedding, fft_embedding, AE_embedding,
     graph_embedding, tda_embedding, 
-    nnclr_cnn_embedding, nnclr_lstm_embedding, mantis_embedding, chronos_embedding,
+    nnclr_cnn_embedding, nnclr_lstm_embedding, mantis_embedding, chronos_embedding, chronos2_embedding,
     tivit_embedding, concat_embeddings, ts2vec_embedding
 )
 from src.classifiers import (
@@ -41,24 +41,7 @@ MANTIS_METHODS = {
     'MantisPlus':   'mantis_plus',
     'Mantis-Utica': 'utica',
     'MantisV2':     'mantis_v2',
-    'Mantis-8M_pretrain_continued_7' : 'Mantis-8M_pretrain_continued_7',
-    'MantisPlus_pretrain_continued_7' : 'MantisPlus_pretrain_continued_7',
-    'Mantis-Utica_pretrain_continued_7' : 'Mantis-Utica_pretrain_continued_7',
-    'MantisV2_pretrain_continued_7' : 'MantisV2_pretrain_continued_7',
-    'Mantis-8M_pretrain_scratch_7' : 'Mantis-8M_pretrain_scratch_7',
-    'MantisV2_pretrain_scratch_7' : 'MantisV2_pretrain_scratch_7',
-    'Mantis-8M_pretrain_continued_14' : 'Mantis-8M_pretrain_continued_14',
-    'MantisPlus_pretrain_continued_14' : 'MantisPlus_pretrain_continued_14',
-    'Mantis-Utica_pretrain_continued_14' : 'Mantis-Utica_pretrain_continued_14',
-    'MantisV2_pretrain_continued_14' : 'MantisV2_pretrain_continued_14',
-    'Mantis-8M_pretrain_scratch_14' : 'Mantis-8M_pretrain_scratch_14',
-    'MantisV2_pretrain_scratch_14' : 'MantisV2_pretrain_scratch_14',
-    'Mantis-8M_pretrain_continued_30' : 'Mantis-8M_pretrain_continued_30',
-    'MantisPlus_pretrain_continued_30' : 'MantisPlus_pretrain_continued_30',
-    'Mantis-Utica_pretrain_continued_30' : 'Mantis-Utica_pretrain_continued_30',
-    'MantisV2_pretrain_continued_30' : 'MantisV2_pretrain_continued_30',
-    'Mantis-8M_pretrain_scratch_30' : 'Mantis-8M_pretrain_scratch_30',
-    'MantisV2_pretrain_scratch_30' : 'MantisV2_pretrain_scratch_30'
+
 }
 
 CHRONOS_CHECKPOINTS = {
@@ -185,9 +168,14 @@ def run_embedding_experiment(X_train, X_val, X_test, y_train, y_val, y_test, emb
             MANTIS_METHODS[embedding_method],
             X_train, X_val, X_test
         )
-    elif embedding_method in CHRONOS_CHECKPOINTS:
-        train_emb, val_emb, test_emb = chronos_embedding(
-            CHRONOS_CHECKPOINTS[embedding_method], X_train, X_val, X_test)
+    elif 'Chronos' in embedding_method:
+        chronos_checkpoint = 'amazon/' + embedding_method.lower()
+        if  'amazon/chronos-2' in chronos_checkpoint:
+            train_emb, val_emb, test_emb = chronos2_embedding(
+                        chronos_checkpoint, X_train, X_val, X_test)
+        else:
+            train_emb, val_emb, test_emb = chronos_embedding(
+            chronos_checkpoint, X_train, X_val, X_test)
     elif embedding_method in TIVIT_CHECKPOINTS:
         ckpt, layer = TIVIT_CHECKPOINTS[embedding_method]
         train_emb, val_emb, test_emb = tivit_embedding(

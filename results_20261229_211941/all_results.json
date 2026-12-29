@@ -1,0 +1,353 @@
+{
+  "event_type_7": {
+    "dataset": "event_type_7",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 1.7078683376312256,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "time": 13.416550874710083,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.6532258064516129,
+          "params": {
+            "C": 0.3768314759885614,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 1.3717049754218003e-05
+          },
+          "time": 227.52467679977417,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6048387096774194,
+          "params": {
+            "max_depth": 3,
+            "criterion": "log_loss"
+          },
+          "time": 7.513530254364014,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.6693548387096774,
+          "params": {
+            "n_estimators": 118,
+            "max_depth": 20
+          },
+          "time": 24.992604970932007,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.5806451612903226,
+          "params": {
+            "n_neighbors": 18,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 2.031060218811035,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.6532258064516129,
+          "params": {
+            "n_estimators": 123,
+            "learning_rate": 0.27371788210027564,
+            "max_depth": 6,
+            "min_child_weight": 3.385806979478595,
+            "subsample": 0.9722884256215163,
+            "colsample_bytree": 0.5111845761150285
+          },
+          "time": 74.24525666236877,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.5967741935483871,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.3196496963500977,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.717741935483871,
+          "params": {
+            "var_smoothing": 0.0065816724196986745
+          },
+          "time": 0.6278228759765625,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.5806451612903226,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.002688498524247427,
+            "hidden_layer_sizes": [
+              99,
+              66,
+              35
+            ]
+          },
+          "time": 95.13209056854248,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.6532258064516129,
+          "val_accuracy": 0.6692913385826772,
+          "params": "ft_checkpoints_Mantis_Chronos_20261229_211941/event_type_7_Chronos-2",
+          "time": 13.416550874710083,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_14": {
+    "dataset": "event_type_14",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 0.9294240474700928,
+        "shape": [
+          194,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "time": 13.565141439437866,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "C": 0.8558114431945931,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.04760021475621392
+          },
+          "time": 226.36003017425537,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.6129032258064516,
+          "params": {
+            "max_depth": 27,
+            "criterion": "log_loss"
+          },
+          "time": 8.736073017120361,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.7661290322580645,
+          "params": {
+            "n_estimators": 193,
+            "max_depth": 26
+          },
+          "time": 28.822680473327637,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7338709677419355,
+          "params": {
+            "n_neighbors": 15,
+            "weights": "uniform",
+            "algorithm": "brute"
+          },
+          "time": 1.9768192768096924,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.75,
+          "params": {
+            "n_estimators": 135,
+            "learning_rate": 0.10684637347113599,
+            "max_depth": 12,
+            "min_child_weight": 3.032978635434464,
+            "subsample": 0.3306932970741951,
+            "colsample_bytree": 0.9812150331768312
+          },
+          "time": 83.0920033454895,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.7983870967741935,
+          "params": {
+            "C": 0.3,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "auto"
+          },
+          "time": 1.3160197734832764,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.7580645161290323,
+          "params": {
+            "var_smoothing": 0.00020541860506282164
+          },
+          "time": 0.6545541286468506,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.7741935483870968,
+          "params": {
+            "activation": "relu",
+            "solver": "lbfgs",
+            "alpha": 0.012581384592198064,
+            "hidden_layer_sizes": [
+              94,
+              54,
+              97
+            ]
+          },
+          "time": 155.5045657157898,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.8145161290322581,
+          "val_accuracy": 0.8031496062992126,
+          "params": "ft_checkpoints_Mantis_Chronos_20261229_211941/event_type_14_Chronos-2",
+          "time": 13.565141439437866,
+          "error": null
+        }
+      }
+    }
+  },
+  "event_type_30": {
+    "dataset": "event_type_30",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 0.9485676288604736,
+        "shape": [
+          198,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "time": 13.349562406539917,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.8387096774193549,
+          "params": {
+            "C": 0.3822571237254447,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.18878271952595227
+          },
+          "time": 257.729859828949,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.5080645161290323,
+          "params": {
+            "max_depth": 13,
+            "criterion": "gini"
+          },
+          "time": 8.11022424697876,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "n_estimators": 198,
+            "max_depth": 15
+          },
+          "time": 28.381134033203125,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.7419354838709677,
+          "params": {
+            "n_neighbors": 9,
+            "weights": "distance",
+            "algorithm": "auto"
+          },
+          "time": 1.650467872619629,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.7983870967741935,
+          "params": {
+            "n_estimators": 56,
+            "learning_rate": 0.23459550971158066,
+            "max_depth": 25,
+            "min_child_weight": 3.9780027211507534,
+            "subsample": 0.7497042903330107,
+            "colsample_bytree": 0.9571833126392152
+          },
+          "time": 46.15398836135864,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.8145161290322581,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "auto"
+          },
+          "time": 1.3169872760772705,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.75,
+          "params": {
+            "var_smoothing": 2.8237259582674963e-08
+          },
+          "time": 0.6433181762695312,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.8306451612903226,
+          "params": {
+            "activation": "logistic",
+            "solver": "lbfgs",
+            "alpha": 0.002716087648574148,
+            "hidden_layer_sizes": [
+              51,
+              39,
+              58
+            ]
+          },
+          "time": 76.0904450416565,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.8790322580645161,
+          "val_accuracy": 0.8503937007874016,
+          "params": "ft_checkpoints_Mantis_Chronos_20261229_211941/event_type_30_Chronos-2",
+          "time": 13.349562406539917,
+          "error": null
+        }
+      }
+    }
+  }
+}

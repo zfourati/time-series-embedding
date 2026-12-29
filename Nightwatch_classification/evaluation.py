@@ -24,25 +24,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 from data_loader import load_data
 cases, ntl_data = load_data()
 from sklearn.model_selection import train_test_split
-train_idx, val_test_idx = train_test_split(
-            cases.index,
-            train_size=0.5,
 
-            stratify=cases['event_type'],
-            random_state=42,
-        )
-
-cases['split_event_type'] = 'test'
-cases.loc[train_idx, 'split_event_type'] = 'train'
-
-val_idx, test_idx = train_test_split(
-            cases.loc[val_test_idx].index,
-            train_size=0.5,
-
-            stratify=cases.loc[val_test_idx,'event_type'],
-            random_state=42,
-        )
-cases.loc[val_idx, 'split_event_type'] = 'val'
 #%%
 
 classes_dict = {'disaster': 0, 'conflict': 1, 'peace': 2}

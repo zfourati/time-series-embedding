@@ -1,0 +1,7 @@
+feature,window,embedding,classifier,accuracy,val_accuracy,time,params,error
+event_type,7,Chronos-T5-small-FT,Chronos-T5-small-FT,0.8306451612903226,0.6771653543307087,5.094870328903198,ft_checkpoints_Mantis_Chronos_20261229_202905/event_type_7_Chronos-T5-small,
+Continent,7,Chronos-T5-small-FT,Chronos-T5-small-FT,0.24793388429752067,0.3305785123966942,3.755357265472412,ft_checkpoints_Mantis_Chronos_20261229_202905/Continent_7_Chronos-T5-small,
+event_type,14,Chronos-T5-small-FT,Chronos-T5-small-FT,0.8548387096774194,0.8267716535433071,3.5335874557495117,ft_checkpoints_Mantis_Chronos_20261229_202905/event_type_14_Chronos-T5-small,
+Continent,14,Chronos-T5-small-FT,Chronos-T5-small-FT,0.2809917355371901,0.39669421487603307,3.5205111503601074,ft_checkpoints_Mantis_Chronos_20261229_202905/Continent_14_Chronos-T5-small,
+event_type,30,Chronos-T5-small-FT,Chronos-T5-small-FT,0.9274193548387096,0.905511811023622,3.792163848876953,ft_checkpoints_Mantis_Chronos_20261229_202905/event_type_30_Chronos-T5-small,
+Continent,30,Chronos-T5-small-FT,Chronos-T5-small-FT,0.3305785123966942,0.45454545454545453,4.2779457569122314,ft_checkpoints_Mantis_Chronos_20261229_202905/Continent_30_Chronos-T5-small,

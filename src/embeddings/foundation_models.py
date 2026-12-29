@@ -64,6 +64,20 @@ def chronos_embedding(ckpt, X_train, X_val, X_test, batch_size=64):
 
     return embed(X_train), embed(X_val), embed(X_test)
 
+def chronos2_embedding(ckpt, X_train, X_val, X_test, batch_size=64):
+    pipe = BaseChronosPipeline.from_pretrained(
+        ckpt, device_map=str(device), torch_dtype=torch.float32)
+
+    def embed(X):
+        X = torch.tensor(np.asarray(X), dtype=torch.float32).unsqueeze(1)   # (N, 1, T)
+        embs, _ = pipe.embed(X, batch_size=batch_size)    # list of N x (1, patches+2, d_model)
+        return np.concatenate([
+            e[:, :-2].float().mean(dim=1).cpu().numpy()   # drop [REG] and future patch
+            for e in embs
+        ])                                                # (N, d_model)
+
+    return embed(X_train), embed(X_val), embed(X_test)
+
 from transformers import CLIPVisionModel
 
 TIVIT_CHECKPOINTS = {

@@ -1,12 +1,12 @@
 """
-Fine-tune Chronos-Bolt as a time-series CLASSIFIER (encoder + linear head).
+Fine-tune Chronos-Bolt or original Chronos (T5) as a time-series CLASSIFIER (encoder + linear head).
 
 Chronos is a forecaster, so there is no built-in classification head. We take the
-pretrained Chronos-Bolt T5 encoder, mean-pool its patch embeddings, and add a
+pretrained T5 encoder, mean-pool its patch (Bolt) or time-step (T5) embeddings, and add a
 small head trained with cross-entropy (optionally class-weighted).
 
-Requires: pip install chronos-forecasting  (Chronos-Bolt checkpoints, e.g. amazon/chronos-bolt-small)
-NOTE: written against the Chronos-Bolt implementation (T5 encoder). Chronos-2 has a different
+Requires: pip install chronos-forecasting  (e.g. amazon/chronos-bolt-small or amazon/chronos-t5-small)
+NOTE: the checkpoint family is detected from its config. Chronos-2 has a different
 architecture and would need a different encoder hook.
 """
 import numpy as np
@@ -21,12 +21,22 @@ class ChronosBoltClassifier(nn.Module):
     def __init__(self, n_classes, model_id="amazon/chronos-bolt-small",
                  device="cuda", dropout=0.1):
         super().__init__()
-        from chronos import ChronosBoltPipeline
+        from transformers import AutoConfig
+        from chronos import ChronosBoltPipeline, ChronosPipeline
 
-        pipe = ChronosBoltPipeline.from_pretrained(
-            model_id, device_map=device, torch_dtype=torch.float32)
-        self.backbone = pipe.model                     # ChronosBoltModelForForecasting
-        d_model = self.backbone.config.d_model
+        # Original Chronos (T5) configs declare a tokenizer; Chronos-Bolt configs don't.
+        cfg = AutoConfig.from_pretrained(model_id)
+        self.is_bolt = "tokenizer_class" not in cfg.chronos_config
+
+        cls = ChronosBoltPipeline if self.is_bolt else ChronosPipeline
+        pipe = cls.from_pretrained(model_id, device_map=device, torch_dtype=torch.float32)
+
+        if self.is_bolt:
+            self.backbone = pipe.model                  # ChronosBoltModelForForecasting
+        else:
+            self.tokenizer = pipe.tokenizer             # value -> bin token IDs
+            self.backbone = pipe.model.model.encoder    # T5 encoder only
+        d_model = cfg.d_model
 
         self.head = nn.Sequential(
             nn.LayerNorm(d_model),
@@ -34,18 +44,27 @@ class ChronosBoltClassifier(nn.Module):
             nn.Linear(d_model, n_classes),
         )
 
-        # Capture the encoder output with a forward hook. This reuses Chronos' own
-        # normalisation/patching code, so we don't have to re-implement it.
+        # Bolt: capture the encoder output with a forward hook, which reuses
+        # Chronos' own normalisation/patching code.
         self._enc_out = None
-        self.backbone.encoder.register_forward_hook(self._hook)
+        if self.is_bolt:
+            self.backbone.encoder.register_forward_hook(self._hook)
 
     def _hook(self, module, args, output):
         self._enc_out = output.last_hidden_state       # (B, n_patches [+reg], d_model)
 
     def forward(self, x):
         # x: (B, T) float tensor. NaNs are allowed (treated as missing by Chronos).
-        self.backbone(context=x)                       # decoder output is ignored
-        h = self._enc_out.mean(dim=1)                  # mean-pool over patches
+        if self.is_bolt:
+            self.backbone(context=x)                   # decoder output is ignored
+            h = self._enc_out.mean(dim=1)              # mean-pool over patches
+        else:
+            # The tokenizer works on CPU; move the token IDs to the model afterwards.
+            ids, mask, _ = self.tokenizer.context_input_transform(x.cpu())
+            ids, mask = ids.to(x.device), mask.to(x.device)
+            out = self.backbone(input_ids=ids, attention_mask=mask).last_hidden_state
+            m = mask.unsqueeze(-1).to(out.dtype)       # skip missing values when pooling
+            h = (out * m).sum(dim=1) / m.sum(dim=1).clamp(min=1)
         return self.head(h)
 
     def set_backbone_trainable(self, trainable: bool):

@@ -28,7 +28,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 #%%                      
 embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base' ]
-#embedding_methods =['Chronos-Bolt-base' ]
+embedding_methods =['Chronos-T5-small' ]
 target_len=512
 all_results = {}   # {"<feature>_<window>": results_dict}
 all_rows = []      # flat rows for one combined CSV
@@ -56,7 +56,7 @@ colors = {'Continent': {
             'event_type': {'conflict': 'tomato',  'disaster': 'mediumseagreen',  'peace': 'deeppink'}}
 
 
-version_name = '_city_filter'
+version_name = '_city'
 path = 'data/sliced_data' + version_name
 path_checkpoints = 'ft_checkpoints_Mantis_Chronos' + version_name
 os.makedirs(path_checkpoints, exist_ok=True)
@@ -73,13 +73,13 @@ for feature in feature_list:
         
         
         
-        X_train_norm = ntl_window[ntl_window[f'split_{feature}'] == 'train'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
-        X_val_norm = ntl_window[ntl_window[f'split_{feature}'] == 'val'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
-        X_test_norm = ntl_window[ntl_window[f'split_{feature}'] == 'test'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
+        X_train_norm = ntl_window[ntl_window[f'split_event_type'] == 'train'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
+        X_val_norm = ntl_window[ntl_window[f'split_event_type'] == 'val'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
+        X_test_norm = ntl_window[ntl_window[f'split_event_type'] == 'test'].pivot(index='case_id', columns='time_step', values='ntl_std').dropna()
  
-        dataset_path = f'results_{timestamp}/{feature}/data_{str(d_window)}/data_{str(d_window)}'
+        dataset_path = f'results_{timestamp}/event_type/data_{str(d_window)}/data_{str(d_window)}'
         
-        output_dir = f'plots_{timestamp}/{feature}/data_{str(d_window)}'
+        output_dir = f'plots_{timestamp}/event_type/data_{str(d_window)}'
         
 
         y_train = cases_window.loc[X_train_norm.index, feature + '_class'].values
@@ -94,7 +94,7 @@ for feature in feature_list:
 
         for embed_method in embedding_methods:
             embed_name = embed_method +'-FT'
-            tag = f"{path_checkpoints}/{feature}_{d_window}_{embed_method}"
+            tag = f"{path_checkpoints}/event_type_{d_window}_{embed_method}"
             print(f"\nEvaluating embedding method: {embed_method}")
             # Run embedding
             try:
@@ -130,7 +130,7 @@ for feature in feature_list:
                     del model
                 
                 #Only create result folder when a model works
-                os.makedirs(f'results_{timestamp}/{feature}/data_{str(d_window)}',exist_ok=True)
+                os.makedirs(f'results_{timestamp}/event_type/data_{str(d_window)}',exist_ok=True)
                 os.makedirs(output_dir ,exist_ok=True)  
                 
                 score_val = accuracy_score(y_val, y_pred_val)
@@ -155,7 +155,7 @@ for feature in feature_list:
                 
                 plt.Figure(figsize=(10, 8))
                 disp.plot()
-                plt.title(f'Confusion matrix: feature = {feature}, window = {d_window}, embedding and classification method = {embed_name}')
+                plt.title(f'Confusion matrix: feature = event_type, window = {d_window}, embedding and classification method = {embed_name}')
                 plt.tight_layout()
                 plt.savefig(f'{namee}_confusion_matrix.png', dpi=300, bbox_inches='tight')
                 plt.close()

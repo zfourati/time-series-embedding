@@ -46,19 +46,6 @@ def _rescale(frame):
 from data_loader import load_data
 cases, ntl_data = load_data()
 
-from sklearn.model_selection import StratifiedGroupKFold
-sgkf = StratifiedGroupKFold(n_splits=4, shuffle=True, random_state=42)
-folds = [te for _, te in sgkf.split(cases, cases['event_type'], cases['city'])]
-case_split = pd.Series('train', index=cases.index)
-case_split.iloc[folds[0]] = 'test'
-case_split.iloc[folds[1]] = 'val'
-
-cases['split_event_type'] = cases.index.map(case_split)
-ntl_data = ntl_data.merge(
-        cases[['split_event_type']].reset_index(inplace=False),
-
-        on='case_id',
-        how='left')
 #%%
 
 embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base']

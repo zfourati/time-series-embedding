@@ -21,7 +21,8 @@ from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 
 from mantis_classifier import Mantis
-from chronos_bolt_classifier import fit_classifier, predict, save_classifier, load_classifier
+import chronos_bolt_classifier # import fit_classifier, predict, save_classifier, load_classifier
+import chronos2_classifier
 
 # Import from our project
 from src.embeddings import (
@@ -66,7 +67,7 @@ cases, ntl_data = load_data()
 
 #%%
 
-feature_list = ['event_type', 'Continent']
+feature_list = ['event_type' ]#, 'Continent']
 feature_dict = {
     'event_type': {'disaster': 0, 'conflict': 1, 'peace': 2},
     'Continent': {
@@ -99,11 +100,10 @@ embedding_methods = [
     'Chronos-Bolt-base', 'Mantis-8M', 'MantisV2', 'Chronos-T5-small',
     'Mantis-8M-FT', 'MantisV2-FT', 'Chronos-Bolt-base-FT', 'Chronos-T5-small-FT'
 ]
-embedding_methods = ['No-embed', 'pca', 'lle', 'wavelet', 'fft', 'autoencoder', 'graph', 'tda', 'umap',
-    'nnclr_cnn', 'nnclr_lstm', 'TiViT-CLIP-B16', 'TiViT-CLIP-H14', 'TiViT+MantisV2', 'TS2Vec',
-    'Chronos-Bolt-base', 'Mantis-8M', 'MantisV2', 'Chronos-T5-small']
+embedding_methods = [ 'Chronos-2', 'Chronos-2-FT'
+                     ]
 classifiers = ['logreg', 'dt', 'rf', 'knn', 'xgboost', 'svm', 'nb','mlp']
-classifiers = ['mlp']
+#classifiers = ['mlp']
 #%%
 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 all_results = {}   # {"<feature>_<window>": results_dict}
@@ -181,20 +181,34 @@ for d_window in [7, 14, 30]:
 
                         time_taken = time.time() - start_time
                         train_emb = mantis.calculate_embedding(X_train_norm)
-
-                    elif 'Chronos' in embed_method:
+                        
+                    elif  embed_method == 'Chronos-2-FT':
                         start_time = time.time()
                         chronos_checkpoint = 'amazon/' + embed_name.lower()
-                        model, hist = fit_classifier(
+                        model, hist = chronos2_classifier.fit_classifier(
                             X_train_norm.values, y_train,
                             X_val_norm.values, y_val, model_id=chronos_checkpoint,
                             n_classes=len(feature_dict[feature]),
                             device=str(device), epochs=30)
-                        y_pred_val = predict(model, X_val_norm.values, str(device))
-                        y_pred_test = predict(model, X_test_norm.values, str(device))
+                        y_pred_val = chronos2_classifier.predict(model, X_val_norm.values, str(device))
+                        y_pred_test = chronos2_classifier.predict(model, X_test_norm.values, str(device))
 
                         time_taken = time.time() - start_time
-                        save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                        chronos2_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                        del model
+                    elif 'Chronos' in embed_method:
+                        start_time = time.time()
+                        chronos_checkpoint = 'amazon/' + embed_name.lower()
+                        model, hist = chronos_bolt_classifier.fit_classifier(
+                            X_train_norm.values, y_train,
+                            X_val_norm.values, y_val, model_id=chronos_checkpoint,
+                            n_classes=len(feature_dict[feature]),
+                            device=str(device), epochs=30)
+                        y_pred_val = chronos_bolt_classifier.predict(model, X_val_norm.values, str(device))
+                        y_pred_test = chronos_bolt_classifier.predict(model, X_test_norm.values, str(device))
+
+                        time_taken = time.time() - start_time
+                        chronos_bolt_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
                         del model
 
                     else:

@@ -52,7 +52,7 @@ def plot_overview(results):
                        s=120, facecolors='none', edgecolors='black', linewidths=1.8,
                        marker=markers[nw])
         ax.set_title(f'Window ±{window} days')
-        ax.set_xlabel('Share of annotated events kept')
+        ax.set_xlabel('Recall')
         ax.grid(alpha=0.3)
     axes[0][0].set_ylabel('Precision of event alarms')
 
@@ -63,7 +63,9 @@ def plot_overview(results):
     fig.legend(handles=handles, loc='outside lower center', ncols=4, frameon=False)
     fig.suptitle('Effect of the classifier on Nightwatch alarm precision and event recall',
              fontsize=14)
-    return fig
+    fig.savefig('0Report_plots/overviewPlot.png', bbox_inches='tight', dpi=300)
+    
+    #return fig
 
 #%%
 def plot_heatmaps(results, metric='f1_event'):
@@ -248,35 +250,9 @@ def plot_example_per_class(d_window,nightwatch_folder, nw_m, method, cases, ntl_
     for i , event_type in enumerate(cases['event_type'].unique()):
         cid = cases[(cases['event_type'] == event_type) & (cases['split_event_type'] =='test')].sample(1, random_state=42).index
         plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax[i], cases, ntl_data)
-#%%
+
 """
 
-import os
-
-from data_loader import load_data
-cases, ntl_data = load_data()
-from sklearn.model_selection import train_test_split
-train_idx, val_test_idx = train_test_split(
-            cases.index,
-            train_size=0.5,
-
-            stratify=cases['event_type'],
-            random_state=42,
-        )
-
-cases['split_event_type'] = 'test'
-cases.loc[train_idx, 'split_event_type'] = 'train'
-
-val_idx, test_idx = train_test_split(
-            cases.loc[val_test_idx].index,
-            train_size=0.5,
-
-            stratify=cases.loc[val_test_idx,'event_type'],
-            random_state=42,
-        )
-cases.loc[val_idx, 'split_event_type'] = 'val'
-
-test_ids = cases[cases['split_event_type'] == 'test'].index
 #%%
 for nw_folder in ['Nightwatch_results_filter', 'Nightwatch_results_eq']:
     results = pd.read_csv(os.path.join(nw_folder,'results_evaluation_metrics.csv'))
