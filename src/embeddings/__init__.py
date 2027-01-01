@@ -23,6 +23,12 @@ from .nnclr import (
 
 from .foundation_models import (mantis_embedding , chronos_embedding, chronos2_embedding
                                 ,tivit_embedding,concat_embeddings, ts2vec_embedding)
+from .chronos_bolt_classifier  import (chronos_bolt_classifier_fit_classifier, chronos_bolt_classifier_predict, 
+                                       chronos_bolt_classifier_save_classifier, chronos_bolt_classifier_load_classifier, chronos_bolt_classifier_embedding)
+from .chronos2_classifier import (chronos2_classifier_fit_classifier, chronos2_classifier_predict, 
+                                  chronos2_classifier_save_classifier, chronos2_classifier_load_classifier, chronos2_classifier_embedding)
+from .mantis_classifier import Mantis
+
 
 __all__ = [
     'pca_embedding',
@@ -40,5 +46,16 @@ __all__ = [
     'chronos2_embedding',
     'tivit_embedding',
     'concat_embeddings',
-    'ts2vec_embedding'
+    'ts2vec_embedding',
+    'chronos_bolt_classifier_fit_classifier',
+    'chronos_bolt_classifier_predict',
+    'chronos_bolt_classifier_save_classifier',
+    'chronos_bolt_classifier_load_classifier',
+    'chronos_bolt_classifier_embedding',
+    'chronos2_classifier_fit_classifier',
+    'chronos2_classifier_predict',
+    'chronos2_classifier_save_classifier',
+    'chronos2_classifier_load_classifier',
+    'chronos2_classifier_embedding',
+    'Mantis'
 ]

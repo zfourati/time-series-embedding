@@ -18,18 +18,24 @@ from src.utils.evaluation import (
     evaluate_embeddings, visualize_embeddings, 
 )
 from src.utils.visualization import umap_plt, plot_embedding_comparison
-from mantis_classifier import Mantis
-
+#from mantis_classifier import Mantis
+from src.embeddings import (
+        chronos_bolt_classifier_fit_classifier, chronos_bolt_classifier_predict, 
+    chronos_bolt_classifier_save_classifier, chronos_bolt_classifier_load_classifier, chronos_bolt_classifier_embedding,
+    chronos2_classifier_fit_classifier, chronos2_classifier_predict, 
+    chronos2_classifier_save_classifier, chronos2_classifier_load_classifier, chronos2_classifier_embedding, Mantis
+)
 import sys
 sys.path.insert(0, "src")
-import  chronos_bolt_classifier #import fit_classifier, predict, save_classifier, load_classifier
-import  chronos2_classifier
+#import  chronos_bolt_classifier #import fit_classifier, predict, save_classifier, load_classifier
+#import  chronos2_classifier
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 #%%                      
 embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base' ]
-embedding_methods =['Chronos-T5-small' ]
+
 embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-2' ]
+
 target_len=512
 all_results = {}   # {"<feature>_<window>": results_dict}
 all_rows = []      # flat rows for one combined CSV
@@ -58,7 +64,7 @@ colors = {'Continent': {
 
 
 version_name = '_city'
-path = 'data/sliced_data' + version_name
+path = 'data/sliced_data'+ version_name
 path_checkpoints = 'ft_checkpoints_Mantis_Chronos' + version_name
 os.makedirs(path_checkpoints, exist_ok=True)
 
@@ -114,35 +120,35 @@ for feature in feature_list:
                 elif embed_method == 'Chronos-2':
                     start_time = time.time()
                     chronos_checkpoint = 'amazon/'+ embed_method.lower()
-                    model, hist = chronos2_classifier.fit_classifier(X_train_norm.values, y_train,
+                    model, hist = chronos2_classifier_fit_classifier(X_train_norm.values, y_train,
                                                     X_val_norm.values, y_val,model_id=chronos_checkpoint,
                                                     n_classes=len(feature_dict[feature]),
                                                     device=str(device), epochs=30)
                                 
                                 
-                    y_pred_val = chronos2_classifier.predict(model, X_val_norm.values, str(device))
-                    y_pred_test = chronos2_classifier.predict(model, X_test_norm.values, str(device))
+                    y_pred_val = chronos2_classifier_predict(model, X_val_norm.values, str(device))
+                    y_pred_test = chronos2_classifier_predict(model, X_test_norm.values, str(device))
                               
                     end_time = time.time()
                     time_taken = end_time - start_time 
-                    chronos2_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                    chronos2_classifier_save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
                     
                                       
                 else:
                     start_time = time.time()
                     chronos_checkpoint = 'amazon/'+ embed_method.lower()
-                    model, hist = chronos_bolt_classifier.fit_classifier(X_train_norm.values, y_train,
+                    model, hist = chronos_bolt_classifier_fit_classifier(X_train_norm.values, y_train,
                                                     X_val_norm.values, y_val,model_id=chronos_checkpoint,
                                                     n_classes=len(feature_dict[feature]),
                                                     device=str(device), epochs=30)
                                 
                                 
-                    y_pred_val = chronos_bolt_classifier.predict(model, X_val_norm.values, str(device))
-                    y_pred_test = chronos_bolt_classifier.predict(model, X_test_norm.values, str(device))
+                    y_pred_val = chronos_bolt_classifier_predict(model, X_val_norm.values, str(device))
+                    y_pred_test = chronos_bolt_classifier_predict(model, X_test_norm.values, str(device))
                               
                     end_time = time.time()
                     time_taken = end_time - start_time 
-                    chronos_bolt_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                    chronos_bolt_classifier_save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
                     
                   
                 model = None

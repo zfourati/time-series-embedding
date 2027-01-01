@@ -20,16 +20,21 @@ from sklearn.metrics import (
 from sklearn.preprocessing import StandardScaler
 from sklearn.model_selection import train_test_split
 
-from mantis_classifier import Mantis
-import chronos_bolt_classifier # import fit_classifier, predict, save_classifier, load_classifier
-import chronos2_classifier
+#from mantis_classifier import Mantis
+#import chronos_bolt_classifier # import fit_classifier, predict, save_classifier, load_classifier
+#import chronos2_classifier
 
 # Import from our project
 from src.embeddings import (
-    pca_embedding, lle_embedding, umap_embedding,
+    pca_embedding, lle_embedding, umap_embedding, 
     wavelet_embedding, fft_embedding, AE_embedding,
-    graph_embedding, tda_embedding,
-    nnclr_cnn_embedding, nnclr_lstm_embedding, mantis_embedding,
+    graph_embedding, tda_embedding, 
+    nnclr_cnn_embedding, nnclr_lstm_embedding, mantis_embedding, chronos_embedding, chronos2_embedding,
+    tivit_embedding, concat_embeddings, ts2vec_embedding,
+        chronos_bolt_classifier_fit_classifier, chronos_bolt_classifier_predict, 
+    chronos_bolt_classifier_save_classifier, chronos_bolt_classifier_load_classifier, chronos_bolt_classifier_embedding,
+    chronos2_classifier_fit_classifier, chronos2_classifier_predict, 
+    chronos2_classifier_save_classifier, chronos2_classifier_load_classifier, chronos2_classifier_embedding, Mantis
 )
 from src.classifiers import (
     optimize_LOGRG, optimize_DT, optimize_RF, optimize_KNN,
@@ -43,9 +48,7 @@ from src.utils.evaluation import (
 from src.utils.visualization import umap_plt, plot_embedding_comparison
 
 sys.path.insert(0, "src")
-# FIX: explicit imports instead of `import *`, so nothing gets silently shadowed
-# (device, load_dataset, ...). If run_experiments defines other helpers you use
-# elsewhere in this script, add them here.
+
 from run_experiments import run_embedding_experiment, run_classifier_experiment
 
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
@@ -163,9 +166,9 @@ for d_window in [7, 14, 30]:
                     embed_name = embed_method.split('-FT')[0]
                     os.makedirs(path_checkpoints, exist_ok=True)
                     tag = f"{path_checkpoints}/{feature}_{d_window}_{embed_name}"
-                    # FIX 1: define `namee` BEFORE it is used
+                    
                     namee = f'{dataset_path}_{embed_method}'
-                    train_emb = None  # FIX 4: always defined (Chronos has no embedding)
+                    train_emb = None  
 
                     if 'Mantis' in embed_method:
                         start_time = time.time()
@@ -185,36 +188,38 @@ for d_window in [7, 14, 30]:
                     elif  embed_method == 'Chronos-2-FT':
                         start_time = time.time()
                         chronos_checkpoint = 'amazon/' + embed_name.lower()
-                        model, hist = chronos2_classifier.fit_classifier(
+                        model, hist = chronos2_classifier_fit_classifier(
                             X_train_norm.values, y_train,
                             X_val_norm.values, y_val, model_id=chronos_checkpoint,
                             n_classes=len(feature_dict[feature]),
                             device=str(device), epochs=30)
-                        y_pred_val = chronos2_classifier.predict(model, X_val_norm.values, str(device))
-                        y_pred_test = chronos2_classifier.predict(model, X_test_norm.values, str(device))
+                        y_pred_val = chronos2_classifier_predict(model, X_val_norm.values, str(device))
+                        y_pred_test = chronos2_classifier_predict(model, X_test_norm.values, str(device))
+                        train_emb, val_emb, test_emb = chronos2_classifier_embedding(model, X_train_norm, X_val_norm, X_test_norm, batch_size=64)
 
                         time_taken = time.time() - start_time
-                        chronos2_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                        chronos2_classifier_save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
                         del model
                     elif 'Chronos' in embed_method:
                         start_time = time.time()
                         chronos_checkpoint = 'amazon/' + embed_name.lower()
-                        model, hist = chronos_bolt_classifier.fit_classifier(
+                        model, hist = chronos_bolt_classifier_fit_classifier(
                             X_train_norm.values, y_train,
                             X_val_norm.values, y_val, model_id=chronos_checkpoint,
                             n_classes=len(feature_dict[feature]),
                             device=str(device), epochs=30)
-                        y_pred_val = chronos_bolt_classifier.predict(model, X_val_norm.values, str(device))
-                        y_pred_test = chronos_bolt_classifier.predict(model, X_test_norm.values, str(device))
+                        y_pred_val = chronos_bolt_classifier_predict(model, X_val_norm.values, str(device))
+                        y_pred_test = chronos_bolt_classifier_predict(model, X_test_norm.values, str(device))
+                        train_emb = chronos_bolt_classifier_embedding(model, X_train_norm)
 
                         time_taken = time.time() - start_time
-                        chronos_bolt_classifier.save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
+                        chronos_bolt_classifier_save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
                         del model
 
                     else:
                         raise ValueError(f"Unrecognised fine-tuning method: {embed_method}")
 
-                    # FIX 2: one consistent name (test_score); FIX 8: also compute val score
+                    
                     test_score = accuracy_score(y_test, y_pred_test)
                     val_score = accuracy_score(y_val, y_pred_val)
 
@@ -230,20 +235,20 @@ for d_window in [7, 14, 30]:
                         'shape': train_emb.shape if hasattr(train_emb, 'shape') else None,
                     }
 
-                    # FIX 3: both assignments at the same indentation level
+                    
                     results['combined_results'].setdefault(embed_method, {})
                     results['combined_results'][embed_method][embed_method] = {
                         'accuracy': test_score,
                         'val_accuracy': val_score,
                         'params': tag,          # checkpoint path, not hyperparameters
                         'time': time_taken,
-                        'error': None,          # FIX 9: no timestamp in the error column
+                        'error': None,         
                     }
                     print(f"    Test accuracy: {test_score:.4f}, Val accuracy: {val_score:.4f}, "
                           f"Time: {time_taken:.2f}s")
 
                     try:
-                        # UMAP only when we actually have an embedding (Mantis, not Chronos)
+                        # UMAP only when we actually have an embedding 
                         if train_emb is not None:
                             fig = visualize_embeddings(
                                 train_emb, labels=y_train_labels, method='umap',
@@ -252,7 +257,7 @@ for d_window in [7, 14, 30]:
                             fig.savefig(os.path.join(output_dir, f'{embed_method}_umap_visualization.png'))
                             plt.close(fig)
 
-                        # FIX 5: create the figure/axes first and plot onto it
+            
                         cm = confusion_matrix(y_test, y_pred_test, labels=class_ids)
                         fig, ax = plt.subplots(figsize=(10, 8))
                         disp = ConfusionMatrixDisplay(confusion_matrix=cm, display_labels=class_names)
@@ -324,13 +329,13 @@ for d_window in [7, 14, 30]:
                                 'accuracy': test_score,
                                 'params': best_params,
                                 'time': clf_time,
-                                'error': None,   # FIX 9
+                                'error': None, 
                             }
                             print(f"    Accuracy: {test_score:.4f}, Time: {clf_time:.2f}s")
 
                         except Exception as e:
                             print(f"    Error with classifier {clf_name}: {e}")
-                            # FIX 12: setdefault avoids a KeyError if nothing was stored yet
+                          
                             results['combined_results'].setdefault(embed_method, {})
                             results['combined_results'][embed_method][clf_name] = {
                                 'error': str(e),
@@ -340,7 +345,7 @@ for d_window in [7, 14, 30]:
             except Exception as e:
                 print(f"Error with embedding method {embed_method}: {e}")
                 results['embedding_results'][embed_method] = {'error': str(e)}
-                # FIX 11: make the failure show up in the CSV too
+         
                 results['combined_results'].setdefault(embed_method, {})
                 results['combined_results'][embed_method].setdefault(
                     'all' if '-FT' not in embed_method else embed_method,
@@ -348,7 +353,7 @@ for d_window in [7, 14, 30]:
                 plt.close('all')
 
             finally:
-                # FIX: free GPU memory on success AND failure (OOM is exactly when it matters)
+          
                 mantis = model = hist = train_emb = val_emb = test_emb = None
                 free_gpu()
 
