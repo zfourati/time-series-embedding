@@ -109,7 +109,7 @@ timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
 all_results = {}   # {"<feature>_<window>": results_dict}
 all_rows = []      # flat rows for one combined CSV
 
-path_checkpoints = f'ft_checkpoints_Mantis_Chronos_{timestamp}'
+path_checkpoints = f'ft_checkpoints/ft_checkpoints_Mantis_Chronos_{timestamp}'
 
 
 def make_pivot(ntl_window, feature, split, d_window):
@@ -141,10 +141,10 @@ for d_window in [7, 14, 30]:
         X_val_norm = make_pivot(ntl_window, feature, 'val', d_window)
         X_test_norm = make_pivot(ntl_window, feature, 'test', d_window)
 
-        dataset_path = f'results_{timestamp}/{feature}/data_{str(d_window)}/data_{str(d_window)}'
-        os.makedirs(f'results_{timestamp}/{feature}/data_{str(d_window)}', exist_ok=True)
+        dataset_path = f'results_experiment/results_{timestamp}/{feature}/data_{str(d_window)}/data_{str(d_window)}'
+        os.makedirs(f'results_experiment/results_{timestamp}/{feature}/data_{str(d_window)}', exist_ok=True)
 
-        output_dir = f'plots_{timestamp}/{feature}/data_{str(d_window)}'
+        output_dir = f'plots_experiment/plots_{timestamp}/{feature}/data_{str(d_window)}'
         os.makedirs(output_dir, exist_ok=True)
 
         y_train = cases_window.loc[X_train_norm.index, feature + '_class'].values
@@ -390,7 +390,7 @@ result_log.loc[len(result_log)] = [
 ]
 result_log.to_csv('result_log.csv', index=False)
 
-pd.DataFrame(all_rows).to_csv(f'results_{timestamp}/all_results.csv', index=False)
+pd.DataFrame(all_rows).to_csv(f'results_experiment/results_{timestamp}/all_results.csv', index=False)
 
-with open(f'results_{timestamp}/all_results.json', 'w') as f:
+with open(f'results_experiment/results_{timestamp}/all_results.json', 'w') as f:
     json.dump(all_results, f, indent=2, default=str)   # default=str handles numpy types / params

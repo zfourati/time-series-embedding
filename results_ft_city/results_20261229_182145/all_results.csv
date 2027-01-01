@@ -1,0 +1,4 @@
+feature,window,embedding,classifier,accuracy_val,accuracy_test,time,params,error
+event_type,7,Chronos-T5-small-FT,Chronos-T5-small-FT,0.6393939393939394,0.6749872643912379,54.561779260635376,ft_checkpoints_Mantis_Chronos_city/event_type_7_Chronos-T5-small,20261229_182145
+event_type,14,Chronos-T5-small-FT,Chronos-T5-small-FT,0.7012539184952978,0.7176970018572566,106.92228507995605,ft_checkpoints_Mantis_Chronos_city/event_type_14_Chronos-T5-small,20261229_182145
+event_type,30,Chronos-T5-small-FT,Chronos-T5-small-FT,0.7312965722801789,0.7725718627326833,238.24728107452393,ft_checkpoints_Mantis_Chronos_city/event_type_30_Chronos-T5-small,20261229_182145
