@@ -25,6 +25,10 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 CLASS_NAMES = ['disaster', 'conflict', 'peace']   # codes 0, 1, 2
 MARKERS = ['o', 's', '^', 'D']
+embedding_colors = {'Mantis-8M':sns.color_palette('colorblind', 10)[1], 'MantisPlus':sns.color_palette('colorblind', 10)[2],
+                    'Mantis-Utica':sns.color_palette('colorblind', 10)[3], 'MantisV2':sns.color_palette('colorblind', 10)[4], 
+                    'Chronos-2': sns.color_palette('colorblind', 10)[0],'Chronos-Bolt-base': sns.color_palette('colorblind', 10)[5],
+                    'Chronos-T5-small': sns.color_palette('colorblind', 10)[6]}
 
 #%%
 
@@ -34,7 +38,7 @@ def plot_overview(results):
     windows = sorted(results['window'].unique())
     nw_methods = list(results['Nightwatch_method'].unique())
     classifiers = list(results['classification_method'].unique())
-    colors = dict(zip(classifiers, plt.cm.tab10.colors))
+    colors = embedding_colors#dict(zip(classifiers, plt.cm.tab10.colors))
     markers = dict(zip(nw_methods, MARKERS))
 
     fig, axes = plt.subplots(1, len(windows), figsize=(5 * len(windows), 5),
@@ -181,8 +185,7 @@ def plot_precision_recall(results):
     return fig
 
 # %%
-
-def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_data):
+def plot_example(cid, d_window,nightwatch_folder, nw_m, method,  cases, ntl_data):
     class_names = {0: 'disaster', 1: 'conflict', 2: 'peace', 'missing': 'no prediction'}
     colors = {0: 'mediumseagreen', 1: 'tomato', 2: 'deeppink', 'missing': 'lightgrey'}
     
@@ -190,6 +193,9 @@ def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_d
     case = cases.loc[cid]
     df_case = ntl_data[ntl_data['case_id'] == cid]
     anoms = anomaly_df[anomaly_df['original_id'] == cid]
+    
+
+    fig, ax = plt.subplots(1, 1, figsize=(14, 8))
 
     # NTL series
     ax.plot(df_case['time'], df_case['ntl_filled'], color='grey', lw=0.8, ls='--')
@@ -221,18 +227,18 @@ def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_d
     if anoms[method].isna().any():
         preds_here.add('missing')
 
-    """
+
     handles = [Patch(color=colors[k], alpha=0.4, label=f'Predicted: {class_names[k]}')
-            for k in colors if k in preds_here]
+                for k in colors if k in preds_here]
     handles += [
-        Line2D([0], [0], color='red', lw=2, label=f"Real event: {case['event_type']}"),
-        Line2D([0], [0], color='royalblue', lw=1.5, ls=':', label='Detected anomaly'),
-        Line2D([0], [0], color='black', lw=1.2, label='NTL'),
-        Line2D([0], [0], color='grey', lw=0.8, ls='--', label='NTL filled'),
-    ]
-    
+            Line2D([0], [0], color='red', lw=2, label=f"Real event: {case['event_type']}"),
+            Line2D([0], [0], color='royalblue', lw=1.5, ls=':', label='Detected anomaly'),
+            Line2D([0], [0], color='black', lw=1.2, label='NTL'),
+            Line2D([0], [0], color='grey', lw=0.8, ls='--', label='NTL filled'),
+        ]
+        
     fig.legend(handles=handles, loc='outside lower center', ncols=len(handles), frameon=False)
-    """
+        
     # Axes styling
     ax.set_xlabel('Time')
     ax.set_ylabel('NTL radiance')
@@ -242,6 +248,7 @@ def plot_example(cid, d_window,nightwatch_folder, nw_m, method, ax, cases, ntl_d
     ax.xaxis.set_major_formatter(mdates.ConciseDateFormatter(ax.xaxis.get_major_locator()))
     ax.margins(x=0.01)
     sns.despine(ax=ax)
+    return fig
 #%%
 def plot_example_per_class(d_window,nightwatch_folder, nw_m, method, cases, ntl_data ):
     fig, ax = plt.subplots(2,2, figsize=(14, 8), layout='constrained')

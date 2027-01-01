@@ -18,7 +18,7 @@ device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 #%%
 from anomaly_detection import anomaly_detection
 from anomaly_classification import anomaly_classification
-
+from evaluation import compare_results
 #%%
 # WORK FOLDERS AND PARAMETERS
 run_anomaly_detection = False
@@ -35,7 +35,7 @@ nightwatch_methods = ['logdrop','chronos']
 #nightwatch_methods = ['chronos']
 nightwatch_alpha = [0.1, 0.2]
 windows = [7,14,30]
-embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base']
+embedding_methods =['Chronos-2','Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2' ]
 
 #%%
 # LOAD DATA
@@ -60,3 +60,7 @@ for nw_method in nightwatch_methods:
             anomaly_classification(d_window, cases, ntl_data, sliced_data_path, nw_method, nightwatch_folder,path_checkpoints,device=device, embedding_methods = embedding_methods )
         except Exception as e:
             print(f"Error with Nightwatch anomaly classification for method= {nw_method} and window= {d_window} days: {e}")
+    results = compare_results([7,14,30], ['logdrop', 'chronos'],nightwatch_folder,cases, classification_methods =embedding_methods)
+    results.to_csv(os.path.join(nightwatch_folder,'results_evaluation_metrics.csv'), index=False)
+    print(f'{os.path.join(nightwatch_folder,'results_evaluation_metrics.csv')} saved.')
+    

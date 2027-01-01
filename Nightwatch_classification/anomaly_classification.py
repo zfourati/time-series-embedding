@@ -25,8 +25,8 @@ warnings.filterwarnings("ignore", category=DeprecationWarning)
 
 from sklearn.preprocessing import StandardScaler
 
-from chronos_bolt_classifier import fit_classifier, predict, save_classifier, load_classifier
-
+import chronos_bolt_classifier #import fit_classifier, predict, save_classifier, load_classifier
+import chronos2_classifier
 device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
 
 from mantis_classifier import Mantis
@@ -48,11 +48,11 @@ cases, ntl_data = load_data()
 
 #%%
 
-embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base']
+#embedding_methods =['Mantis-8M', 'MantisPlus', 'Mantis-Utica', 'MantisV2', 'Chronos-Bolt-base']
 
-path_checkpoints = 'ft_checkpoints_Mantis_Chronos_city'
-path = 'data/sliced_data_city'
-result_folder = 'Nightwatch_results_city'
+#path_checkpoints = 'ft_checkpoints_Mantis_Chronos_city'
+#path = 'data/sliced_data_city'
+#result_folder = 'Nightwatch_results_city'
 
 
 #%%
@@ -154,22 +154,31 @@ def anomaly_classification(d_window, cases_df, ntl_data_df, train_data_path, nig
                 mantis.load_trainer(X_train_norm, y_train)
                 ## Classify using model
                 y_pred = mantis.trainer.predict(mantis.to_mantis_input(X_test_anomaly))
-                    
-                
-            else: # Chronos
+            
+            elif embed_method == 'Chronos-2':
                 chronos_checkpoint = 'amazon/'+ embed_method.lower()
-                model = load_classifier(tag,
+                model = chronos2_classifier.load_classifier(tag,
                                             n_classes=3,
                                             model_id=chronos_checkpoint,   # same base model as training
                                             device=str(device))
-                y_pred = predict(model, X_test_anomaly.values, str(device))       
+                y_pred = chronos2_classifier.predict(model, X_test_anomaly.values, str(device))       
+                                    
+            else: # Chronos1
+                chronos_checkpoint = 'amazon/'+ embed_method.lower()
+                model = chronos_bolt_classifier.load_classifier(tag,
+                                            n_classes=3,
+                                            model_id=chronos_checkpoint,   # same base model as training
+                                            device=str(device))
+                y_pred = chronos_bolt_classifier.predict(model, X_test_anomaly.values, str(device))       
                     
-                del model
+                #del model
                 
             pred = pd.Series(y_pred, index=X_test_anomaly.index)
             cases_anomaly[f'{embed_method}'] = cases_anomaly['case_id'].map(pred)
                 
             torch.cuda.empty_cache()
+            mantis = None
+            model = None
                     
         except Exception as e:
             print(f"Error with embedding method {embed_method}: {e}")
