@@ -26,3 +26,4 @@ event_type,30,Chronos-2,svm,0.8145161290322581,,1.3169872760772705,"{'C': 0.1, '
 event_type,30,Chronos-2,nb,0.75,,0.6433181762695312,{'var_smoothing': 2.8237259582674963e-08},
 event_type,30,Chronos-2,mlp,0.8306451612903226,,76.0904450416565,"{'activation': 'logistic', 'solver': 'lbfgs', 'alpha': 0.002716087648574148, 'hidden_layer_sizes': [51, 39, 58]}",
 event_type,30,Chronos-2-FT,Chronos-2-FT,0.8790322580645161,0.8503937007874016,13.349562406539917,ft_checkpoints_Mantis_Chronos_20261229_211941/event_type_30_Chronos-2,
+ 
