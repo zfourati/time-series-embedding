@@ -1,0 +1,4 @@
+feature,window,embedding,classifier,accuracy,val_accuracy,time,params,error,timestamp
+Continent,7,Chronos-2-FT,Chronos-2-FT,0.34710743801652894,0.30578512396694213,14.460498809814453,ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_7_Chronos-2,,20270102_130041
+Continent,14,Chronos-2-FT,Chronos-2-FT,0.4628099173553719,0.371900826446281,13.902142763137817,ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_14_Chronos-2,,20270102_130041
+Continent,30,Chronos-2-FT,Chronos-2-FT,0.4214876033057851,0.4380165289256198,13.796783208847046,ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_30_Chronos-2,,20270102_130041

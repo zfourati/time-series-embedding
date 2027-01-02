@@ -70,7 +70,7 @@ cases, ntl_data = load_data()
 
 #%%
 
-feature_list = ['event_type' ]#, 'Continent']
+
 feature_dict = {
     'event_type': {'disaster': 0, 'conflict': 1, 'peace': 2},
     'Continent': {
@@ -103,8 +103,9 @@ embedding_methods = [
     'Chronos-Bolt-base', 'Mantis-8M', 'MantisV2', 'Chronos-T5-small',
     'Mantis-8M-FT', 'MantisV2-FT', 'Chronos-Bolt-base-FT', 'Chronos-T5-small-FT'
 ]
-embedding_methods = [ 'Chronos-2', 'Chronos-2-FT'
-                     ]
+embedding_methods = [ 'Chronos-2-FT']
+feature_list = ['event_type', 'Continent']                  
+feature_list = ['Continent']
 classifiers = ['logreg', 'dt', 'rf', 'knn', 'xgboost', 'svm', 'nb','mlp']
 #classifiers = ['mlp']
 #%%
@@ -195,7 +196,12 @@ for d_window in [7, 14, 30]:
                             device=str(device), epochs=30)
                         y_pred_val = chronos2_classifier_predict(model, X_val_norm.values, str(device))
                         y_pred_test = chronos2_classifier_predict(model, X_test_norm.values, str(device))
-                        train_emb, val_emb, test_emb = chronos2_classifier_embedding(model, X_train_norm, X_val_norm, X_test_norm, batch_size=64)
+                        
+                        try:
+                            train_emb, val_emb, test_emb = chronos2_classifier_embedding(model, X_train_norm, X_val_norm, X_test_norm, batch_size=64)
+                        except Exception as e:
+                            print(f"  - Warning: Failed to compute embeddings from Chronos-2 model: {e}")
+                            train_emb, val_emb, test_emb = None, None, None
 
                         time_taken = time.time() - start_time
                         chronos2_classifier_save_classifier(model, tag, meta={"feature": feature, "d_window": d_window})
@@ -253,7 +259,7 @@ for d_window in [7, 14, 30]:
                             fig = visualize_embeddings(
                                 train_emb, labels=y_train_labels, method='umap',
                                 colors=colors[feature],
-                                title=f'{embed_name.upper()} Embedding Visualization (window = {d_window})')
+                                title=f'{embed_method.upper()} Embedding Visualization (window = {d_window})')
                             fig.savefig(os.path.join(output_dir, f'{embed_method}_umap_visualization.png'))
                             plt.close(fig)
 
@@ -371,6 +377,7 @@ for d_window in [7, 14, 30]:
                     'time': m.get('time'),
                     'params': m.get('params'),
                     'error': m.get('error'),
+                    'timestamp': timestamp,
                 })
 
 

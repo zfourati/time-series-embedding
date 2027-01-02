@@ -1,0 +1,65 @@
+{
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "Chronos-2-FT": {
+        "time": 14.460498809814453,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.34710743801652894,
+          "val_accuracy": 0.30578512396694213,
+          "params": "ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_7_Chronos-2",
+          "time": 14.460498809814453,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "Chronos-2-FT": {
+        "time": 13.902142763137817,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.4628099173553719,
+          "val_accuracy": 0.371900826446281,
+          "params": "ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_14_Chronos-2",
+          "time": 13.902142763137817,
+          "error": null
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "Chronos-2-FT": {
+        "time": 13.796783208847046,
+        "shape": null
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "accuracy": 0.4214876033057851,
+          "val_accuracy": 0.4380165289256198,
+          "params": "ft_checkpoints/ft_checkpoints_Mantis_Chronos_20270102_130041/Continent_30_Chronos-2",
+          "time": 13.796783208847046,
+          "error": null
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,334 @@
+{
+  "Continent_7": {
+    "dataset": "Continent_7",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 1.5643246173858643,
+        "shape": [
+          209,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "error": "'Chronos2Classifier' object has no attribute 'embed'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "C": 0.30524948550266423,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.9394941087274752
+          },
+          "time": 374.2743594646454,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.3884297520661157,
+          "params": {
+            "max_depth": 3,
+            "criterion": "log_loss"
+          },
+          "time": 10.443311929702759,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "n_estimators": 12,
+            "max_depth": 15
+          },
+          "time": 20.67407512664795,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "n_neighbors": 20,
+            "weights": "uniform",
+            "algorithm": "auto"
+          },
+          "time": 1.7811594009399414,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "n_estimators": 157,
+            "learning_rate": 0.7646533452517139,
+            "max_depth": 30,
+            "min_child_weight": 3.2421942079508312,
+            "subsample": 0.1767197486603471,
+            "colsample_bytree": 0.23879864706883847
+          },
+          "time": 68.14365077018738,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.34710743801652894,
+          "params": {
+            "C": 0.1,
+            "kernel": "linear",
+            "degree": 4,
+            "gamma": "scale"
+          },
+          "time": 1.8206706047058105,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.19834710743801653,
+          "params": {
+            "var_smoothing": 1.452354960001633e-11
+          },
+          "time": 0.7130856513977051,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.371900826446281,
+          "params": {
+            "activation": "identity",
+            "solver": "sgd",
+            "alpha": 1.0768641476134671e-05,
+            "hidden_layer_sizes": [
+              34
+            ]
+          },
+          "time": 36.43091416358948,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "error": "'Chronos2Classifier' object has no attribute 'embed'"
+        }
+      }
+    }
+  },
+  "Continent_14": {
+    "dataset": "Continent_14",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 0.8337886333465576,
+        "shape": [
+          214,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "error": "'Chronos2Classifier' object has no attribute 'embed'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "C": 17.34235843942225,
+            "fit_intercept": false,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.4593612511834387
+          },
+          "time": 911.5177180767059,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "max_depth": 21,
+            "criterion": "gini"
+          },
+          "time": 13.044017314910889,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4297520661157025,
+          "params": {
+            "n_estimators": 172,
+            "max_depth": 29
+          },
+          "time": 37.44059610366821,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "n_neighbors": 8,
+            "weights": "distance",
+            "algorithm": "ball_tree"
+          },
+          "time": 2.060448408126831,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.36363636363636365,
+          "params": {
+            "n_estimators": 164,
+            "learning_rate": 0.9406349131842506,
+            "max_depth": 12,
+            "min_child_weight": 2.2552666670703623,
+            "subsample": 0.5810028200340772,
+            "colsample_bytree": 0.14614321071814393
+          },
+          "time": 81.17101192474365,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "C": 0.6,
+            "kernel": "linear",
+            "degree": 2,
+            "gamma": "auto"
+          },
+          "time": 1.9868659973144531,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.2809917355371901,
+          "params": {
+            "var_smoothing": 0.0003158445415753664
+          },
+          "time": 0.7560901641845703,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.38016528925619836,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.003425227509147941,
+            "hidden_layer_sizes": [
+              74,
+              41
+            ]
+          },
+          "time": 122.53112769126892,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "error": "'Chronos2Classifier' object has no attribute 'embed'"
+        }
+      }
+    }
+  },
+  "Continent_30": {
+    "dataset": "Continent_30",
+    "embedding_results": {
+      "Chronos-2": {
+        "time": 0.862553596496582,
+        "shape": [
+          212,
+          768
+        ]
+      },
+      "Chronos-2-FT": {
+        "error": "'Chronos2Classifier' object has no attribute 'embed'"
+      }
+    },
+    "classifier_results": {},
+    "combined_results": {
+      "Chronos-2": {
+        "logreg": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "C": 0.5132269406869662,
+            "fit_intercept": true,
+            "solver": "saga",
+            "penalty": "elasticnet",
+            "l1_ratio": 0.05826387544526365
+          },
+          "time": 464.1440544128418,
+          "error": null
+        },
+        "dt": {
+          "accuracy": 0.32231404958677684,
+          "params": {
+            "max_depth": 22,
+            "criterion": "log_loss"
+          },
+          "time": 11.30289888381958,
+          "error": null
+        },
+        "rf": {
+          "accuracy": 0.4049586776859504,
+          "params": {
+            "n_estimators": 194,
+            "max_depth": 14
+          },
+          "time": 37.43544673919678,
+          "error": null
+        },
+        "knn": {
+          "accuracy": 0.33884297520661155,
+          "params": {
+            "n_neighbors": 12,
+            "weights": "uniform",
+            "algorithm": "kd_tree"
+          },
+          "time": 2.0964012145996094,
+          "error": null
+        },
+        "xgboost": {
+          "accuracy": 0.4462809917355372,
+          "params": {
+            "n_estimators": 180,
+            "learning_rate": 0.03872069981513336,
+            "max_depth": 29,
+            "min_child_weight": 3.2514886990635925,
+            "subsample": 0.7740303665072988,
+            "colsample_bytree": 0.6696350323487557
+          },
+          "time": 209.25904178619385,
+          "error": null
+        },
+        "svm": {
+          "accuracy": 0.4214876033057851,
+          "params": {
+            "C": 1,
+            "kernel": "linear",
+            "degree": 3,
+            "gamma": "scale"
+          },
+          "time": 1.7711598873138428,
+          "error": null
+        },
+        "nb": {
+          "accuracy": 0.30578512396694213,
+          "params": {
+            "var_smoothing": 3.336420204578806e-10
+          },
+          "time": 0.7363462448120117,
+          "error": null
+        },
+        "mlp": {
+          "accuracy": 0.4380165289256198,
+          "params": {
+            "activation": "tanh",
+            "solver": "lbfgs",
+            "alpha": 0.00020334053843112015,
+            "hidden_layer_sizes": [
+              79,
+              98
+            ]
+          },
+          "time": 85.2908124923706,
+          "error": null
+        }
+      },
+      "Chronos-2-FT": {
+        "Chronos-2-FT": {
+          "error": "'Chronos2Classifier' object has no attribute 'embed'"
+        }
+      }
+    }
+  }
+}

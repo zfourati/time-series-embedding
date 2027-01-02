@@ -35,7 +35,8 @@ def read_class_report(path):
 
 df = pd.DataFrame()
 paths = ['results_20261224_003037', 'results_20261224_124300', 'results_20261224_223558',
-'results_20261225_144841', 'results_20261229_202905', 'results_20261229_211941']
+'results_20261225_144841', 'results_20261229_202905', 'results_20261229_211941',
+'results_20270102_121126', 'results_20270102_130041']
 
 for path in paths:
     df_path = pd.read_csv(f'results_experiment/{path}/all_results.csv')
@@ -154,7 +155,26 @@ def plot_category(cat, embs, savepath=None):
     ax.set_ylabel('Best accuracy')
     ax.set_title(f"Best accuracy per embedding and window half-width")
     
-    ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=9, title= cat.replace(' and ', '\nand '))
+    #ax.legend(loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=9, title= cat.replace(' and ', '\nand '))
+    handles, labels = ax.get_legend_handles_labels()
+    blank = Line2D([], [], linestyle='none')
+    import math
+
+    def draw_legend(ncol):
+        leg = fig.legend([blank] + handles, [f'{cat.replace("and Graph-Based", "and\nGraph-Based")}:'] + labels,
+                         loc='upper center', bbox_to_anchor=(0.5, 0.0),
+                         ncol=ncol, frameon=False, fontsize=10,
+                         handlelength=2.5, columnspacing=1.2)
+        leg.get_texts()[0].set_fontweight('bold')
+        return leg
+
+    n = len(labels) + 1
+    leg = draw_legend(n)                  # try one line first
+    rows = 1
+    while leg.get_window_extent(fig.canvas.get_renderer()).width > fig.bbox.width and rows < n:
+        leg.remove()
+        rows += 1
+        leg = draw_legend(math.ceil(n / rows))
     #fig.suptitle(cat)
     fig.tight_layout()
     if savepath:
@@ -186,7 +206,7 @@ for cat, embs in categories.items():
     plot_category(cat, embs, savepath=f'0Report_plots/Continent_{cat}')
     #plt.show()
     
-#%%
+ #%%
 
 d, c = df_event['disaster_recall'], df_event['conflict_recall']
 
